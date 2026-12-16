@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>동의 좀 하게 해주세요! · V2.0</title>
+<title>동의 좀 하게 해주세요! · V3.0</title>
 <style>
   :root {
     --bg: #f2f4f7;
@@ -489,6 +489,76 @@
   .bench .finish:enabled {animation:appear .16s ease-out}
   @keyframes appear {from {opacity:.45} to {opacity:1}}
   #stage-area[data-id="17"] .finish:disabled {background:#2563eb}
+  #hint-slot {height:64px;flex:none;position:relative;display:grid;place-items:center}
+  #request-hint {border:1px solid #cad9f3;background:white;border-radius:24px;color:#29539a;min-height:44px;padding:0 16px;font-size:12px;font-weight:700}
+  #hint-bar {position:absolute;inset:0;gap:7px}
+  #hint-kind {color:#824b06}
+  #hint-text {max-height:100%;overflow:auto}
+  #panel details {margin:10px auto;font-size:12px;line-height:1.8;text-align:left;color:#41587b}
+  #panel summary {cursor:pointer;min-height:38px;display:flex;align-items:center;justify-content:center}
+  #panel summary:after {content:'　⌄'}
+  .receipt,.finale,.endingRow {background:white;border:1px solid #d6e3f9;border-radius:15px;padding:12px 16px;font-size:13px}
+  .receipt div {display:flex;justify-content:space-between;gap:6px;align-items:center;min-height:25px}
+  .receipt div:first-child {border-bottom:1px dashed #c6d3eb;margin-bottom:5px;font-weight:bold}
+  .receipt b {max-width:57%;text-align:right;color:#234478}
+  #grade {color:var(--primary);font-size:28px}
+  .finale {background:#234fba;color:white;font-weight:800;line-height:1.8;font-size:16px}
+  .finale small {color:#cdddff}
+  .endingRow {text-align:left;margin-top:7px;color:#71819e}
+  .endingRow b {margin-right:10px;color:#557ac5}
+  .endingRow.found {color:#1a448b;font-weight:700}
+  .puzzle {justify-content:center;align-items:center;text-align:center;gap:14px;padding:10px;font-size:14px;color:#233963}
+  .puzzle button {background:white;color:#183b75;border:1px solid #c9d9ef;box-shadow:0 2px 0 #dce6f5;border-radius:11px;font-size:16px;font-weight:700;min-height:48px;padding:4px;touch-action:manipulation}
+  .puzzle button:active,.puzzle .solid,.puzzle .chosen,#pad button:last-child {background:#2563eb;color:white}
+  .puzzle button:disabled {background:#e8effa;color:#587297;box-shadow:none}
+  .puzzle output {font-weight:700;color:#305ca6;font-size:13px}
+  .tiles,.pair {display:grid;width:100%;gap:8px;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}
+  .pair {--cols:2}
+  .turnBox {height:195px;display:grid;place-items:center}
+  #letter {width:118px;height:148px;padding:8px;background:#fff;box-shadow:0 4px 12px #203d7122;border:2px solid #8eafe7;border-radius:8px;transition:transform .2s;color:#2563eb}
+  #letter b {display:block;font-size:21px;margin:6px}
+  #letter hr {border:1px solid #d3e1f7}
+  .tags {display:grid;grid-template-columns:repeat(4,1fr);width:100%;font-size:12px;color:#808b9e;gap:3px;padding:5px;background:#fff;border:1px dashed #99b6df;border-radius:9px}
+  .tags b {color:#37537e}
+  #code {font:700 19px monospace;letter-spacing:3px}
+  #pad {gap:5px}
+  #pad button {min-height:44px}
+  .paint button {height:68px}
+  .paint small:not([hidden]) {display:block;font-size:12px}
+  #aid,#replay {font-size:13px;padding:7px 18px;min-height:44px}
+  #pads button {height:82px;font-size:22px}
+  #pads .lit {background:#205bce;color:white;box-shadow:0 0 0 3px #a1c5ff inset;transform:scale(.96)}
+  #shadow svg {width:94px;height:94px}
+  .icons svg {display:block;margin:auto;width:48px;height:48px}
+  .icons button {font-size:13px;padding:6px}
+  #lines {width:100%}
+  #lines div {display:flex;gap:3px;justify-content:center;margin:7px auto}
+  #lines button {flex:1;max-width:49px;padding:0;font-size:19px}
+  #lines button:nth-child(3) {margin-left:6px}
+  #lines .correct button {color:#036449;background:#ddf9ed;border-color:#8dddbd}
+  #fix {min-height:48px}
+  #maze {display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),minmax(0,1fr));width:min(100%,330px,45dvh);aspect-ratio:1;border:3px solid #2e486b;border-right:0;border-bottom:0;touch-action:none;background:white}
+  #maze div {position:relative;display:grid;place-items:center;color:#cc7700;font-size:20px;cursor:pointer}
+  #maze .east {border-right:3px solid #2e486b}
+  #maze .south {border-bottom:3px solid #2e486b}
+  #maze .visited {background:#e5efff}
+  #maze .here:after {content:'';position:absolute;width:59%;aspect-ratio:1;border-radius:50%;background:#2563eb;box-shadow:0 0 0 3px #bfdbff}
+  .notice {padding:14px 10px;background:#fff7de;border:2px dashed #e7bb60;border-radius:15px;width:100%}
+  .notice h3 {margin:8px 0}
+  .notice small {color:#895a19}
+  .notice p {font-size:14px;min-height:42px}
+  .notice button {font-size:14px}
+  @media(max-height:700px){
+    .puzzle {gap:7px;padding:6px}
+    .paint button {height:59px}
+    .icons svg {width:40px;height:40px}
+    .tags {padding:2px;gap:1px}
+    .logo {height:54px;transform:translateY(-8px) scale(.55);margin-bottom:8px}
+    .edition {margin:6px 0 3px}
+    .overlay p {font-size:12px;margin-bottom:8px}
+    footer {margin-top:8px;font-size:11px}
+  }
+
 </style>
 </head>
 <body>
@@ -496,18 +566,21 @@
 <div id="app">
   <header>
     <button class="sound-btn" id="leave" aria-label="메뉴로 나가기">⌂</button><div class="hud-left">
-      <div class="stage-badge" id="stage-indicator">약관 1 / 10</div>
+      <div class="stage-badge" id="stage-indicator">가상 1 / 10</div>
       <div class="timer-badge" id="timer-display">00.0초</div>
     </div>
     <div class="hearts" id="hearts-display">❤️❤️❤️</div>
     <button class="sound-btn" id="sound-toggle" aria-label="효과음 전환">🔊</button>
   </header>
 
-  <div id="hint-bar">💡 힌트: <span id="hint-text"></span></div>
+  <div id="hint-slot">
+    <button id="request-hint">힌트 보기</button>
+    <div id="hint-bar" aria-live="polite"><b id="hint-kind"></b><span id="hint-text"></span></div>
+  </div>
 
   <main>
     <div class="terms-card" id="terms-card">
-      <h2 class="terms-title" id="stage-title">제1조. 서비스 이용약관</h2>
+      <h2 class="terms-title" id="stage-title">제1조. 가상 이용약관</h2>
       <p class="terms-sub" id="stage-desc">아래 내용을 확인 후 동의해 주세요.</p>
       <div id="stage-area"></div>
     </div>
@@ -598,7 +671,7 @@ class SoundFX {
 const sfx = new SoundFX();
 
 /**
- * 2. 20개 미니게임 스테이지 풀 (출제 시 앞에 '제N조.'가 자동으로 붙음)
+ * 2. 30개 미니게임 스테이지 풀 (출제 시 앞에 '제N조.'가 자동으로 붙음)
  */
 const STAGES = [
   // 스크롤의 늪
@@ -610,7 +683,7 @@ const STAGES = [
       const box = document.createElement('div');
       box.className = 'scroll-box';
 
-      let html = `<p><strong>[필수] 서비스 이용을 위한 기본 약관</strong></p>`;
+      let html = `<p><strong>[가상 약관] 종이 마을 산책 규칙</strong></p>`;
       const secret = rand(3, game.hot ? 12 : 6);
       for (let i = 1; i <= 18; i++) {
         if (i === secret) {
@@ -646,13 +719,13 @@ const STAGES = [
 
   // 부끄럼쟁이 버튼
   {
-    id: 2, title: "수줍은 개인정보 제공",
+    id: 2, title: "수줍은 구름 취향 조사",
     desc: "버튼이 조금 부끄러움을 탑니다. 잘 달래서 눌러주세요.",
     hint: "도망가는 동의 버튼을 지칠 때까지 따라가서 누르세요.",
     init(container, game) {
       container.innerHTML = `
         <div style="padding:16px;font-size:13px;color:#4b5563;text-align:center;">
-          귀하의 소중한 취향을 분석하는 데 동의하십니까?<br>
+          가상 약관 · 말랑한 구름 취향 분석에 동의하나요?<br>
           <span id="s2-status" style="display:inline-block;margin-top:8px;font-weight:700;color:#2563eb;">(상태: 긴장함 😳)</span>
         </div>
         <button class="btn btn-disagree" id="s2-no" style="position:absolute;bottom:20px;left:20px;">비동의</button>
@@ -697,7 +770,7 @@ const STAGES = [
 
   // 눈치 없는 비동의
   {
-    id: 3, title: "광고성 알림 수신",
+    id: 3, title: "종이 마을 알림 수신",
     desc: "비동의 버튼이 너무 커서 동의 버튼을 가리고 있습니다.",
     hint: "거대한 '비동의' 버튼을 여러 번 두드려서 깨뜨려 버리세요!",
     init(container, game) {
@@ -910,7 +983,7 @@ const STAGES = [
 
   // 사장님 결재 도장
   {
-    id: 7, title: "공식 결재 도장 날인",
+    id: 7, title: "종이 마을 결재 도장",
     desc: "약관 서류에 도장을 찍어 동의를 완료하세요.",
     hint: "도장에 잉크가 말라 있습니다! 빨간 인주를 먼저 누른 뒤 서류를 누르세요.",
     init(container, game) {
@@ -923,7 +996,7 @@ const STAGES = [
       container.innerHTML = `
         <div id="s7-status" style="font-size:13px;font-weight:700;color:#6b7280;">도장 상태: 잉크 없음 (바싹 마름)</div>
         <div class="doc-box" id="s7-doc">
-          <div style="font-size:13px;color:#6b7280;margin-bottom:6px;">[이용약관 동의서]</div>
+          <div style="font-size:13px;color:#6b7280;margin-bottom:6px;">[게임용 가상 동의서]</div>
           <div id="s7-slot" style="font-size:12px;color:#9ca3af;">여기를 눌러 도장 찍기 (인)</div>
         </div>
         <div class="stamp-pad" id="s7-ink">
@@ -966,7 +1039,7 @@ const STAGES = [
   // 가짜 음성 인식
   {
     id: 8, title: "음성 약관 동의",
-    desc: "마이크 버튼을 누른 채 '동의합니다'라고 외쳐주세요!",
+    desc: "게임 속 마이크 버튼을 꾹 누르세요. 녹음은 하지 않아요.",
     hint: "실제 마이크는 쓰지 않아요! 가운데 파란 마이크 버튼을 2초 동안 꾹 누르고 계세요.",
     init(container, game) {
       container.style.justifyContent = 'space-around';
@@ -975,7 +1048,7 @@ const STAGES = [
 
       container.innerHTML = `
         <div style="text-align:center;">
-          <div style="font-size:14px;font-weight:800;color:#1f2937;">"동의합니다"를 인식 중...</div>
+          <div style="font-size:14px;font-weight:800;color:#1f2937;">가상 음성 게이지</div>
           <div id="s8-sub" style="font-size:12.5px;color:#6b7280;margin-top:4px;">버튼을 꾹 눌러 목소리 게이지를 채우세요</div>
         </div>
 
@@ -1029,7 +1102,7 @@ const STAGES = [
   // 가짜 광고 팝업 닫기
   {
     id: 9, title: "제휴 혜택 안내",
-    desc: "약관 버튼을 가리는 광고창들을 모두 닫고 동의해 주세요.",
+    desc: "게임 속 가짜 광고를 모두 닫고 동의해 주세요.",
     hint: "초록색 'O'는 가짜 버튼입니다! 각 광고창의 빨간색 'X' 버튼만 눌러서 닫으세요.",
     init(container, game) {
       container.style.justifyContent = 'center';
@@ -1041,29 +1114,29 @@ const STAGES = [
 
         <div class="ad-popup" id="ad-1" style="top:18px;left:16px;right:28px;height:130px;z-index:2;">
           <div class="ad-header">
-            <span>🎁 축하합니다! 100번째 방문자</span>
+            <span>✦ 종이 마을 소식</span>
             <button class="ad-close" data-close="ad-1">X</button>
           </div>
-          <div style="font-size:13px;text-align:center;color:#374151;">지금 클릭하면 황금 고블린 증정!</div>
+          <div style="font-size:13px;text-align:center;color:#374151;">접힌 종이가 종이비행기로 변신했어요!</div>
         </div>
 
         <div class="ad-popup" id="ad-2" style="bottom:24px;left:24px;right:16px;height:135px;z-index:3;">
           <div class="ad-header">
-            <span>🔥 초특가 야식 할인 쿠폰</span>
+            <span>☁ 구름 식당</span>
             <div style="display:flex;gap:4px;">
               <button class="ad-close" style="background:#10b981;" id="ad-fake">O</button>
               <button class="ad-close" data-close="ad-2">X</button>
             </div>
           </div>
-          <div style="font-size:13px;text-align:center;color:#374151;">치킨 한 마리 0원 이벤트 (선착순 0명)</div>
+          <div style="font-size:13px;text-align:center;color:#374151;">오늘의 메뉴는 뭉게구름 수프!</div>
         </div>
 
         <div class="ad-popup" id="ad-3" style="top:34%;left:14px;right:14px;height:140px;z-index:4;border-color:#dc2626;">
           <div class="ad-header">
-            <span style="color:#dc2626;">⚠️ 긴급 시스템 알림</span>
+            <span style="color:#dc2626;">⚠️ 종이 마을의 가짜 알림</span>
             <button class="ad-close" data-close="ad-3">X</button>
           </div>
-          <div style="font-size:13px;text-align:center;color:#374151;">배터리가 100% 이하입니다! 즉시 충전하세요.</div>
+          <div style="font-size:13px;text-align:center;color:#374151;">종이 배터리가 100% 이하래요!</div>
         </div>
       `;
 
@@ -1102,7 +1175,7 @@ const STAGES = [
             <div class="modal-box">
               <div style="font-size:32px;margin-bottom:8px;">🤔</div>
               <h3 style="margin:0 0 8px 0;">1차 확인</h3>
-              <p style="font-size:14px;color:#4b5563;margin:0 0 20px 0;">정말 본 약관에 동의하시겠습니까?</p>
+              <p style="font-size:14px;color:#4b5563;margin:0 0 20px 0;">종이 마을의 가상 약관에 동의하나요?</p>
               <div style="display:flex;gap:10px;width:100%;">
                 <button class="btn btn-disagree" style="flex:1;" id="m-no">아니오</button>
                 <button class="btn btn-agree" style="flex:1;" id="m-yes">예</button>
@@ -1114,7 +1187,7 @@ const STAGES = [
             <div class="modal-box">
               <div style="font-size:32px;margin-bottom:8px;">🧐</div>
               <h3 style="margin:0 0 8px 0;">2차 확인</h3>
-              <p style="font-size:14px;color:#4b5563;margin:0 0 20px 0;">정말로 후회하지 않으실 자신 있습니까?</p>
+              <p style="font-size:14px;color:#4b5563;margin:0 0 20px 0;">종이비행기가 날아와도 괜찮나요?</p>
               <div style="display:flex;gap:10px;width:100%;">
                 <button class="btn btn-disagree" style="flex:1;" id="m-no">아니오</button>
                 <button class="btn btn-agree" style="flex:1;" id="m-yes">예</button>
@@ -1126,7 +1199,7 @@ const STAGES = [
             <div class="modal-box" style="border-color:#2563eb;">
               <div style="font-size:32px;margin-bottom:8px;">😈</div>
               <h3 style="margin:0 0 8px 0;color:#2563eb;">진짜 마지막 확인!</h3>
-              <p style="font-size:14px;color:#4b5563;margin:0 0 20px 0;">동의를 최종 완료하시겠습니까?</p>
+              <p style="font-size:14px;color:#4b5563;margin:0 0 20px 0;">이제 이 퍼즐을 완료할까요?</p>
               <div style="display:flex;gap:10px;width:100%;">
                 <button class="btn btn-agree" style="flex:1;" id="m-yes">예 (동의)</button>
                 <button class="btn btn-disagree" style="flex:1;" id="m-no">아니오</button>
@@ -1309,6 +1382,239 @@ const STAGES = [
         if(!board.querySelector('.piece:enabled'))g.later(()=>unlock(board),200);
       }));
     }
+  },
+  {
+    id:21,title:'진짜 동의 찾기',desc:'활자 공장에서 글자가 뒤섞였어요. 정확히 ‘동의’인 도장을 찾으세요.',
+    hint:'첫 글자는 동, 두 번째 글자는 의예요. 두 글자를 모두 살펴보세요.',
+    init(c,g){
+      const pool=['둥의','동이','동희','둥이','돔의','동외','돈의','동익','등의','덩의','통의','동위','동으','동일','동인','동읍','동오','동언'];
+      const n=g.hot?rand(12,16):rand(6,9);
+      puzzle(c,`<div class="tiles" style="--cols:${g.hot?4:3}"></div>`);
+      const labels=shuffle(['동의',...shuffle(pool).slice(0,n-1)]);
+      choices(g,c.firstChild,labels,i=>labels[i]==='동의'?g.stageClear():g.stageFail('‘'+labels[i]+'’는 다른 글자예요. 다시 살펴보세요.'));
+    }
+  },
+  {
+    id:22,title:'거꾸로 된 약관',desc:'인쇄기가 빙글 돌았어요. 문서를 바르게 돌려주세요.',hint:'파란 삼각형이 위를 가리키고 글자가 똑바로 보이면 동의하세요.',
+    init(c,g){
+      let turns=rand(1,3);
+      puzzle(c,'<div class="turnBox"><div id="letter">▲<b>약 관</b><small>제자리 인쇄소</small><hr><hr><hr></div></div><div class="pair"><button id="rotate">↻ 90° 회전</button><button id="accept" class="solid" disabled>동의</button></div>');
+      const draw=()=>{$('letter').style.transform='rotate('+turns*90+'deg)';$('accept').disabled=turns%4!==0};
+      draw();
+      g.on($('rotate'),'click',()=>{sfx.play('click');turns++;draw()});
+      g.on($('accept'),'click',()=>{if(turns%4===0)g.stageClear()});
+    }
+  },
+  {
+    id:23,title:'비밀번호 인증',desc:'별표 뒤 숫자를 A부터 차례로 모으세요. 이 게임에서만 쓰는 암호예요.',
+    hint:'예를 들어 B★7은 두 번째 자리가 7이라는 뜻이에요. 0도 한 자리예요.',
+    init(c,g){
+      const code=digits(g.hot?4:3);
+      const tags=[...code].map((d,i)=>'<b>'+ 'ABCD'[i]+'★'+d+'</b>');
+      const fillers=shuffle(['모래','구름','여백','별빛','우산','나무','소풍','햇살','바람','달빛','낮잠','약관']);
+      puzzle(c,'<div class="tags">'+shuffle([...tags,...fillers.slice(tags.length)]).map(x=>'<span>'+x+'</span>').join('')+'</div><output id="code"></output><div id="pad" class="tiles"></div>');
+      let input='';
+      const show=()=>$('code').textContent=input.padEnd(code.length,'_').split('').join(' ');
+      show();
+      choices(g,$('pad'),[1,2,3,4,5,6,7,8,9,'지움',0,'확인'],(i,b)=>{
+        if(i===9)input=input.slice(0,-1);
+        else if(i===11){
+          if(input===code)return g.stageClear();
+          if(input.length<code.length)return g.showToast(code.length+'자리를 채워주세요.');
+          input='';g.stageFail('암호가 달라요. 별표 뒤 숫자의 순서를 확인하세요.');
+        }else if(input.length<code.length)input+=b.textContent;
+        show();
+      });
+    }
+  },
+  {
+    id:24,title:'색깔의 함정',desc:'페인트 통의 이름표가 바뀌었어요.',hint:'큰 글자는 가짜예요. 색각 보조를 켜면 배경색 이름이 아래에 표시돼요.',
+    init(c,g){
+      const colors=shuffle(palette).slice(0,g.hot?6:4),target=pick(colors),shift=rand(1,colors.length-1);
+      puzzle(c,'<strong id="target">배경이 '+target[0]+'인 칸을 선택하세요.</strong><div class="tiles paint" style="--cols:2"></div><button id="aid"></button>');
+      choices(g,c.querySelector('.paint'),colors.map((_,i)=>colors[(i+shift)%colors.length][0]),i=>{
+        if(colors[i]===target)g.stageClear();
+        else g.stageFail('이 칸의 배경은 '+colors[i][0]+'이에요. 배경색을 보세요.');
+      });
+      c.querySelectorAll('.paint button').forEach((b,i)=>{
+        const [name,hex]=colors[i];
+        b.style.background=hex;
+        b.style.color=['노랑','주황'].includes(name)?'#16243c':'white';
+        b.insertAdjacentHTML('beforeend','<small>배경 · '+name+'</small>');
+      });
+      function assist(){
+        $('aid').textContent='색각 보조 '+(data.colorAid?'켜짐':'꺼짐');
+        $('aid').setAttribute('aria-pressed',data.colorAid);
+        c.querySelectorAll('.paint small').forEach(el=>el.hidden=!data.colorAid);
+      }
+      assist();
+      g.on($('aid'),'click',()=>{data.colorAid=!data.colorAid;save();assist()});
+    }
+  },
+  {
+    id:25,title:'순서대로 동의',desc:'번호표를 순서대로 처리해 주세요.',hint:'맨 위에 표시된 다음 번호를 찾으세요. 틀려도 선택한 번호는 유지돼요.',
+    init(c,g){
+      const n=g.hot?12:6,down=g.hot&&rand(0,1);
+      let step=0;
+      puzzle(c,'<strong>'+(down?'큰 수부터 ↓':'작은 수부터 ↑')+'</strong><output id="next"></output><div class="tiles"></div>');
+      const next=()=>down?n-step:step+1;
+      const show=()=>$('next').textContent='다음 '+next()+'번　·　완료 '+step+' / '+n;
+      show();
+      const nums=shuffle(range(n).map(i=>i+1));
+      choices(g,c.lastChild,nums,(i,b)=>{
+        if(nums[i]!==next())return g.stageFail('다음은 '+next()+'번이에요. 하트 1개 감소 · 진행 유지');
+        b.disabled=true;b.textContent='✓ '+nums[i];sfx.play('click');
+        if(++step===n)g.stageClear();else show();
+      });
+    }
+  },
+  {
+    id:26,title:'기억력 인증',desc:'빛나는 번호를 기억한 뒤 같은 순서로 누르세요.',hint:'점등이 모두 끝나면 따라 누르세요. 틀리면 같은 순서로 다시 보여드려요.',
+    init(c,g){
+      const seq=pattern(g.hot?5:3);
+      puzzle(c,'<strong id="cue"></strong><div id="pads" class="tiles" style="--cols:2"></div><button id="replay">다시 보기</button>');
+      let pos=0,showing=true;
+      const pads=$('pads'),replay=$('replay');
+      replay.hidden=g.hot;
+      choices(g,pads,['1 ●','2 ▲','3 ■','4 ◆'],(i,b)=>{
+        if(showing)return;
+        if(i!==seq[pos]){
+          showing=true;replay.disabled=true;
+          g.stageFail('기억한 순서와 달라요. 다시 보여드릴게요.');
+          if(g.hearts)g.later(play,700);
+          return;
+        }
+        sfx.play('click');b.classList.add('lit');g.later(()=>b.classList.remove('lit'),135);
+        $('cue').textContent='맞았어요　'+(++pos)+' / '+seq.length;
+        if(pos===seq.length)g.stageClear();
+      });
+      function play(){
+        showing=true;pos=0;replay.disabled=true;
+        $('cue').textContent='준비 · '+seq.length+'번 빛나요';
+        [...pads.children].forEach(b=>{b.disabled=true;b.classList.remove('lit')});
+        seq.forEach((idx,i)=>{
+          const b=pads.children[idx];
+          g.later(()=>{
+            b.classList.add('lit');sfx.play('click');
+            $('cue').textContent=(i+1)+'번째　·　'+(idx+1)+'번';
+          },550+820*i);
+          g.later(()=>b.classList.remove('lit'),1150+820*i);
+        });
+        g.later(()=>{
+          showing=false;replay.disabled=false;
+          [...pads.children].forEach(b=>b.disabled=false);
+          $('cue').textContent='이제 따라 하세요　0 / '+seq.length;
+        },550+seq.length*820);
+      }
+      g.on(replay,'click',play);play();
+    }
+  },
+  {
+    id:27,title:'그림자 인증',desc:'서류 뒤에 숨은 물건의 그림자를 찾았어요. 무엇일까요?',hint:'손잡이와 꼭짓점 등 그림자의 바깥 윤곽을 비교하세요.',
+    init(c,g){
+      const items=shuffle(shapes).slice(0,g.hot?6:4),target=pick(items);
+      const art=(item,color)=>`<svg viewBox="0 0 100 100" aria-hidden="true" fill="${color}"><path d="${item[1]}"/></svg>`;
+      puzzle(c,'<div id="shadow">'+art(target,'#243045')+'</div><div class="tiles icons"></div>');
+      choices(g,c.lastChild,items.map(x=>x[0]),i=>items[i]===target?g.stageClear():g.stageFail('그림자의 윤곽이 달라요. 다시 비교해 보세요.'));
+      c.querySelectorAll('button').forEach((b,i)=>b.insertAdjacentHTML('afterbegin',art(items[i],palette[i][1])));
+    }
+  },
+  {
+    id:28,title:'오타 약관',desc:'문장마다 잘못 찍힌 글자 하나를 고르고 바른 글자로 바꾸세요.',
+    hint:'한 문장에 오타가 하나씩 있어요. 고칠 글자를 먼저 누른 뒤 아래에서 정답을 고르세요.',
+    init(c,g){
+      const rows=shuffle(sentences).slice(0,g.hot?rand(2,3):1);
+      puzzle(c,'<div id="lines"></div><output id="edit">잘못된 글자를 눌러주세요.</output><div class="tiles" id="fix"></div>');
+      let done=0,current;
+      rows.forEach(([text,good,bad])=>{
+        const line=document.createElement('div');
+        $('lines').append(line);
+        const wrong=text.indexOf(good);
+        choices(g,line,[...text.replace(good,bad)],(i,b)=>{
+          if(i!==wrong)return g.stageFail('그 글자는 맞아요. 이 줄에서 다른 글자를 찾아보세요.');
+          current?.classList.remove('chosen');current=b;b.classList.add('chosen');
+          $('edit').textContent='‘'+bad+'’ 대신 들어갈 글자는?';
+          $('fix').replaceChildren();
+          const options=shuffle([good,...shuffle(['뿜','쫑','퐁','쓱','쿵','쏙']).slice(0,2)]);
+          choices(g,$('fix'),options,k=>{
+            if(options[k]!==good)return g.stageFail('문장을 다시 읽고 어울리는 글자를 고르세요.');
+            b.textContent=good;line.classList.add('correct');line.inert=true;b.classList.remove('chosen');
+            $('fix').replaceChildren();sfx.play('click');
+            $('edit').textContent='수정 완료　'+(++done)+' / '+rows.length;
+            if(done===rows.length)g.stageClear();
+          });
+        });
+      });
+    }
+  },
+  {
+    id:29,title:'미로 약관',desc:'파란 점을 끌거나 옆 칸을 눌러 별까지 이동하세요.',
+    hint:'벽이 없는 쪽으로 한 칸씩 이동하세요. 막힌 길은 되돌아올 수 있어요.',
+    init(c,g){
+      const n=g.hot?7:5,edges=makeMaze(n),goal=n*n-1;
+      puzzle(c,'<div id="maze"></div><output id="mazeStatus">● 출발　→　★ 도착</output>');
+      const maze=$('maze'),status=$('mazeStatus');
+      maze.style.setProperty('--n',n);
+      let pos=0,dragging=false;
+      edges.forEach((links,i)=>{
+        const cell=document.createElement('div');
+        if(!links.includes(i+1))cell.classList.add('east');
+        if(!links.includes(i+n))cell.classList.add('south');
+        if(i===goal)cell.textContent='★';
+        maze.append(cell);
+      });
+      maze.firstChild.classList.add('here');
+      function move(to){
+        if(to===pos||g.phase!=='playing')return;
+        if(!edges[pos].includes(to)){
+          dragging=false;
+          status.textContent='벽이에요! 파란 점에서 다시 출발하세요.';
+          if(g.hot)g.stageFail('벽에 닿았어요. 현재 위치에서 다시 시도하세요.');
+          return;
+        }
+        maze.children[pos].classList.remove('here');
+        maze.children[pos].classList.add('visited');
+        pos=to;maze.children[pos].classList.add('here');
+        status.textContent='● 이동 중　→　★ 도착';
+        if(pos===goal)g.stageClear();
+      }
+      gesture(maze,g,(e,first)=>{
+        const r=maze.getBoundingClientRect();
+        const x=Math.floor((e.clientX-r.left-maze.clientLeft)*n/maze.clientWidth);
+        const y=Math.floor((e.clientY-r.top-maze.clientTop)*n/maze.clientHeight);
+        if(first)dragging=true;
+        if(!dragging||x<0||y<0||x>=n||y>=n)return;
+        const dx=x-pos%n,dy=y-Math.floor(pos/n);
+        if(dx&&dy){
+          if(first){dragging=false;status.textContent='파란 점 옆 칸을 눌러주세요.';return}
+          // 빠른 모서리 이동에서 한 칸이 생략돼도 열린 통로만 거쳐 이동한다.
+          if(Math.abs(dx)===1&&Math.abs(dy)===1){
+            const dest=y*n+x;
+            const via=[pos+dx,pos+dy*n].find(v=>edges[pos].includes(v)&&edges[v].includes(dest));
+            if(via!==undefined){move(via);move(dest)}
+          }
+          return;
+        }
+        const count=Math.abs(dx)+Math.abs(dy);
+        if(first&&count>1){dragging=false;status.textContent='파란 점에서 시작하세요.';return}
+        const step=Math.sign(dx)+n*Math.sign(dy);
+        for(let i=0;i<count&&dragging&&g.phase==='playing';i++)move(pos+step);
+      },()=>dragging=false);
+    }
+  },
+  {
+    id:30,title:'가짜 오류창',desc:'약관 인쇄소에서 온 가상 퍼즐입니다.',
+    hint:'인쇄소의 요청을 읽어보세요. 화살표가 있는 도장 문제는 두 번 눌러야 해요.',
+    init(c,g){
+      const task=glitch();
+      puzzle(c,`<div class="notice"><small>종이 마을 인쇄소 · 게임 속 오류 ${task.kind+1}</small><h3>${task.message}</h3><p id="request">${task.goal}</p><div class="tiles" style="--cols:2"></div></div>`);
+      let step=0;
+      choices(g,c.querySelector('.tiles'),task.labels,(i,b)=>{
+        if(task.labels[i]!==task.answers[step])return g.stageFail('인쇄소의 요청과 달라요. 문제를 다시 확인하세요.');
+        sfx.play('stamp');b.disabled=true;
+        if(++step===task.answers.length)g.stageClear();
+      });
+    }
   }
 
 ];
@@ -1388,21 +1694,129 @@ const modes={
   hot:{name:'매운맛',count:20,hearts:3,interval:5,hint:15},
   fire:null, endless:null
 };
-const key='consent.game.v2';
+// 조작형 · 관찰형 · 두뇌형
+const GROUPS=[
+  [2,3,6,8,11,12,13,14,15,16,17,18,19],
+  [1,5,9,10,21,24,27,28],
+  [4,7,20,22,23,25,26,29,30]
+];
+const ENDINGS=['드디어 회원가입 성공','서버 점검 중입니다','비밀번호를 잊어버렸습니다','오늘은 휴무입니다',
+  '새로운 약관이 업데이트되었습니다','이미 가입된 회원입니다','담당자가 퇴근했습니다',
+  '게임이 아직 개발 중입니다','축하합니다! 약관 읽기 자격증 획득','이제 튜토리얼을 시작합니다'];
+function collectEnding(){
+  const missing=ENDINGS.map((_,i)=>i).filter(i=>!data.endings.includes(i));
+  if(!missing.length)return rand(0,ENDINGS.length-1);
+  const id=pick(missing);
+  data.endings.push(id);
+  return id;
+}
+function rank(errors,requests,restarts){
+  if(!errors&&!requests&&!restarts)return 'S';
+  if(errors<=1&&!restarts)return 'A';
+  if(!restarts)return 'B';
+  return 'C';
+}
+const pick=list=>list[rand(0,list.length-1)];
+const range=n=>Array.from({length:n},(_,i)=>i);
+function puzzle(c,html){
+  c.className='puzzle';
+  c.innerHTML=html;
+}
+function choices(g,grid,list,select){
+  list.forEach((label,i)=>{
+    const b=document.createElement('button');
+    b.textContent=label;
+    g.on(b,'click',()=>{if(g.phase==='playing'&&!b.disabled)select(i,b)});
+    grid.append(b);
+  });
+}
+const palette=[['빨강','#c9253e'],['파랑','#1556c9'],['초록','#087746'],['노랑','#ffdc32'],['보라','#8728b6'],['주황','#ff922e']];
+const digits=n=>range(n).map(()=>rand(0,9)).join('');
+function pattern(n){
+  const steps=[];
+  while(steps.length<n)steps.push(pick(range(4).filter(i=>i!==steps.at(-1))));
+  return steps;
+}
+// 직접 그린 그림자 카드의 윤곽
+const shapes=[
+  ['우산','M5 48Q7 12 46 10V4H54V10Q93 12 95 48Q83 37 71 48Q63 39 54 48V78C54 100 23 100 23 78H31C31 89 46 89 46 78V48Q36 39 28 48Q16 37 5 48Z'],
+  ['왕관','M8 22L31 46L50 9L69 46L92 22L81 74H19ZM19 78H81V89H19Z'],
+  ['나무','M42 92V68C2 80 1 34 23 32C21 0 74 0 76 32C103 37 94 80 58 68V92Z'],
+  ['물고기','M7 50Q34 8 75 41L95 20V80L75 59Q34 92 7 50Z'],
+  ['별','M50 4L64 35L98 39L72 62L80 96L50 78L20 96L28 62L2 39L36 35Z'],
+  ['집','M4 47L50 6L96 47H85V91H60V65H40V91H15V47Z'],
+  ['음표','M37 20L86 8V70C86 87 56 88 56 72Q56 57 78 60V30L45 38V81C45 98 14 99 14 83Q14 68 37 71Z'],
+  ['초승달','M69 9C3 -5 0 100 70 91Q88 85 94 71C44 85 29 26 69 9Z']
+];
+// 완성 문장, 바른 글자, 오타. 한 줄에 하나씩만 바꾼다.
+const sentences=[
+  ['해가뜬다','해','햬'],['눈이온다','눈','눙'],['새가난다','새','섀'],
+  ['꽃이핀다','꽃','꼳'],['물을마셔요','물','뮬'],['책을읽어요','책','챡'],
+  ['손을씻어요','씻','싯'],['밥을먹어요','먹','멱'],['옷을입어요','입','잎'],
+  ['문을열어요','열','녈'],['공을던져요','던','덩'],['달이밝아요','밝','박'],
+  ['숲이푸르다','숲','숩'],['비가내려요','내','냬'],['꿈을꿨어요','꿈','끔'],
+  ['불을꺼요','꺼','껌'],['종이울려요','울','웅'],['길을걸어요','걸','겅']
+];
+// 방문하지 않은 이웃만 연결하는 깊이 우선 탐색으로 모든 칸을 잇는다.
+function makeMaze(n){
+  const edges=range(n*n).map(()=>[]);
+  const stack=[0],seen=new Set(stack);
+  while(stack.length){
+    const v=stack.at(-1);
+    const options=[v-n,v+n,v% n?v-1:-1,v%n<n-1?v+1:-1]
+      .filter(w=>w>=0&&w<n*n&&!seen.has(w));
+    if(!options.length){stack.pop();continue}
+    const w=pick(options);
+    edges[v].push(w);edges[w].push(v);
+    stack.push(w);seen.add(w);
+  }
+  return edges;
+}
+function glitch(){
+  const kind=rand(0,4),x=rand(2,6),y=rand(1,4);
+  const make=(message,goal,answers,extras)=>({kind,message,goal,answers,labels:shuffle([...answers,...extras])});
+  if(kind===0)return make(pick(['풀 한 방울이 모자라요','종이 수량이 어긋났어요']),x+' + '+y+' 장을 골라주세요.',[x+y],[x+y-1,x+y+1,x+y+3]);
+  if(kind===1){
+    const k=rand(2,4);
+    return make(pick(['번호표가 사라졌어요','빈 서랍을 찾았어요']),[x,x+k,'?',x+3*k].join(' → ')+'　같은 간격으로 빈칸 채우기',[x+2*k],[x+2*k+1,x+2*k-1,x+2*k+3]);
+  }
+  if(kind===2){
+    const shapes=shuffle(['별','구름','하트','초승달']);
+    return make(pick(['도장이 잠들었어요','봉투 장식이 사라졌어요']),shapes[0]+' → '+shapes[1]+' 순서로 눌러주세요.',shapes.slice(0,2),shapes.slice(2));
+  }
+  if(kind===3){
+    const labels=shuffle(['깃털','바위','솜털','풍선']);
+    return make(pick(['저울이 기울었어요','무게가 너무 무거워요']),'가장 무거운 물건을 빼주세요. 모두 손바닥 크기예요.',['바위'],labels.filter(s=>s!=='바위'));
+  }
+  const values=shuffle(range(9).map(i=>i+1)).slice(0,4).sort((a,b)=>a-b);
+  const high=rand(0,1);
+  return make(pick(['정렬 요정이 늦잠을 잤어요','서류 더미가 섞였어요']),high?'가장 큰 수를 고르세요.':'가장 작은 수를 고르세요.',[high?values.pop():values.shift()],values);
+}
+
+const key='consent.game.v3';
 const awards=['첫 서명','순한맛 완주자','매운맛 완주자','약관 수집가','무결점 서명'];
 function restore(){
-  let raw;
-  try{raw=JSON.parse(localStorage.getItem(key))}catch{}
-  if(raw?.version!==2)raw={};
+  function read(name,version){
+    try{
+      const obj=JSON.parse(localStorage.getItem(name));
+      if(obj?.version===version)return obj;
+    }catch{}
+  }
+  const raw=read(key,3)||read('consent.game.v2',2)||{};
+  const legacy=raw.version===2;
   const count=n=>Number.isSafeInteger(n)&&n>=0?n:0;
-  const data={version:2,plays:count(raw.plays),mistakes:count(raw.mistakes),muted:raw.muted===true,
+  const data={version:3,legacyBest:{},colorAid:!legacy&&raw.colorAid===true,
+    endings:ENDINGS.map((_,i)=>i).filter(i=>!legacy&&Array.isArray(raw.endings)&&raw.endings.includes(i)),
+    plays:count(raw.plays),mistakes:count(raw.mistakes),muted:raw.muted===true,
     mode:raw.mode==='hot'?'hot':'mild',seen:[],wins:{},best:{},titles:awards.filter(x=>Array.isArray(raw.titles)&&raw.titles.includes(x))};
   for(const {id} of STAGES){
-    data.wins[id]=count(raw.wins?.[id]);
-    if(data.wins[id]||Array.isArray(raw.seen)&&raw.seen.includes(id))data.seen.push(id);
+    data.wins[id]=legacy&&id>20?0:count(raw.wins?.[id]);
+    if(data.wins[id]||(!legacy||id<=20)&&Array.isArray(raw.seen)&&raw.seen.includes(id))data.seen.push(id);
   }
   for(const mode of ['mild','hot']){
-    const t=raw.best?.[mode];
+    const prev=(legacy?raw.best:raw.legacyBest)?.[mode];
+    if(Number.isFinite(prev)&&prev>0)data.legacyBest[mode]=prev;
+    const t=!legacy&&raw.best?.[mode];
     if(Number.isFinite(t)&&t>0)data.best[mode]=t;
   }
   return data;
@@ -1488,6 +1902,7 @@ class GameManager {
     this.jobs=new Set();
     sfx.muted=data.muted;
     this.syncSound();
+    $('request-hint').onclick=()=>{if(this.phase==='playing')this.reveal(true)};
     $('sound-toggle').onclick=()=>this.sound();
     $('leave').onclick=()=>{
       if(this.phase==='playing' && confirm('현재 진행을 끝내고 메뉴로 돌아갈까요?'))this.home();
@@ -1509,7 +1924,7 @@ class GameManager {
     this.elOverlay.classList.remove('hidden');
     this.elOverlay.scrollTop=0;
     this.elArea.replaceChildren();
-    $('app').querySelectorAll('main,header').forEach(el=>el.inert=true);
+    $('app').querySelectorAll('main,header,#hint-slot').forEach(el=>el.inert=true);
     this.panel.innerHTML=art+'<h1>'+title+'</h1><p>'+desc+'</p>';
     if(volatile)this.panel.insertAdjacentHTML('beforeend','<p>저장소를 사용할 수 없어 이 탭에서만 기록됩니다.</p>');
   }
@@ -1524,16 +1939,17 @@ class GameManager {
   back(){this.action('메인 메뉴',()=>this.home())}
   home(){
     this.panelView('동의 좀 하게 해주세요!', '약관에 숨은 장난을 풀고 동의 버튼을 찾아보세요.',
-    `<div class="logo"><div class="sheet"><i></i><i></i><i></i><b>✓</b></div></div><div class="edition">약관 탈출 게임　·　V2.0</div>`);
+    `<div class="logo"><div class="sheet"><i></i><i></i><i></i><b>✓</b></div></div><div class="edition">가상 약관 게임　·　V3.0</div>`);
     this.action('게임 시작 <span>→</span>',()=>this.startGame(),true,'start-btn');
     this.action('난이도 선택 <span>'+this.mode.name+'　›</span>',()=>this.choose(),false,'difficulty');
-    this.action('약관 도감 <span>'+data.seen.length+' / 20　›</span>',()=>this.book(),false,'book');
+    this.action('약관 도감 <span>'+data.seen.length+' / 30　›</span>',()=>this.book(),false,'book');
+    this.action('엔딩 도감 <span>'+data.endings.length+' / 10　›</span>',()=>this.endings(),false,'endings');
     this.action('최고 기록 <span>'+seconds(data.best[data.mode])+'　›</span>',()=>this.records(),false,'records');
     this.action('설정 <span>›</span>',()=>this.settings(),false,'settings');
-    this.panel.insertAdjacentHTML('beforeend','<footer>가상의 게임입니다. 실제 약관 동의나<br>개인정보 수집은 이루어지지 않습니다.</footer>');
+    this.panel.insertAdjacentHTML('beforeend','<footer>법적 효력이 없는 가상 약관 게임입니다.<br>실제 가입이나 개인정보 수집은 없습니다.</footer>');
   }
   choose(){
-    this.panelView('난이도 선택','시간제한 없이 내 속도로 도전하세요.');
+    this.panelView('난이도 선택','시간제한 없이 내 속도로 도전하세요.<br>자동 힌트는 등급에 영향을 주지 않아요.<br>직접 요청하면 최고 A등급까지 받을 수 있어요.');
     for(const [id,m] of Object.entries(modes)){
       if(!m)continue;
       this.action(m.name+(data.mode===id?' ✓':'')+`<small>${m.count}종 · 하트 ${m.hearts}개 · ${m.interval}단계마다 저장 · ${m.hint}초 후 힌트</small>`,()=>{data.mode=id;save();this.home()},data.mode===id,id);
@@ -1541,7 +1957,7 @@ class GameManager {
     this.back();
   }
   book(){
-    this.panelView('약관 도감',`발견 ${data.seen.length} / 20 · ${this.mode.name}<br>클리어한 약관을 눌러 연습하세요.`);
+    this.panelView('약관 도감',`발견 ${data.seen.length} / 30 · ${this.mode.name}<br>클리어한 약관을 눌러 연습하세요.`);
     this.back();
     for(const {id,title} of STAGES){
       const n=data.wins[id];
@@ -1549,31 +1965,60 @@ class GameManager {
     }
     this.back();
   }
+  endings(){
+    this.panelView('엔딩 도감',data.endings.length+' / 10 수집 · 완주하면 새 엔딩을 먼저 만나요.');
+    this.back();
+    ENDINGS.forEach((name,i)=>{
+      const found=data.endings.includes(i);
+      this.panel.insertAdjacentHTML('beforeend',`<div class="endingRow ${found?'found':''}"><b>${String(i+1).padStart(2,'0')}</b> ${found?name:'미발견'}</div>`);
+    });
+    this.back();
+  }
   records(){
-    this.panelView('최고 기록',`순한맛　${seconds(data.best.mild)}<br>매운맛　${seconds(data.best.hot)}<br><br>일반 플레이 ${data.plays}회 · 실수 ${data.mistakes}회<br><br><b>획득한 칭호</b><br>${data.titles.join(' · ')||'첫 동의를 완료해 보세요.'}`);
+    this.panelView('최고 기록',`<b>V3.0</b><br>순한맛　${seconds(data.best.mild)}<br>매운맛　${seconds(data.best.hot)}<br><br><b>V2.0 보관 기록</b><br>순한맛　${seconds(data.legacyBest.mild)}<br>매운맛　${seconds(data.legacyBest.hot)}<br><br>일반 플레이 ${data.plays}회 · 실수 ${data.mistakes}회<br><br><b>획득한 칭호</b><br>${data.titles.join(' · ')||'첫 동의를 완료해 보세요.'}`);
     this.back();
   }
   settings(){
     this.panelView('설정','기록과 설정은 현재 브라우저에만 저장됩니다.<br>실제 마이크나 카메라는 사용하지 않습니다.');
+    this.action('색각 보조 <span>'+(data.colorAid?'켜짐':'꺼짐')+'</span>',()=>{data.colorAid=!data.colorAid;save();this.settings()},false,'color-aid');
     this.action('효과음 <span>'+(sfx.muted?'꺼짐':'켜짐')+'</span>',()=>{this.sound();this.settings()},false,'mute');
     this.back();
   }
 
-  // 피셔-예이츠(Fisher-Yates) 무작위 셔플
-  shuffleStages() {
-    const arr = [...STAGES];
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
+  // 세 유형을 매 묶음마다 한 번씩 뽑되 경계에서도 같은 유형을 피한다.
+  shuffleStages(count=this.mode.count){
+    const pools=GROUPS.map(group=>shuffle(STAGES.filter(s=>group.includes(s.id))));
+    const result=[];
+    let last=-1;
+    while(result.length<count){
+      const order=shuffle([0,1,2]);
+      if(order[0]===last)[order[0],order[1]]=[order[1],order[0]];
+      for(const type of order){
+        result.push(pools[type].pop());last=type;
+        if(result.length===count)break;
+      }
     }
-    return arr;
+    return result;
   }
-
+  reveal(manual){
+    if(this.revealed)return;
+    this.revealed=true;
+    clearTimeout(this.hintTimer);
+    if(manual)this.requested++;else this.automatic++;
+    $('request-hint').hidden=true;
+    $('hint-kind').textContent=manual?'요청':'자동';
+    this.elHintBar.style.visibility='visible';
+    this.elHintText.scrollTop=0;
+  }
   startGame(practiceId=null){
     this.practice=practiceId;
-    this.activeStages=practiceId?[STAGES.find(s=>s.id===practiceId)]:this.shuffleStages().slice(0,this.mode.count);
+    this.activeStages=practiceId?[STAGES.find(s=>s.id===practiceId)]:this.shuffleStages();
     this.elapsedSec=0;
     this.runErrors=0;
+    this.requested=this.automatic=this.restarts=0;
+    this.initialSeen=data.seen.length;
+    this.initialTitles=new Set(data.titles);
+    this.cleared=new Set();
     if(!practiceId)data.plays++;
     this.resume(0);
   }
@@ -1581,7 +2026,7 @@ class GameManager {
     this.hearts=this.mode.hearts;
     this.currentIdx=index;
     this.elOverlay.classList.add('hidden');
-    $('app').querySelectorAll('main,header').forEach(el=>el.inert=false);
+    $('app').querySelectorAll('main,header,#hint-slot').forEach(el=>el.inert=false);
     this.loadStage(index);
   }
   startClock(){
@@ -1610,10 +2055,11 @@ class GameManager {
     this.elCard.getAnimations({subtree:true}).forEach(a=>a.cancel());
     this.elArea.querySelectorAll('*').forEach(node=>node.onclick=null);
     this.elToast.classList.remove('show');
+    this.elToast.getAnimations().forEach(a=>a.cancel());
     this.elCard.classList.remove('shake','passed');
   }
   updateHUD(){
-    this.elStageInd.textContent=this.practice?'연습':`약관 ${this.currentIdx+1} / ${this.activeStages.length}`;
+    this.elStageInd.textContent=this.practice?'연습':`가상 ${this.currentIdx+1} / ${this.activeStages.length}`;
     this.elHearts.textContent='♥'.repeat(this.hearts)+'♡'.repeat(this.mode.hearts-this.hearts);
   }
   loadStage(index){
@@ -1629,13 +2075,19 @@ class GameManager {
     this.elDesc.textContent=stage.desc;
     this.elHintText.textContent=stage.hint;
     this.elHintBar.style.visibility='hidden';
+    this.revealed=false;
+    $('request-hint').hidden=false;
+    $('request-hint').textContent='힌트 보기 · '+this.mode.hint+'초 후 자동 표시';
+    this.elCard.scrollTop=0;
     this.elArea.replaceChildren();
     this.elArea.removeAttribute('style');
     this.elArea.className='';
     this.elArea.inert=false;
+    this.elArea.scrollTop=0;
     this.elArea.dataset.id=stage.id;
+    this.elArea.dataset.category=['조작','관찰','두뇌'][GROUPS.findIndex(ids=>ids.includes(stage.id))];
     stage.init(this.elArea,this);
-    this.hintTimer=this.later(()=>this.elHintBar.style.visibility='visible',this.mode.hint*1000);
+    this.hintTimer=this.later(()=>this.reveal(false),this.mode.hint*1000);
     this.startClock();
   }
   showToast(msg){
@@ -1655,6 +2107,7 @@ class GameManager {
     if(!this.lock())return;
     this.cleanup();
     const id=this.activeStages[this.currentIdx].id;
+    this.cleared.add(id);
     data.wins[id]++;
     award(0);
     if(STAGES.every(s=>data.wins[s.id]))award(3);
@@ -1677,7 +2130,7 @@ class GameManager {
     save();
     sfx.play('fail');
     this.updateHUD();
-    this.elHintBar.style.visibility='visible';
+    this.reveal(false);
     this.elCard.classList.add('shake');
     this.showToast(reason);
     this.later(()=>{
@@ -1688,6 +2141,24 @@ class GameManager {
       this.startClock();
     },550);
   }
+  summary(ok){
+    const titles=data.titles.filter(t=>!this.initialTitles.has(t));
+    const rows=[
+      ['총 플레이 시간',seconds(this.elapsedSec)],['클리어한 약관',this.cleared.size+' / '+this.activeStages.length],
+      ['실수',this.runErrors+'회'],['힌트 자동 표시',this.automatic+'회'],['힌트 직접 사용',this.requested+'회'],
+      ['체크포인트 재시작',this.restarts+'회'],['남은 하트','♥ '+this.hearts],
+      ['신규 약관 등록',data.seen.length-this.initialSeen+'종'],['새로 획득한 칭호',titles.join(' · ')||'없음']
+    ];
+    const grade=ok?rank(this.runErrors,this.requested,this.restarts):'미완주';
+    this.panel.insertAdjacentHTML('beforeend',`<div class="receipt">
+      <div>클리어 등급 <strong id="grade">${grade}</strong></div>
+      ${rows.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}
+      </div><details><summary>등급 기준 · 자동 힌트는 감점 없음</summary>
+      재시작 없이 완주하면 높은 등급부터 적용합니다.<br>
+      S　실수와 직접 힌트 사용 모두 0회<br>A　실수 1회 이하<br>B　그 외 재시작 없는 완주<br>
+      C　체크포인트 재시작 후 완주</details>`);
+  }
+
   endGame(ok,reason){
     if(this.practice){
       this.panelView(ok?'연습 완료!':'연습 종료',ok?'도감에 클리어 횟수를 더했습니다.<br>최고 기록에는 반영되지 않습니다.':reason);
@@ -1698,11 +2169,17 @@ class GameManager {
       const record=!best||this.elapsedSec<best;
       if(record)data.best[data.mode]=this.elapsedSec;
       award(this.hot?2:1);if(!this.runErrors)award(4);save();
-      this.panelView('모두 동의했습니다!',`${this.mode.name} ${this.activeStages.length}종 · ${seconds(this.elapsedSec)} · ♥ ${this.hearts}<br>${record?'새 최고 기록!':'최고 기록 '+seconds(best)}<br><br>드디어 본 게임을 시작할 수 있습니다.<br>본 게임은 다음 업데이트에 공개됩니다 😜`,'<div class="overlay-icon">🏆</div>');
+      const ending=collectEnding();
+      save();
+      this.panelView('모두 동의했습니다!',this.mode.name+' · '+(record?'새 최고 기록!':'최고 기록 '+seconds(best)));
+      this.summary(true);
+      this.panel.insertAdjacentHTML('beforeend',`<div class="finale"><small>가상 엔딩　${ending+1} / 10</small><br>${ENDINGS[ending]}</div>`);
+      this.action('엔딩 도감',()=>this.endings(),false,'endings');
       this.action('새 순서로 다시 하기',()=>this.startGame(),true);
     }else{
       this.panelView('하트를 다 썼어요',reason+'<br>현재 기록 '+seconds(this.elapsedSec)+' · 같은 순서로 이어갈 수 있어요.');
-      this.action('제'+(this.checkpointIdx+1)+'조부터 이어하기',()=>this.resume(this.checkpointIdx),true,'checkpoint-btn');
+      this.summary(false);
+      this.action('제'+(this.checkpointIdx+1)+'조부터 이어하기',()=>{this.restarts++;this.resume(this.checkpointIdx)},true,'checkpoint-btn');
       this.action('새 순서로 처음부터 하기',()=>this.startGame());
     }
     this.back();
