@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>동의 좀 하게 해주세요! · V5.2</title>
+<title>동의 좀 하게 해주세요! · V5.3</title>
 <style>
   :root {
     --bg: #f2f4f7;
@@ -941,6 +941,135 @@
 @media(prefers-reduced-motion:reduce){.sway,#gear30{animation:none}}
 
 #bolts button:disabled{pointer-events:none;opacity:.4!important}
+/* V5.3 field guide */
+#stage-area.meadow{container-type:size;justify-content:center;align-items:center;gap:6px;padding:9px;background:radial-gradient(ellipse at 0 95%,#d5edc6,transparent 52%),linear-gradient(#f5fbf2,#e4f3d9);border-color:#d5e7ce;color:#184534}
+.meadow button{border-radius:12px;min-height:44px;border:1px solid #a5c8ad;background:#fff;font-size:14px;font-weight:750;color:#1e5741}
+.meadow button:disabled{cursor:default}
+#flight{display:flex;gap:5px;width:100%}
+#flight button{flex:1;padding:4px 2px;white-space:nowrap}
+#flight #clearBee{flex:.69}
+#flight button:disabled{opacity:.58}
+#flight #flyBee{background:#116d52;color:white;border-color:transparent;box-shadow:0 2px #104f40}
+#flight .flyReady{animation:liftBee .92s infinite alternate}
+@keyframes liftBee{to{box-shadow:0 0 0 4px #5bd3a5}}
+.beeStats,.beeStats b,.beeStats span{display:flex;align-items:center;gap:5px}
+.beeStats{width:100%;justify-content:space-between;font-size:14px;min-height:30px}
+.beeStats svg{width:26px}
+.beeStats span{font-weight:700;font-size:13px}
+.beeStats strong{color:#922956;font-size:16px}
+.beeStats i{font:900 17px/20px sans-serif;display:inline-block;width:21px;text-align:center;background:#bafa75;border:1px solid #6da950;border-radius:6px}
+#hive{position:relative;isolation:isolate;flex:none;width:min(100%,360px,calc(100cqh - 121px));aspect-ratio:1;background:#d4e6c8;border-radius:16px;box-shadow:0 4px #a8c5a0,0 0 0 3px #b4d2ae}
+#beds,#trail,#sprites{position:absolute;inset:0;width:100%;height:100%}
+#beds{display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr)}
+#beds button{border-radius:20%;padding:0;margin:1.5px;min-height:0;min-width:0;display:grid;place-items:center;border:0;background:#f9fbf0;color:#788f74;font:bold clamp(16px,6cqw,24px) sans-serif}
+#beds .near{background:#c0f782;color:#236119;box-shadow:inset 0 0 0 2px #73b748}
+#beds .boulder{background:#aecba9}
+#beds svg{width:94%}
+#beds .nectar{background:#fff1a0;box-shadow:inset 0 0 0 2px #edb443}
+#beds .beestart{background:#fff7ce}
+#beds .seeded{background:#ffede9}
+#beds .badBed{background:#ffd4cc;box-shadow:inset 0 0 0 2px #d12b3b}
+#beds .hereBee{border:2px solid #207e50}
+#beds .badBed.hereBee{border-color:#be3043}
+#sprites,#trail,#honeybee{pointer-events:none}
+#trail polyline{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 15}
+#trail .backTrail{stroke:white;stroke-width:12;stroke-dasharray:none;opacity:.9}
+#trail .okTrail{stroke:#197050}
+#trail .badTrail,.noPass path{stroke:#d21e36;stroke-width:9;stroke-dasharray:11 12}
+.noPass path{stroke-dasharray:none}
+#sprites>span,#honeybee{display:grid;place-items:center;position:absolute;translate:-50% -50%;width:calc(87% / var(--n));aspect-ratio:1}
+#sprites svg,#honeybee svg{width:100%;display:block;overflow:visible}
+#sprites>span>b{position:absolute;bottom:-3%;right:-5%;background:#79315a;color:white;font:750 11px/17px sans-serif;text-align:center;width:17px;border-radius:100%}
+#sprites .bouquet{display:flex;justify-content:center;width:100%;translate:0 -12%}
+#sprites .bouquet svg{width:52%;margin:0 -9%}
+#sprites .bouquet svg:nth-child(2){translate:0 -28%}
+#sprites em{position:absolute;bottom:-4%;font-style:normal;font-weight:850;font-size:clamp(10px,3.6cqw,13px);color:#674111}
+#sprites .visitedBee{opacity:.45}
+#honeybee{transition:left .245s linear,top .245s linear;filter:drop-shadow(0 2px 1px #67482438)}
+#honeybee svg{animation:beeFlutter 1.4s ease-in-out infinite alternate}
+@keyframes beeFlutter{to{transform:translateY(-6%) rotate(6deg)}}
+#beeMsg{display:grid;place-items:center;width:100%;height:26px;font-weight:700;font-size:13px;text-align:center;line-height:1.25}
+#beeMsg.beeWarn{background:#ffe2df;border-radius:7px;color:#a51b2b}
+@container(max-height:370px){
+ #hive{width:min(100%,calc(100cqh - 111px))}
+ .beeStats{min-height:25px;font-size:13px}
+ .beeStats svg{width:22px}
+ #beeMsg{font-size:12px;height:24px}
+ #flight button{font-size:13px}
+}
+@media(max-height:660px){#stage-area.meadow{padding:5px;gap:4px}}
+
+#hint-slot:has(#how53:not([hidden])){display:flex;justify-content:center;gap:6px;align-items:center}
+#how53:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:0 12px;min-height:44px;min-width:44px;border-radius:24px;background:#e4eeff;color:#214f9f;font-family:inherit;font-size:12px;font-weight:bold;border:1px solid #c4d9fc;white-space:nowrap}
+#how53:not([hidden])+#request-hint{padding:0 10px}
+#hint-slot:has(#request-hint[hidden]) #how53:not([hidden]){position:absolute;left:5px;z-index:1;font-size:0;gap:0;padding:0}
+#how53:not([hidden])~#hint-bar{padding:4px 6px 4px 53px;gap:5px}
+#how53:not([hidden])~#hint-bar #hint-kind{font:bold 12px sans-serif;white-space:nowrap}
+#how53:not([hidden])~#hint-bar #hint-kind svg{display:none}
+#hint-text{word-break:keep-all;overflow-wrap:anywhere;line-height:1.36}
+#stage-desc{word-break:keep-all;text-wrap:balance;color:#465d7e}
+#manual53{width:min(355px,93vw);max-height:93dvh;margin:auto;color:#1c3457;border:0;background:#fff;padding:20px;border-radius:24px;box-shadow:0 16px 60px #091e4052;word-break:keep-all;overscroll-behavior:contain}
+#manual53::backdrop{background:#11264494;backdrop-filter:blur(3px)}
+.lessonHead{font-weight:750;letter-spacing:1px;color:#3762af;font-size:12px}
+#lessonTitle{margin:5px 0 14px;font-size:22px}
+#demo53{text-align:center;background:#edf4ff;padding:6px 0 10px;border-radius:15px;color:#285196}
+#demo53>svg{display:block;margin:auto;width:210px}
+#demo53:has(.tinyBeds){background:#edf9e7;color:#156441}
+#demo53 small{font-weight:700;font-size:12px}
+#demo53 text{text-anchor:middle;stroke:none;fill:#143c79;font-size:19px;font-weight:800}
+#rule53,#more53{font-size:14px;margin:10px 0;line-height:1.55}
+#rule53{font-weight:bold;font-size:15px}
+#got53{margin-top:4px;border-radius:13px;border:none;background:#245ecc;color:white;font-size:16px;min-height:48px;width:100%;font-weight:bold}
+.tinyBeds{position:relative;margin:4px auto 6px;display:grid;background:#cfe4c9;grid-template-columns:repeat(3,60px);grid-template-rows:60px 60px;width:180px;border-radius:14px}
+.tinyBeds span{display:grid;place-items:center;background:#f8ffef;margin:2px;border-radius:12px}
+.tinyBeds>svg{position:absolute;inset:0;width:100%}
+.tinyBeds span svg{width:78%;z-index:1}
+.tinyBeds span:nth-child(4),.tinyBeds span:nth-child(5){background:#bcf881;color:#255c20;font-size:26px}
+.tinyBeds span:nth-child(5):before{content:'＋';position:absolute}
+.popFlower svg{animation:bud53 4s infinite}
+.tinyBeds i{position:absolute;top:0;left:2px;width:55px;z-index:2;animation:buzz53 4s infinite ease-in-out}
+@keyframes bud53{0%,10%{scale:0}23%{scale:1.1}30%,100%{scale:1}}
+@keyframes buzz53{0%,24%{translate:0 0}40%{translate:0 60px}56%,63%{translate:60px 60px}78%{translate:120px 60px}94%,100%{translate:120px 0}}
+#guideLayer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.next53 rect:last-child{animation:halo53 .95s infinite alternate ease-in-out;fill:#ac7cf717}
+.future53{opacity:.83}
+.trace53{stroke-dasharray:9 5;animation:trace53 .72s infinite linear}
+@keyframes halo53{to{stroke:#9022b7;stroke-width:5;fill:#ac7cf735}}
+@keyframes trace53{to{stroke-dashoffset:-28}}
+#demo53>svg>circle:first-child,.stepDemo rect{animation:tap53 2s infinite}
+.stepDemo rect{animation-delay:inherit}
+.dragDemo{animation:drag53 2s infinite}
+.turnDemo{transform-origin:center;animation:turn53 3s infinite}
+.beatDemo{animation:beat53 1.25s infinite}
+.holdDemo{animation:hold53 2s infinite}
+@keyframes tap53{10%,30%{fill:#a1edc5}35%,100%{fill:white}}
+@keyframes drag53{15%{translate:0}75%,100%{translate:130px}}
+@keyframes turn53{25%{rotate:90deg}50%{rotate:180deg}75%{rotate:270deg}100%{rotate:360deg}}
+@keyframes beat53{70%,100%{translate:0 40px;fill:#81e5a2}}
+@keyframes hold53{45%,55%{translate:0 -30px}}
+@media(prefers-reduced-motion:reduce){#demo53 *,#honeybee svg,#guideLayer *,#flight .flyReady{animation:none!important}}
+
+#hint-slot:has(#request-hint[hidden]) #how53:not([hidden]){font-size:11px;border-radius:14px}
+#hint-slot:has(#request-hint[hidden]) #how53 svg{display:none}
+#beds .soil:not(.near){border:1px dashed #9cb699}
+#beds .lastHop{background:#cbfb8b;box-shadow:inset 0 0 0 3px #6da83b}
+#beds .isolated53:after{content:'×';position:absolute;z-index:6;color:#fff;font:900 17px/19px sans-serif;width:20px;background:#bd152b;border-radius:50%;translate:-45% -45%}
+#sprites>span:not(:has(.bouquet))>svg{width:82%;translate:-5% -3%}
+#hive.completeBee{box-shadow:0 4px #53a26c,0 0 0 3px #56b477}
+#app:has(.meadow) #toast.show{top:6px;bottom:auto;max-width:96%;font-size:12px}
+#app:has(.meadow) #toast.show .pet{width:24px}
+#stage-area.meadow #beds .near{font-weight:900}
+#stage-area.meadow #beds .soil:active{background:#fff19d}
+#guideLayer .next53{filter:drop-shadow(0 1px 2px #43158b44)}
+#app:has(.meadow)~#guideLayer .future53{opacity:.65}
+#app:has(.meadow)~#guideLayer .next53 rect:last-child{stroke-width:4;animation:halo53 .85s infinite alternate}
+@media(prefers-reduced-motion:reduce){#app:has(.meadow)~#guideLayer .next53 rect:last-child{animation:none}}
+
+.meadowSky,.meadowBank{position:absolute;pointer-events:none;left:0;width:100%;height:clamp(0px,calc((100cqh - 484px)/2),86px)}
+.meadowSky{top:0}
+.meadowBank{bottom:0}
+@container(max-height:557px){.meadowSky,.meadowBank{display:none}}
+
 </style>
 </head>
 <body>
@@ -956,7 +1085,7 @@
   </header>
 
   <div id="hint-slot">
-    <button id="request-hint">힌트 보기</button>
+    <button id="how53" aria-label="조작법" aria-haspopup="dialog" aria-controls="manual53" hidden></button><button id="request-hint">힌트 보기</button>
     <div id="hint-bar" aria-live="polite"><b id="hint-kind"></b><span id="hint-text"></span><button id="nextHint">다음</button></div>
   </div>
 
@@ -976,6 +1105,16 @@
     <section id="panel"></section>
   </div>
 </div>
+
+<svg id="guideLayer" aria-hidden="true"></svg>
+<dialog id="manual53" aria-labelledby="lessonTitle">
+ <div class="lessonHead">종이 마을　/　놀이 수첩</div>
+ <h2 id="lessonTitle"></h2>
+ <div id="demo53" aria-hidden="true"></div>
+ <p id="rule53"></p>
+ <p id="more53"></p>
+ <button id="got53">알겠어요</button>
+</dialog>
 
 <script>
 /**
@@ -2944,7 +3083,7 @@ remake(36,'동의 버튼 낚시','바다 우체통에 빠진 버튼을 건져주
     if(!first)return;
     if(caught){hold=true;return}
     if(pos!==dest||!clear){
-      g.noteMiss();$('tension').textContent=pos!==dest?'동의 바로 위를 노려요.':'길이 막혔어요. 물고기와 부표를 기다려요.';return;
+      g.noteMiss(pos!==dest?'줄과 버튼의 위치가 달라요.':'물고기나 부표가 지나가고 있어요.');$('tension').textContent=pos!==dest?'동의 바로 위를 노려요.':'길이 막혔어요. 물고기와 부표를 기다려요.';return;
     }
     caught=true;progress=critical=0;tension=40;
     cast.textContent='감기';sea.classList.add('caught');sfx.play('click');
@@ -2967,7 +3106,7 @@ remake(36,'동의 버튼 낚시','바다 우체통에 빠진 버튼을 건져주
     if(progress>=1)return g.stageClear();
     if(critical>1.3){
       caught=hold=false;sea.classList.remove('caught');mail.style.bottom='4%';cast.textContent='내리기';
-      $('tension').textContent=tension<5?'줄이 풀렸어요. 다시 내려요.':'너무 당겼어요. 다시 내려요.';g.noteMiss();
+      $('tension').textContent=tension<5?'줄이 풀렸어요. 다시 내려요.':'너무 당겼어요. 다시 내려요.';g.noteMiss($('tension').textContent);
     }
   });
 });
@@ -3033,7 +3172,7 @@ remake(29,'미로 약관','닫힌 문이 있는 종이 미로입니다. 파란 �
     if(!edges[pos].includes(to)||locked){
       follow=false;
       $('mazeStatus').textContent=locked?'먼저 '+locked.letter.toLowerCase()+' 칸을 밟으세요.':'벽이에요. 그 자리에서 다시 이동하세요.';
-      g.noteMiss();return;
+      g.noteMiss($('mazeStatus').textContent);return;
     }
     cells[pos].classList.remove('here');cells[pos].classList.add('visited');pos=to;
     const idx=gates.findIndex(d=>d.key===pos);
@@ -3064,7 +3203,7 @@ for(const m of remakes){
 }
 
 const prev51=STAGES.slice(),prev4=prev51.map(m=>original.get(m.id)||m);
-const editions=['V4.0','V5.1','V5.2'];
+const editions=['V4.0','V5.1','V5.2','V5.3'];
 const revisions=new Map();
 const notesKey='consent.local.reviews.52';
 function loadNotes(){
@@ -3139,8 +3278,9 @@ stage52(1,'제0조의 다락방','마을 기록관에서 사라진 방을 찾으
  $('article').textContent='조항을 펼쳐 책갈피를 모으세요.';
  list('attic',range(n*n).map(i=>'<i></i>'+(1+Math.floor(i/n))+'층 '+(1+i%n)),j=>{
  if(clauses.slice(0,3).some(v=>!seen.has(files.indexOf(v))))return bad('유효한 조항 세 장이 필요해요.');
- if(j===y*n+x)win();else bad('층과 이동 방향을 다시 확인해요.')});
+ if(j===y*n+x)win();else bad(Math.floor(j/n)!==y?'층이 달라요. 위에서 세고 이동 방향을 반영해요.':'층은 맞아요. 좌우 이동을 다시 확인해요.')});
  help('조항을 모두 읽고 위에서 '+(y+1)+'층 왼쪽 '+(x+1)+'칸을 열어요.');
+ if(game.guided)game.aim=()=>{const i=files.findIndex((v,j)=>!seen.has(j)&&clauses.indexOf(v)<3);return i<0?btn53('#attic',y*n+x,'이 방을 열어 보세요.'):btn53('#pages',i,'이 조항을 펼쳐 단서를 모아요.')};
 });
 stage52(2,'달아난 단추','길막이와 향기로 동의 단추를 둥지로 유인하세요.','점선은 단추가 가려는 길이에요.','먼저 지름길을 막고 둥지에 향기를 놓으세요.',({l,g,board,list,help,bad,win,variant})=>{
  const n=l>1?4:3,display=shuffle(range(n)),kind=l?variant:0,route=readOrder(display,kind),goal=route[l>1?2:1],count=l>1?2:1;
@@ -3151,7 +3291,7 @@ stage52(2,'달아난 단추','길막이와 향기로 동의 단추를 둥지로 
    if(i<2){mode=i;focusOne(b);return}
    const exit=route.find(v=>!blocks.has(v));
    busy=true;const runner=$('runner');runner.style.transition='left .35s,top .55s';runner.style.left=(exit+.5)*100/n+'%';runner.style.top='78%';
-   g.later(()=>{if(exit===goal&&scent===goal)return win();busy=false;runner.style.transition='';runner.style.top='25%';bad(exit!==goal?'선호하는 길이 열려 있어요.':'둥지에 향기가 없어요.')},600);
+   g.later(()=>{if(exit===goal&&scent===goal)return win();busy=false;runner.style.transition='';runner.style.top='25%';bad(exit!==goal?(exit+1)+'번 길이 먼저 열려 있어요.':'둥지에 향기가 없어요.')},600);
  });focusOne(tools[0]);
  function draw(){
   list('ways',range(n).map(i=>(i+1)+' '+(blocks.has(i)?'벽':i===scent?'향기':i===goal?'둥지':'길')),(i)=>{
@@ -3165,6 +3305,12 @@ stage52(2,'달아난 단추','길막이와 향기로 동의 단추를 둥지로 
  }
  draw();loop(g,t=>{if(!busy)$('runner').style.left=50+35*Math.sin(t*(1+variant*.3))+'%'});
  help('길막이 '+route.slice(0,count).map(ord).join(', ')+'번 · 향기 '+(goal+1)+'번 → 출발');
+ if(game.guided)game.aim=()=>{
+ const need=route.slice(0,count),extra=[...blocks].find(v=>!need.includes(v)),gap=need.find(v=>!blocks.has(v));
+ if(busy)return cue('#runner','단추가 달려가고 있어요.');
+ if(extra!=null||gap!=null)return mode?btn53('#bait',0,'먼저 길막이를 골라요.'):btn53('#ways',extra??gap,extra!=null?'이 벽을 눌러 치워요.':'이 길을 막아요.');
+ return scent===goal?btn53('#bait',2,'출발을 누르세요.'):mode?btn53('#ways',goal,'둥지에 향기를 놓아요.'):btn53('#bait',1,'향기를 골라요.')
+};
 });
 stage52(4,'연쇄 체크 인쇄소','모든 칸에 파란 잉크를 채우세요.','작은 화살표는 함께 바뀔 이웃을 가리켜요.','한 칸을 두 번 누르면 되돌아와요. 바뀐 칸은 다시 반전돼요.',({l,board,list,help,bad,win,on})=>{
  const n=l===3?4:3,total=n*n,labels=['＋','↔','↕','×'],kinds=range(total).map(()=>rand(0,l>1?3:2));kinds[0]=1;kinds[1]=2;
@@ -3175,15 +3321,17 @@ stage52(4,'연쇄 체크 인쇄소','모든 칸에 파란 잉크를 채우세요
  board(grid('chain',n)+'<button id="proof" class="prime">인쇄 확인</button>','＋ 십자　↔ 가로　↕ 세로'+(l>1?'　× 대각선':''));
  const cells=list('chain',kinds.map(k=>labels[k]),i=>{flip(i);targets[i].forEach(v=>pulse(cells[v]));draw()});
  function draw(){cells.forEach((b,i)=>{b.classList.toggle('chosen',state[i]);b.textContent=(state[i]?'✓ ':'')+labels[kinds[i]]});help(()=> '왼쪽 위부터 '+[...pending].map(ord).join(', ')+'번을 누르고 인쇄하세요.')}
- draw();on('proof',()=>state.every(Boolean)?win():bad('흰 칸이 남았어요.'));
+ draw();on('proof',()=>state.every(Boolean)?win():bad('아직 체크가 없는 칸이 '+state.filter(x=>!x).length+'개예요.'));
+ if(game.guided)game.aim=()=>state.every(Boolean)?cue('#proof','모두 체크됐어요. 인쇄를 확인해요.'):cue(cells[pending.values().next().value],'이 칸을 눌러 이웃도 바꿔요.');
 });
 stage52(5,'도형 선별실','주문서에 맞는 젤리만 골라 포장하세요.','줄무늬와 색 이름도 살펴보세요.','모든 조건이 맞는 젤리를 빠짐없이 찾아요.',({l,board,list,help,bad,win,on,variant})=>{
  const ink=rand(0,2),shape=rand(0,3),stripe=rand(0,1),colors=['주홍','파랑','초록'],test=([s,k,p])=>(variant===1?s!==shape:s===shape)&&(variant===2?k!==ink:k===ink)&&(l<2||stripe===p);
  const all=range(24).map(i=>[i%4,Math.floor(i/4)%3,Math.floor(i/12)]),yes=shuffle(all.filter(test)).slice(0,2),cards=shuffle([...yes,...shuffle(all.filter(v=>!test(v))).slice(0,(l>1?12:9)-yes.length)]);
  board(grid('candies',l>1?4:3)+'<button class="prime" id="pack">포장</button>',glyphs[shape]+(variant===1?' 제외':'')+' · '+colors[ink]+(variant===2?' 제외':'')+(l>1?stripe?' · 줄무늬':' · 민무늬':''));
  const bits=list('candies',cards.map(([s,k,p])=>mark(s,tones[k],p)+'<small>'+colors[k]+'</small>'),(_,b)=>b.classList.toggle('chosen'));
- on('pack',()=>cards.every((v,i)=>test(v)===bits[i].classList.contains('chosen'))?win():bad('빠진 젤리나 다른 무늬가 있어요.'));
+ on('pack',()=>cards.every((v,i)=>test(v)===bits[i].classList.contains('chosen'))?win():bad(cards.some((v,i)=>!test(v)&&bits[i].classList.contains('chosen'))?'조건 밖 젤리가 섞였어요. 다시 눌러 빼요.':'조건에 맞는 젤리를 더 담아요.'));
  help('왼쪽 위부터 '+yes.map(v=>cards.indexOf(v)+1).join(', ')+'번을 골라 포장하세요.');
+ if(game.guided)game.aim=()=>{const i=bits.findIndex((b,j)=>test(cards[j])!==b.classList.contains('chosen'));return i<0?cue('#pack','이제 포장하세요.'):cue(bits[i],test(cards[i])?'이 젤리를 담아요.':'한 번 더 눌러 빼요.')};
 });
 stage52(6,'먼지 속 유물','유리장을 닦고 주문에 나온 유물을 차례로 찾으세요.','문지르면 빛이 들어와요.','무늬가 드러난 자리를 짧게 눌러 수집하세요.',({l,board,g,help,bad,win})=>{
  const pieces=shuffle(range(6)),shown=shuffle(range(6)).slice(0,l+2),kind=l?rand(0,2):0,order=readOrder(shown,kind);let step=0;
@@ -3202,16 +3350,17 @@ stage52(6,'먼지 속 유물','유리장을 닦고 주문에 나온 유물을 �
   if(dragged||e.type!=='pointerup')return;
   const k=cap(Math.floor(start[0]*.03),0,2)+(start[1]>50?3:0);
   if(ctx.getImageData(50+k%3*100,k<3?46:133,1,1).data[3]>50)return bad('중심을 조금 더 닦아주세요.');
-  if(k!==order[step])return bad('수집 순서가 달라요.');
+  if(k!==order[step])return bad('이번에 찾을 무늬는 '+glyphs[pieces[order[step]]]+'예요.');
   $('glass').children[k].style.opacity=.3;sfx.play('stamp');step++;refresh();if(step===order.length)win();
  });
  help('왼쪽 위부터 '+order.map(ord).join(' → ')+'번 유물을 닦고 순서대로 탭하세요.');
+ if(game.guided)game.aim=()=>{const i=order[step],x=17+i%3*33,y=i<3?26:74;return ctx.getImageData(50+i%3*100,i<3?46:133,1,1).data[3]>50?cue(point53(cvs,x-10,y),'화살표를 따라 문질러요.',point53(cvs,x+10,y)):cue(point53(cvs,x,y),'깨끗해진 곳을 톡 눌러요.')};
 });
 stage52(9,'겹창 암호실','두 장의 투명 창을 겹쳐 봉투 번호를 읽으세요.','가운데 십자와 창의 모서리를 봐요.','창을 중앙에 맞추면 두 자리 숫자가 한 줄로 이어져요.',({l,g,board,help,bad,win,list,variant})=>{
  const digits=shuffle(range(9)).slice(0,2).map(ord),locked=new Set(),sign=['＋','−','×'][variant],answer=[digits[0]+digits[1],digits[0]-digits[1],digits[0]*digits[1]][variant];
  board('<div class="scene" id="windows"><div class="pin target">＋</div>'+digits.map((d,i)=>'<div class="pin pane" style="'+at(i?75:25,i?74:26)+'"><b>'+d+'</b></div>').join('')+'</div>'+row('codes'),l?'왼쪽 '+sign+' 오른쪽 = ?':'겹쳐서 보이는 두 자리 번호');
  const num=l?answer:+digits.join(''),opts=shuffle([num,num+2,num+1,num>3?num-3:num+3]);
- list('codes',opts,i=>locked.size<2?bad('두 창을 점선에 맞추세요.'):opts[i]===num?win():bad('왼쪽부터 다시 읽어보세요.'));
+ list('codes',opts,i=>locked.size<2?bad('중앙에 고정되지 않은 창이 '+(2-locked.size)+'개예요.'):opts[i]===num?win():bad('왼쪽부터 다시 읽어보세요.'));
  document.querySelectorAll('.pane').forEach((p,i)=>{
    let dx,dy;
    gesture(p,g,(e,first)=>{const [x,y]=loc(e,$('windows'));if(first){dx=parseFloat(p.style.left)-x;dy=parseFloat(p.style.top)-y}p.style.left=cap(x+dx,22,78)+'%';p.style.top=cap(y+dy,20,80)+'%'},e=>{
@@ -3221,6 +3370,7 @@ stage52(9,'겹창 암호실','두 장의 투명 창을 겹쳐 봉투 번호를 �
    })
  });
  help('두 창의 중앙을 점선 중앙으로 끌고 '+num+'을 선택해요.');
+ if(game.guided)game.aim=()=>locked.size<2?cue(document.querySelectorAll('.pane')[locked.has(0)?1:0],'창 가운데를 잡고 십자로 끌어요.','#windows .target'):btn53('#codes',opts.indexOf(num),'이 번호를 고르세요.');
 });
 stage52(10,'어제의 확인서','이전 답을 기억해 문장의 참과 거짓을 확인하세요.','첫 문장은 봉투 내용과 비교하세요.','이전의 예·아니요는 방금 누른 답을 뜻해요.',({l,g,board,list,help,bad,win})=>{
  const value=rand(2,9),even=pick([true,false]),ans=[value%2===(even?0:1)],text=['편지 수는 '+(even?'짝수':'홀수')+'인가요?'];
@@ -3231,7 +3381,8 @@ stage52(10,'어제의 확인서','이전 답을 기억해 문장의 참과 거�
  let k=0;
  board('<div class="paper" id="question"></div>'+row('reply'),mark(5)+' 편지 '+value+'통');
  function draw(){$('question').innerHTML='<small>질문 '+(k+1)+' / '+ans.length+'</small><br>'+text[k];help(()=> '이번 답은 '+(ans[k]?'예':'아니요')+'예요.')}
- draw();list('reply',['예','아니요'],(i,b)=>{if(ans[k]!==!i)return bad('앞선 답과 모순돼요.');pulse(b);if(++k===ans.length)win();else draw()});
+ draw();list('reply',['예','아니요'],(i,b)=>{if(ans[k]!==!i)return bad(k?'질문 속 번호의 예·아니요를 다시 떠올려요.':'편지 개수가 홀수인지 짝수인지 확인해요.');pulse(b);if(++k===ans.length)win();else draw()});
+ if(game.guided)game.aim=()=>btn53('#reply',ans[k]?0:1,'이번에는 이 답을 골라요.');
 });
 stage52(11,'비단 보호필름','접착선마다 알맞은 방향과 힘으로 벗겨요.','필름 위의 화살표와 색 띠를 살펴봐요.','화살표로 끌어 장력계의 초록 띠 안에서 놓아요.',({l,board,g,bad,help,win})=>{
  const dirs=shuffle(range(4)).slice(0,l<2?2:4),forces=dirs.map(()=>pick(l<2?[45,65]:[34,56,76]));
@@ -3255,6 +3406,7 @@ stage52(11,'비단 보호필름','접착선마다 알맞은 방향과 힘으로 
   if(v>19||Math.abs(a-forces[k])>width){show();return bad(v>19?'화살표 방향을 확인하세요.':a<forces[k]?'조금 더 당겨요.':'장력이 너무 세요.')}
   sfx.play('stamp');if(++k===dirs.length)win();else show()
  });
+ if(game.guided)game.aim=()=>{const d=dirs[k],f=22+forces[k]/1.55;return cue(grip,'점선 끝까지 당긴 뒤 놓아요.',point53($('foil'),[f,50,100-f,50][d],[50,f,50,100-f][d]))};
 });
 stage52(12,'공방의 잠금판','겹친 부품을 맨 위부터 알맞은 공구로 풀어요.','부품 각인과 겹치는 순서를 봐요.','맨 앞 번호부터 같은 홈을 가진 공구를 써요.',({l,board,list,bad,help,win})=>{
  const n=l+3,laid=shuffle(range(n)),kind=l?rand(0,2):0,order=readOrder(laid,kind),kinds=range(n).map(()=>rand(0,l>1?3:2)),tools=['＋','−','◆','✳'].slice(0,l>1?4:3);
@@ -3263,10 +3415,11 @@ stage52(12,'공방의 잠금판','겹친 부품을 맨 위부터 알맞은 공�
  function draw(){$('clue').textContent=orderRule[kind]+' · '+laid.map(i=>order.slice(0,k).includes(i)?'✓':i+1).join('　');help(()=> '공구 '+tools[kinds[order[k]]]+' → 부품 '+(order[k]+1)+'번');}
  draw();list('toolset',tools,(i,b)=>{tool=i;focusOne(b)});
  list('bolts',kinds.map((t,i)=>(i+1)+' <b>'+tools[t]+'</b>'),(i,b)=>{
-   if(i!==order[k])return bad('위에 걸린 부품부터 풀어요.');
+   if(i!==order[k])return bad('목록 순서가 달라요. '+orderRule[kind]+' 순서예요.');
    if(kinds[i]!==tool)return bad('공구와 홈이 달라요.');
    b.disabled=true;b.querySelector("b").animate([{rotate:'0deg'},{rotate:'180deg',opacity:.15}],{duration:300,fill:'forwards'});sfx.play('stamp');if(++k===n)win();else draw();
  });
+ if(game.guided)game.aim=()=>tool===kinds[order[k]]?btn53('#bolts',order[k],'이 부품을 풀어요.'):btn53('#toolset',kinds[order[k]],'이 공구를 고르세요.');
 });
 stage52(14,'세관 슬라이더','전동 차단봉을 피해 끝까지 슬라이드하세요.','바닥의 홈은 안전한 대기 위치예요.','봉이 올라간 동안 하나씩 지나가요. 중간에 놓아도 돼요.',({l,g,board,help,bad,win,variant})=>{
  const xs=l===0?[50]:l===1?[35,68]:[28,50,72],speed=[.95,1.22,1.45,1.65][l];
@@ -3288,6 +3441,11 @@ stage52(14,'세관 슬라이더','전동 차단봉을 피해 끝까지 슬라이
   if(xs.some((v,i)=>!gates[i].classList.contains('safe')&&Math.min(pos,to)<=v+3&&Math.max(pos,to)>=v-3))return bump();
   set(to);if(to>=87){active=false;win()}
  },e=>{if(active&&e.type==='pointerup'&&pos<13)bad('손잡이를 오른쪽으로 끌어요.');active=false});help('»를 잡고 각 봉에 통과 표시가 뜨면 오른쪽으로 이동해요.');
+ if(game.guided)game.aim=()=>{
+ const i=xs.findIndex(v=>v+3>=pos);
+ if(i>=0&&!gates[i].classList.contains('safe'))return cue(gates[i],'이 차단봉이 열릴 때까지 기다려요.');
+ return cue(s,'손잡이를 점선 끝까지 끌어요.',point53($('cross'),i<0||i===xs.length-1?90:(xs[i]+xs[i+1])/2,50))
+};
 });
 
 stage52(15,'우표 속 작은 도시','확대경을 움직여 작은 도시의 기호를 채집하세요.','점을 천천히 훑으면 그림이 보여요.','렌즈 가운데 요청한 그림을 놓고 채집하세요.',({l,board,g,on,help,win,bad})=>{
@@ -3302,7 +3460,8 @@ stage52(15,'우표 속 작은 도시','확대경을 움직여 작은 도시의 �
  function update(){$('clue').innerHTML=orderRule[kind]+' · '+shown.map(id=>route.slice(0,k).includes(id)?'✓':glyphs[id]).join(' · ');help(()=> '위에서 왼쪽부터 '+route.slice(k).map(i=>items.indexOf(i)+1).join(' → ')+'번 점을 확대하고 채집하세요.')}
  update();render(50,50);
  gesture($('tiny'),g,e=>render(...loc(e,$('tiny'))));
- on('collect',()=>{if(items[found]!==route[k])return bad('렌즈 속 무늬가 달라요.');$('tiny').children[found].classList.add('found');sfx.play('stamp');if(++k===route.length)win();else update()});
+ on('collect',()=>{if(items[found]!==route[k])return bad(found<0?'렌즈를 점의 중심으로 옮겨요.':items[found]>=6?'빈집이에요. 다른 점을 찾아요.':'순서에 맞지 않는 무늬예요.');$('tiny').children[found].classList.add('found');sfx.play('stamp');if(++k===route.length)win();else update()});
+ if(game.guided)game.aim=()=>items[found]===route[k]?cue('#collect','이 무늬를 채집해요.'):cue('#lens','렌즈를 점선 끝으로 옮겨요.',point53($('tiny'),...pts[items.indexOf(route[k])]));
 });
 function fold52(p,d){
  const row=d>1;
@@ -3327,6 +3486,9 @@ stage52(16,'접힌 별자리','종이를 접어 목표와 같은 별 개수를 �
    if(state.length===2&&state[0].length===2){if(String(state)===String(goal))win();else bad('별의 합이 달라요. 다시 펼쳐 보세요.')}
  });draw();on('foldReset',()=>{if(state===paper)bad('먼저 한 번 접어봐요.');state=paper;draw()});
  help('펼친 상태에서 '+seq.map(i=>dirs[i]).join(' 다음 ')+' 방향으로 접으세요.');
+ if(game.guided)game.aim=()=>{if(state===paper)return btn53('#foldDirs',seq[0],'이 방향으로 먼저 접어요.');
+ const d=dirs.findIndex((v,i)=>(i<2?state[0].length:state.length)>2&&String(fold52(state,i))===String(goal));
+ return d<0?cue('#foldReset','다시 펼쳐 방향을 바꿔요.'):btn53('#foldDirs',d,'이번엔 이쪽으로 접어요.')};
 });
 stage52(17,'우편 풍선 비행','풍선을 띄워 바람길을 지나 착륙장으로 보내세요.','기둥의 흰 틈과 마지막 잔디를 보세요.','누르면 올라가고 놓으면 내려가요. 마지막은 잔디 높이에 맞춰요.',({g,l,board,help,bad,win,variant})=>{
  const gap=[25,21,18,16][l],course=shuffle([34,62,47]).slice(0,l>1?3:2);if(l===3)course.push(38);course.push(75);
@@ -3353,6 +3515,7 @@ stage52(17,'우편 풍선 비행','풍선을 띄워 바람길을 지나 착륙�
   }
   draw();
  });help('풍선의 중심을 기둥 사이에 두세요. 마지막은 아래쪽 잔디로 내려요.');
+ if(game.guided)game.aim=()=>cue('#up17',!fly?'눌러서 출발해요.':y>course[k]?'누르고 있어요. ↑':'손을 떼세요. ↓',null,[point53($('sky'),x,course[k])]);
 });
 stage52(18,'지퍼 매듭','엇갈린 지퍼를 바깥 매듭부터 풀어주세요.','겹친 띠의 번호가 앞을 가로막고 있어요.','작은 꼬리표가 가리키는 번호를 먼저 풀고 화살표 방향으로 끌어요.',({l,board,g,bad,help,win})=>{
  const n=l+3,order=shuffle(range(n)),requires=range(n).map(i=>{let k=order.indexOf(i);return k?order[k-1]:-1}),rev=range(n).map(()=>rand(0,l>1?1:0));let k=0;
@@ -3366,6 +3529,7 @@ stage52(18,'지퍼 매듭','엇갈린 지퍼를 바깥 매듭부터 풀어주세
    });
  });
  help(()=>order.slice(k).map(i=>(i+1)+(rev[i]?'←':'→')).join('　')+' 순으로 끌어요.');
+ if(game.guided)game.aim=()=>{const b=document.querySelectorAll('.zipline button')[order[k]];return cue(b,'이 손잡이를 끝까지 끌어요.',point53(b.parentNode,rev[order[k]]?9:91,50))};
 });
 function shuffleShow(api,chars,goal,steps,caption){
  const {g,board,help,bad,win,on}=api,n=chars.length,order=range(n),moves=range(steps).map(()=>shuffle(range(n)).slice(0,2));
@@ -3373,7 +3537,7 @@ function shuffleShow(api,chars,goal,steps,caption){
  board('<div class="scene" id="shells"></div><button id="again21" class="prime">섞기 시작</button>',caption);
  const cards=chars.map((text,i)=>{
    const b=document.createElement('button');b.textContent=text;$('shells').append(b);
-   b.onclick=()=>{if(!ready)return;if(i===goal)win();else{bad('다른 글자예요. 다시 따라가요.');play()}};
+   b.onclick=()=>{if(!ready)return;if(i===goal)win();else{bad('고른 카드는 ‘'+chars[i]+'’였어요. 다시 섞어요.');play()}};
    return b;
  });
  function arrange(){order.forEach((id,i)=>cards[id].style.left=((i+.5)*100/n)+'%')}
@@ -3390,6 +3554,7 @@ function shuffleShow(api,chars,goal,steps,caption){
   g.later(()=>{ready=true;running=false;$('again21').disabled=false;$('again21').textContent='다시 보기';$('clue').textContent=caption+' · 골라요';help(()=> '왼쪽 '+(order.indexOf(goal)+1)+'번째 카드예요.')},960+moves.length*650);
  }
  on('again21',play);
+ if(game.guided)game.aim=()=>running||ready?cue(cards[goal],running?'표시된 카드를 따라가요.':'이 카드를 누르세요.'):cue('#again21','표시된 카드를 기억하고 섞어요.',null,[cards[goal]]);
 }
 stage52(21,'글자 소매치기','섞이는 카드 속에서 목표 글자를 추적하세요.','글자가 가려지기 전 위치를 기억해요.','서로 자리를 바꾸는 두 장의 이동을 따라가세요.',a=>{
  const chars=shuffle(['동','등','둥','돔','돈']).slice(0,a.l>1?5:3);
@@ -3417,6 +3582,16 @@ stage52(22,'중력 우편함','중력을 바꿔 미끄러지는 편지를 별에
  set(0);on('gravityBack',()=>{if(!busy)set(0)});
  list('gravityKeys',dirs,i=>{if(busy)return;const to=slide(pos,i,blocks);if(to===pos)return bad('이쪽은 막혀 있어요.');set(to);busy=true;g.later(()=>{busy=false;if(pos===goal)win()},240)});
  help('처음 위치에서 '+route.map(i=>dirs[i]).join(' ')+' 순으로 눌러요.');
+ if(game.guided)game.aim=()=>{
+ if(busy)return cue(b,'미끄러지는 중이에요.');
+ const q=[[pos,-1]],seen=new Set([pos]);
+ for(const [p,first] of q)for(let i=0;i<4;i++){
+   const v=slide(p,i,blocks),key=first<0?i:first;
+   if(v===goal)return btn53('#gravityKeys',key,'이 방향으로 움직여요.');
+   if(!seen.has(v)){seen.add(v);q.push([v,key])}
+ }
+ return cue('#gravityBack','처음 위치로 돌아가요.')
+};
 });
 stage52(23,'도형 암호국','봉투 속 도형 암호를 풀어주세요.','각 도형의 숫자와 아래 읽기 지침을 비교해요.','지시된 순서로 읽고 더하기는 한 자리씩 적용해요.',({l,variant,board,list,on,help,bad,win})=>{
  const n=l<2?3:4,symbols=shuffle(range(6)).slice(0,n),digits=shuffle(range(8)).slice(0,n),seq=shuffle(range(n)),bonus=l>1?1:0;
@@ -3425,8 +3600,9 @@ stage52(23,'도형 암호국','봉투 속 도형 암호를 풀어주세요.','�
  board('<div>'+seq.map(i=>mark(symbols[i])).join('')+'</div><b id="code23"></b>'+grid('keys23',5)+row('go23'),symbols.map((s,i)=>glyphs[s]+' '+digits[i]).join(' · ')+'<br>'+['왼쪽부터','거꾸로','두 번째부터, 첫 칸은 끝에'][variant]+(bonus?' · 각 자리 +1':''));
  const draw=()=>$('code23').textContent=input.padEnd(n,'＿');draw();
  list('keys23',range(10),i=>{if(input.length<n)input+=i;draw()});
- list('go23',['지우기','개봉'],i=>{if(i===1){if(input===answer)return win();bad('읽는 순서와 숫자를 확인해요.')}input='';draw()});
+ list('go23',['지우기','개봉'],i=>{if(i===1){if(input===answer)return win();bad(input.length<n?'숫자가 '+(n-input.length)+'자리 부족해요.':(1+input.split('').findIndex((v,i)=>answer[i]!==v))+'번째 숫자부터 달라요.')}input='';draw()});
  help('순서대로 '+answer.split('').join(' ')+' 입력 후 개봉하세요.');
+ if(game.guided)game.aim=()=>answer===input?btn53('#go23',1,'개봉을 눌러요.'):answer.startsWith(input)?btn53('#keys23',+answer[input.length],'표시된 숫자를 입력해요.'):btn53('#go23',0,'지우고 다시 입력해요.');
 });
 stage52(24,'변덕쟁이 분류기','라운드마다 바뀌는 표지판에 따라 분류하세요.','기준이 색인지 그림인지 확인해요.','각 라운드에 해당하는 카드 한 장을 고르세요.',({l,board,list,help,bad,win})=>{
  const types=shuffle([0,1,2]).slice(0,l?3:2);if(l>=2)types.push(3);
@@ -3436,9 +3612,10 @@ stage52(24,'변덕쟁이 분류기','라운드마다 바뀌는 표지판에 따�
   const {type,inks,forms,ans}=rounds[k],colors=['주홍','파랑','초록','보라'];
   $('clue').textContent=['색만 · '+colors[inks[ans]],'모양만 · '+glyphs[forms[ans]],'줄무늬가 있는 것','두 조건 · '+colors[inks[ans]]+' '+glyphs[forms[ans]]][type];
   $('score24').textContent='분류 '+(k+1)+' / '+rounds.length;
-  list('sort24',forms.map((s,i)=>mark(s,tones[inks[i]],type===2?i===ans:i===0)+' '+colors[inks[i]]),(i,b)=>{if(i!==ans)return bad('이번 기준을 다시 확인하세요.');pulse(b);if(++k===types.length)win();else draw()});
+  list('sort24',forms.map((s,i)=>mark(s,tones[inks[i]],type===2?i===ans:i===0)+' '+colors[inks[i]]),(i,b)=>{if(i!==ans)return bad(['이번에는 색이 달라요.','이번에는 모양이 달라요.','줄무늬가 없는 카드예요.','색과 모양이 둘 다 맞아야 해요.'][type]);pulse(b);if(++k===types.length)win();else draw()});
   help('왼쪽 위부터 '+(ans+1)+'번 카드예요.');
  }draw()
+ if(game.guided)game.aim=()=>btn53('#sort24',rounds[k].ans,'이번 기준에 맞는 카드예요.');
 });
 stage52(25,'번호표 회전목마','돌아가는 번호표를 지시된 순서대로 회수해요.','짝수와 홀수, 화살표를 봐요.','지금 부르는 순서에 맞는 표를 눌러요.',({l,variant,board,g,help,bad,win})=>{
  const n=l<2?5:7,nums=shuffle(range(n).map(ord)),rule=variant===0?range(n).map(ord):variant===1?range(n).map(ord).reverse():[...range(n).map(ord).filter(v=>v%2),...range(n).map(ord).filter(v=>!(v%2))];
@@ -3446,12 +3623,13 @@ stage52(25,'번호표 회전목마','돌아가는 번호표를 지시된 순서�
  board('<div class="scene" id="merry"></div>'+row('stop25'),['작은 수부터 ↑','큰 수부터 ↓','홀수 먼저 ↑ 그다음 짝수 ↑'][variant]);
  const btn=nums.map(v=>{
   let b=document.createElement('button');b.textContent=v;$('merry').append(b);
-  b.onclick=()=>{if(v!==rule[k])return bad('아직 이 번호 차례가 아니에요.');b.disabled=true;b.style.visibility='hidden';sfx.play('stamp');if(++k===n)win()};return b;
+  b.onclick=()=>{if(v!==rule[k])return bad(v+'번은 아직이에요. '+(variant===2?'홀수부터 작은 순서예요.':variant===1?'큰 수부터 골라요.':'작은 수부터 골라요.'));b.disabled=true;b.style.visibility='hidden';sfx.play('stamp');if(++k===n)win()};return b;
  });
  let angle=0;
  loop(g,(t,dt)=>{if(!paused)angle+=dt*(.25+l*.09)*(l>1&&Math.floor(t/4)%2?-1:1);btn.forEach((b,i)=>{let a=angle+i*Math.PI*2/n;b.style.left=50+37*Math.cos(a)+'%';b.style.top=50+35*Math.sin(a)+'%'})});
  pickers(g,'stop25',['잠깐 멈춤'],(_,b)=>{paused=!paused;b.textContent=paused?'다시 돌기':'잠깐 멈춤'});
  help(()=>rule.slice(k).join(' → ')+' 순서예요.');
+ if(game.guided)game.aim=()=>cue(btn[nums.indexOf(rule[k])],'이 번호를 눌러요. 잠깐 멈춰도 돼요.');
 });
 stage52(26,'기억 우체국','그림과 위치를 짝지어 등장 순서대로 복원하세요.','칸과 그림을 함께 기억해요.','그림을 고르고 등장했던 칸을 누르세요.',({l,g,board,list,help,bad,win,on})=>{
  const shown=shuffle(range(6)).slice(0,l+2).map(v=>[rand(0,l<2?2:3),v]),kind=l>1?rand(0,2):0,pairs=readOrder(shown,kind);
@@ -3459,7 +3637,7 @@ stage52(26,'기억 우체국','그림과 위치를 짝지어 등장 순서대로
  board(grid('memory',3)+row('forms')+'<button id="replay26">다시 보기</button>');
  const cells=list('memory',range(6).map(ord),i=>{
    if(!ready)return;
-   if(i!==pairs[k][1]||which!==pairs[k][0])return bad('그림과 위치가 맞지 않아요.');
+   if(i!==pairs[k][1]||which!==pairs[k][0])return bad(which<0?'아래에서 먼저 그림을 골라요.':which!==pairs[k][0]?'이번 차례의 그림이 달라요.':'그림은 맞아요. 나타났던 칸을 찾아요.');
    cells[i].innerHTML=mark(which);cells[i].disabled=true;sfx.play('stamp');
    if(++k===pairs.length)return win();which=-1;buttons.forEach(b=>b.classList.remove('chosen'));label()
  });
@@ -3472,6 +3650,7 @@ stage52(26,'기억 우체국','그림과 위치를 짝지어 등장 순서대로
   shown.forEach(([s,v],j)=>g.later(()=>{cells[v].innerHTML=mark(s);pulse(cells[v]);$('clue').textContent=(j+1)+'번째 · '+glyphs[s]+' / '+orderRule[kind];g.later(()=>cells[v].textContent=v+1,600)},340+j*810));
   g.later(()=>{ready=true;$('replay26').disabled=false;label()},360+810*pairs.length);
  }play();on('replay26',play);help(()=>pairs.slice(k).map(([s,v])=>glyphs[s]+' '+(v+1)).join(' → '));
+ if(game.guided)game.aim=()=>!ready?cue('#memory','그림이 다 사라지면 시작해요.'):which===pairs[k][0]?cue(cells[pairs[k][1]],'이 칸에 넣으세요.'):cue(buttons[pairs[k][0]],'이 그림을 고르세요.');
 });
 
 stage52(27,'그림자 극장','빈 윤곽 안에 종이새의 그림자를 맞추세요.','노란 조명과 종이새의 위치를 확인하세요.','일반 렌즈는 빛과 반대, 거울 렌즈는 같은 방향이에요. 새를 돌려 부리도 맞추세요.',({l,board,list,help,bad,win,on,variant})=>{
@@ -3487,6 +3666,7 @@ stage52(27,'그림자 극장','빈 윤곽 안에 종이새의 그림자를 맞�
  list('direct',['빛 ◀','빛 ▶','새 ◀','새 ▶'],j=>{const d=j%2?1:-1;if(j<2)light=cap(light+d,-1,1);else obj=cap(obj+d,-1,1);draw()});
  list('project',['새 회전 ↻','무대 확인'],i=>{if(!i){turn=(turn+1)%4;draw()}else if(project(obj,light)===dx&&turn===rot)win();else bad(turn!==rot?'부리 방향이 달라요.':'윤곽이 어긋났어요.')});draw();
  help('중앙에서 빛 '+(a===1?'▶':'◀')+' 새 '+(b===1?'▶':'◀')+' 한 칸씩, 처음부터 회전 '+rot+'번 후 확인하세요.');
+ if(game.guided)game.aim=()=>project(obj,light)===dx?btn53('#project',turn===rot?1:0,turn===rot?'무대를 확인해요.':'새를 한 번 더 돌려요.'):light!==a?btn53('#direct',light<a?1:0,'빛을 옮겨요.'):btn53('#direct',obj<b?3:2,'새를 옮겨요.');
 });
 const tales=[
  ['새벽에','동글이가','정원에서','파란 공을','주웠어요.'],
@@ -3505,8 +3685,9 @@ stage52(28,'활자가 쏟아졌어요','편집 순서에 따라 한 문장을 �
  function draw(){$('sentence').textContent=picked.map(i=>parts[i]).join(' ')||'원고가 비어 있어요.'}
  list('edit',['한 칸 취소','인쇄'],i=>{
    if(!i){if(picked.length)btn[cards.indexOf(picked.pop())].disabled=false;draw()}
-   else if(picked.join()===seq.join())win();else bad('편집 표지와 조각 순서가 달라요.');
+   else if(picked.join()===seq.join())win();else bad(picked.length<seq.length?'아직 넣지 않은 조각이 있어요.':(picked.findIndex((v,i)=>v!==seq[i])+1)+'번째 조각부터 표지와 달라요.');
  });draw();help('왼쪽 위부터 '+seq.map(i=>cards.indexOf(i)+1).join(' → ')+'번을 넣고 인쇄하세요.');
+ if(game.guided)game.aim=()=>picked.some((v,i)=>v!==seq[i])?btn53('#edit',0,'마지막 조각을 빼세요.'):picked.length===seq.length?btn53('#edit',1,'인쇄를 눌러요.'):cue(btn[cards.indexOf(seq[picked.length])],'이 조각을 넣어요.');
 });
 const faults=[['편지에 잉크가 번져요','건조 팬','바람'],['종이가 두 장씩 나와요','분리 롤러','급지'],['인쇄가 한쪽으로 기울어요','수평추','정렬'],['잉크가 뚝뚝 떨어져요','마개','밀봉'],['종이 끝이 잘리지 않아요','재단 휠','재단']];
 stage52(30,'우편 기계 수리소','점검창의 증상에 맞는 부품을 교체하세요.','점검창 아래의 부품 역할을 읽어봐요.','교체할 부품을 고른 뒤 시험 운전하세요.',({l,board,list,bad,help,win,on})=>{
@@ -3515,7 +3696,8 @@ stage52(30,'우편 기계 수리소','점검창의 증상에 맞는 부품을 �
  board('<div class="machine"><div id="gear30">✳</div><output id="screen30"></output></div>'+grid('parts',2)+'<button class="prime" id="test30">시험 운전</button>');
  const btn=list('parts',set.map((p,i)=>p[1]+' · '+p[2]),(i,b)=>{sel=i;focusOne(b);$('gear30').style.color=tones[i%4]});
  function draw(){$('screen30').textContent=set[tasks[k]][0];$('clue').textContent='진단 '+(k+1)+' / '+tasks.length+'　·　'+(l===0?set[tasks[k]][2]+' 점검':'정지 중');sel=-1;btn.forEach(b=>b.classList.remove('chosen'));help((tasks[k]+1)+'번 '+set[tasks[k]][1]+' 교체 → 시험 운전');}
- draw();on('test30',()=>{if(sel!==tasks[k])return bad('고장 부위와 역할이 달라요.');sfx.play('stamp');if(++k===tasks.length)win();else draw()});
+ draw();on('test30',()=>{if(sel!==tasks[k])return bad(sel<0?'부품을 먼저 고르세요.':set[sel][2]+' 부품으로는 이 고장이 해결되지 않아요.');sfx.play('stamp');if(++k===tasks.length)win();else draw()});
+ if(game.guided)game.aim=()=>sel===tasks[k]?cue('#test30','시험 운전하세요.'):cue(btn[tasks[k]],'이 부품을 골라요.');
 });
 stage52(31,'태엽을 감아줘','기어를 맞춰 잠든 동의봇을 깨우세요.','큰 기어와 작은 기어의 눈금을 읽어요.','큰 기어를 먼저 맞춘 뒤 작은 기어로 분침을 보정하세요.',({l,g,board,list,help,bad,win,variant})=>{
  const a=rand(1,5),b=rand(1,5),link=l<2?0:variant===1?-1:variant===2?2:1;
@@ -3526,8 +3708,9 @@ stage52(31,'태엽을 감아줘','기어를 맞춰 잠든 동의봇을 깨우세
  draw();list('dial31',['큰 기어','작은 기어','울리기'],i=>{
   if(done)return;if(i===0){h=(h+1)%6;m=(m+link+6)%6}else if(i===1)m=(m+1)%6;
   else if(h===a&&m===(b+link*a+12)%6){done=true;document.querySelector('.clockwork .pet').outerHTML=pet('bot','happy');$('now31').textContent='좋은 아침이에요!';g.later(win,440)}
-  else return bad('알람 시각이 맞지 않아요.');draw();sfx.play('click');
+  else return bad(h!==a?'시가 달라요. 큰 기어를 확인해요.':'분이 달라요. 작은 기어를 확인해요.');draw();sfx.play('click');
  });help('처음부터 큰 기어 '+a+'번, 작은 기어 '+b+'번을 누르고 울리세요.');
+ if(game.guided)game.aim=()=>btn53('#dial31',h!==a?0:m!==(b+link*a+12)%6?1:2,done?'일어났어요!':h!==a?'큰 기어로 시를 맞춰요.':m!==(b+link*a+12)%6?'작은 기어로 분을 맞춰요.':'울리기를 누르세요.');
 });
 const kitchen=[['수프','토마토','당근','치즈','양파','빵'],['샐러드','상추','사과','치즈','콩','당근'],['샌드위치','빵','치즈','상추','달걀','사과']];
 stage52(32,'단추 식당','주문표대로 재료를 넣고 조리를 마치세요.','빼 달라는 재료를 확인하세요.','제외할 것을 건너뛰고 레시피 순서대로 냄비를 채워요.',({l,board,list,bad,win,help})=>{
@@ -3536,8 +3719,9 @@ stage52(32,'단추 식당','주문표대로 재료를 넣고 조리를 마치세
  board('<div id="pot"><span>빈 냄비</span></div>'+grid('food',3)+row('cook'),name+' / '+recipe.join(' › ')+'<br>빼 주세요 · '+omit.join(' · '));
  const buttons=list('food',choices,(i,b)=>{used.push(choices[i]);b.disabled=true;draw();pulse($('pot'))});
  function draw(){$('pot').firstChild.textContent=used.join(' › ')||'빈 냄비'}
- list('cook',['비우기','조리 완료'],i=>{if(!i){used=[];buttons.forEach(b=>b.disabled=false);draw()}else if(used.join()===seq.join())win();else bad(used.some(v=>omit.includes(v))?'제외 요청을 확인해요.':'재료 순서가 달라요.')});
+ list('cook',['비우기','조리 완료'],i=>{if(!i){used=[];buttons.forEach(b=>b.disabled=false);draw()}else if(used.join()===seq.join())win();else bad(used.some(v=>omit.includes(v))?used.find(v=>omit.includes(v))+' 제외 요청이에요. 냄비를 비워요.':used.some((v,i)=>v!==seq[i])?'재료 순서가 달라요. 냄비를 비워요.':'재료가 더 필요해요.')});
  help('재료 '+seq.map(f=>choices.indexOf(f)+1).join(' → ')+'번을 담고 조리 완료를 누르세요.');
+ if(game.guided)game.aim=()=>used.some((f,i)=>seq[i]!==f)?btn53('#cook',0,'비우고 다시 담아요.'):used.length===seq.length?btn53('#cook',1,'조리 완료를 눌러요.'):cue(buttons[choices.indexOf(seq[used.length])],'이 재료를 담아요.');
 });
 function garden52(l,cat){
  const n=l<2?4:5,flip=rand(0,1),src=flip?n-1:0,goal=flip?n*(n-1):n*n-1,walk=shuffle([...Array(n-1).fill(n),...Array(n-1).fill(flip?-1:1)]),path=[src];
@@ -3585,12 +3769,12 @@ function garden(api,cat){
  }
  function travel(){
   if(busy)return;
-  if(cat&&(placed[0]==null||placed[1]!==danger))return bad('간식을 놓고 물웅덩이에 울타리를 쳐요.');
+  if(cat&&(placed[0]==null||placed[1]!==danger))return bad(placed[0]==null?'간식을 놓아야 출발해요.':'파란 물웅덩이에 울타리가 필요해요.');
   if(!cat&&placed.length!==required)return bad('꽃이 더 필요해요.');
   let route=[],u=src;
   for(const v of [...placed.slice(0,required),goal]){
     const p=pathTo(u,v);
-    if(!p||cat&&v!==goal&&p.length!==reach||!cat&&p.length>reach)return bad(cat?'간식까지의 칸 수를 확인해요.':'심은 순서와 이동 거리를 확인해요.');
+    if(!p||cat&&v!==goal&&p.length!==reach||!cat&&p.length>reach)return bad(cat?(!p?'돌 때문에 길이 없어요.':'간식까지 '+p.length+'칸이에요. 정확히 '+reach+'칸이 필요해요.'):'심은 순서와 이동 거리를 확인해요.');
     route.push(...p);u=v;
   }
   busy=true;route.forEach((v,i)=>g.later(()=>place(v),200*i));g.later(win,route.length*200+160);
@@ -3603,6 +3787,7 @@ function garden(api,cat){
  });
  if(cat)focusOne(tools[0]);draw();
  help(cat?'왼쪽 위부터 간식 '+(positions[0]+1)+'번 · 울타리 '+(danger+1)+'번 후 출발':'왼쪽 위부터 '+positions.map(ord).join(' → ')+'번에 심고 날아가세요.');
+ if(game.guided)game.aim=()=>busy?cue(actor,'고양이가 걸어가요. 잠시 기다려요.'):placed[0]!==positions[0]&&!(placed[0]!=null&&placed[1]===danger&&pathTo(src,placed[0])?.length===reach&&pathTo(placed[0],goal))?mode?cue(tools[0],'간식을 골라요.'):cue(cells[positions[0]],'이 칸에 간식을 놓아요.'):placed[1]!==danger?mode?cue(cells[danger],'여기를 울타리로 덮어요.'):cue(tools[1],'울타리를 골라요.'):cue(tools[2],'출발을 누르세요.');
 }
 stage52(33,'약관냥의 산책','약관냥이 간식을 먹고 집에 가도록 도와주세요.','파란 물웅덩이와 회색 돌을 확인하세요.','웅덩이를 울타리로 덮고 마른 길에 간식을 놓아요.',a=>garden(a,true));
 stage52(35,'꿀벌 징검다리','꽃길을 설계해 벌을 꽃밭으로 안내하세요.','돌은 돌아가야 해요.','표지에 나온 거리 안에 다음 꽃이 오도록 순서대로 심어요.',a=>garden(a,false));
@@ -3623,6 +3808,7 @@ stage52(37,'우편차 교차로','우선 배송표에 맞춰 두 도로의 신�
   signals.forEach((v,j)=>{btn[j].textContent=(j?'세로 ':'가로 ')+(v?'○ 진행':'■ 정지');btn[j].style.color=v?'#00764b':'#c72e45'});
   help(()=> '신호 '+signals.map((v,i)=>v!==(i===order[k])?i+1:null).filter(Boolean).join(', ')+'번을 바꾸고 통과를 눌러요.')
  }draw();
+ if(game.guided)game.aim=()=>busy?cue('#junction','차가 지나가고 있어요.'):signals[1-order[k]]?cue(btn[1-order[k]],'이쪽 신호를 정지로 바꿔요.'):!signals[order[k]]?cue(btn[order[k]],'이쪽 신호를 진행으로 바꿔요.'):cue(btn[2],'통과를 누르세요.');
 });
 stage52(38,'마을 민원 안내소','민원 내용을 읽고 접수 가능한 창구로 보내주세요.','분야와 시간, 원본 여부를 읽어요.','같은 분야의 창구도 접수 조건이 달라요.',({l,board,list,help,bad,win})=>{
  const tags=pick([['오전','오후'],['원본','사본'],['마을 안','마을 밖']]),areas=shuffle(['분실물','배달','보관','전시']).slice(0,l>1?3:2);
@@ -3631,7 +3817,8 @@ stage52(38,'마을 민원 안내소','민원 내용을 읽고 접수 가능한 �
  const story={'분실물':'모자를 잃어버렸어요','배달':'택배를 보내고 싶어요','보관':'짐을 맡기고 싶어요','전시':'그림을 걸고 싶어요'};
  board('<div class="paper" id="claim"></div>'+grid('offices',2));
  function draw(){const [name,t]=offices[order[k]];$('clue').textContent='민원 '+(k+1)+' / '+order.length;$('claim').textContent=story[name]+' · '+t;help((order[k]+1)+'번 창구로 보내세요.')}
- draw();list('offices',offices.map(([x,t],i)=>(i+1)+' · '+x+'<br>'+t),(i,b)=>{if(i!==order[k])return bad('업무나 접수 조건이 달라요.');pulse(b);if(++k===order.length)win();else draw()});
+ draw();list('offices',offices.map(([x,t],i)=>(i+1)+' · '+x+'<br>'+t),(i,b)=>{if(i!==order[k])return bad(offices[i][0]!==offices[order[k]][0]?'이 창구는 다른 업무를 맡아요.':'업무는 맞지만 접수 조건이 달라요.');pulse(b);if(++k===order.length)win();else draw()});
+ if(game.guided)game.aim=()=>btn53('#offices',order[k],'이 창구로 연결하세요.');
 });
 stage52(40,'관리자의 봉인탑','관리자의 회전 봉인을 풀고 중앙 코어에 빛을 전달하세요.','세 고리의 금빛 눈과 연결 화살표를 관찰해요.','외곽부터 안쪽으로 맞춘 뒤 빛이 열린 호를 지날 때 승인하세요.',({l,board,list,help,bad,win,g})=>{
  const n=l<2?2:3,turns=range(n).map(()=>rand(1,5)),link=l===3?2:1,phases=l<2?2:l===2?3:4;
@@ -3639,6 +3826,7 @@ stage52(40,'관리자의 봉인탑','관리자의 회전 봉인을 풀고 중앙
  board('<div class="scene" id="tower">'+pet('bot','normal')+'<div id="dials"></div></div>'+row('admin'));
  function title(t){$('clue').textContent='봉인 '+(phase+1)+' / '+phases+' · '+t}
  function rings(){
+  if(game.guided)game.aim=()=>{const k=turns.findIndex(Boolean);return btn53('#admin',k<0?n:k,k<0?'해제를 누르세요.':'금빛 눈이 위에 올 때까지 눌러요.')};
   title(reverse?'반전! 고리가 반대로 돌아요.':'금빛 눈을 모두 위로 맞춰요.');
   $('dials').innerHTML=turns.map((v,i)=>'<div class="ring" style="inset:'+i*17+'px"><b></b></div>').join('');
   function draw(){
@@ -3647,18 +3835,20 @@ stage52(40,'관리자의 봉인탑','관리자의 회전 봉인을 풀고 중앙
   }
   list('admin',[...['외곽','중간','안쪽'].slice(0,n),'해제'],i=>{
    if(i===n){
-    if(turns.some(Boolean))return bad('금빛 눈이 위를 향해야 해요.');
+    if(turns.some(Boolean))return bad(['외곽','중간','안쪽'][turns.findIndex(Boolean)]+' 고리의 금빛 눈이 위를 향해야 해요.');
     phase++;sfx.play('stamp');if(phase===1&&l===3){reverse=true;turns.fill(2);rings()}else if(l>1)balance();else core();return
    }
    const d=reverse?-1:1;turns[i]=(turns[i]+d+6)%6;if(i+1<n)turns[i+1]=(turns[i+1]+link*d+6)%6;draw();
   });draw();
  }
  function balance(){
+  if(game.guided)game.aim=()=>btn53('#admin',power===3?2:power<3?0:1,power===3?'연결을 눌러요.':'빛을 이쪽으로 옮겨요.');
   let power=1;title('빛을 양쪽에 세 칸씩 나눠요.');
   function draw(){$('dials').innerHTML='<div class="balance">'+('◆'.repeat(power))+'<hr>'+('◆'.repeat(6-power))+'</div>';help('위로 버튼을 처음부터 2번 누른 뒤 연결하세요.')}
   list('admin',['위로','아래로','연결'],i=>{if(i===2){if(power!==3)return bad('빛의 양이 달라요.');phase++;core()}else{power=cap(power+(i?-1:1),0,6);draw()}});draw()
  }
  function core(){
+  if(game.guided)game.aim=()=>open?btn53('#admin',0,'지금 승인을 누르세요!'):cue('#arc40','점이 민트색이 될 때까지 기다려요.');
   title('빛이 민트 구간에 오면 승인!');
   $('dials').innerHTML='<div id="arc40"><b></b></div>';$('arc40').style.rotate=goal*60+'deg';
   list('admin',['최종 승인'],()=>{if(open)win();else bad('빛이 아직 고리에 닿지 않았어요.')});
@@ -3730,6 +3920,7 @@ upgrade(3,'비동의 버튼의 반격','비동의 블록에서 반짝이는 틈�
       }
     }
   });
+ if(game.guided)game.aim=()=>target<0||projectile?cue(spot,'별을 지켜봐요.'):target!==pos?cue(target>pos?'#right3':'#left3','별과 같은 줄로 옮겨요.',null,[spot]):arena.dataset.ready==='yes'?cue('#shoot','지금 발사하세요!'):cue(spot,'같은 줄에서 별이 열리길 기다려요.');
 });
 upgrade(7,'결재 도장','구름 우체국의 주문서입니다. 예외 쪽지도 읽으세요. 끝 다음은 처음입니다.',
 '견본에서 모양, 잉크 이름, 화살표를 찾아요.','도장과 잉크를 따로 고르고 화살표도 같은 방향으로 돌려요.','잘못 찍었다면 수정 테이프부터 사용하세요.',(c,g,l)=>{
@@ -3767,6 +3958,7 @@ upgrade(7,'결재 도장','구름 우체국의 주문서입니다. 예외 쪽지
     if(++i===docs.length)return g.stageClear();
     m=k=-1;a=0;show();g.showToast('✓ 접수 완료');
   });show();
+ if(game.guided)game.aim=()=>{const d=docs[i];return wrong?cue('#print7','수정 테이프로 지워요.'):m!==d.m?btn53('#stamps',d.m,'이 모양을 골라요.'):k!==d.k?btn53('#inks',d.k,'이 잉크를 골라요.'):a!==(d.a+d.turn)%4?cue('#rot7','방향을 '+dirs[(d.a+d.turn)%4]+'로 돌려요.'):cue('#print7','이제 도장을 찍어요.')};
 });
 
 upgrade(8,'서명 리듬 게임','떨어지는 기호에 맞춰 서명을 완성하세요.',
@@ -3787,7 +3979,7 @@ upgrade(8,'서명 리듬 게임','떨어지는 기호에 맞춰 서명을 완성
     if(!active||time<cooldown)return;
     const closest=notes.filter(n=>n.key===i).sort((a,b)=>Math.abs(a.at-time)-Math.abs(b.at-time))[0];
     const diff=closest?Math.abs(closest.at-time):Infinity;
-    if(diff>windowSec){cooldown=time+.26;score=Math.max(0,score-1);combo=0;update('빗나감 −1');g.noteMiss();return}
+    if(diff>windowSec){cooldown=time+.26;score=Math.max(0,score-1);combo=0;update('빗나감 −1');g.noteMiss(!closest?'다른 줄의 기호예요.':closest.at>time?'조금 빨라요. 선에 닿을 때 눌러요.':'조금 늦었어요.');return}
     const perfect=diff<=windowSec*.54;
     score=Math.min(goal,score+(perfect?2:1));chime(i);
     remove(closest);combo++;update((perfect?'완벽':'좋아요')+' ×'+combo);
@@ -3808,9 +4000,10 @@ upgrade(8,'서명 리듬 게임','떨어지는 기호에 맞춰 서명을 완성
       note.el.style.top=(78-distance*72/fall)+'%';
       note.el.classList.toggle('onBeat',Math.abs(distance)<=windowSec);
       if(note===notes[0])lanes.querySelector('.line').style.borderColor=Math.abs(distance)<windowSec?'#79ffb2':'#ffde90';
-      if(distance< -windowSec){remove(note);combo=0;g.noteMiss();update('놓침')}
+      if(distance< -windowSec){remove(note);combo=0;g.noteMiss('기호가 선을 지나갔어요.');update('놓침')}
     }
   });
+ if(game.guided)game.aim=()=>!active?cue('#go8','서명 시작을 눌러요.'):!notes.length?cue('.line','다음 박자를 기다려요.'):cue(row.children[notes[0].key],Math.abs(notes[0].at-time)<=windowSec?'지금 톡!':'선에 닿을 때 이 키를 눌러요.',null,[notes[0].el]);
 });
 upgrade(13,'얼어붙은 약관','왼쪽 위 온수로 별탕을 채운 뒤 오른쪽 아래 얼음을 녹이세요.',
 '주황색으로 변하는 관을 살펴보세요.','관을 누르면 시계 방향으로 돌아가요. 양쪽 끝이 맞아야 물이 흘러요.','왼쪽 위에서 시작해 오른쪽 아래 출구까지 연결하세요.',(c,g,l)=>{
@@ -3849,6 +4042,12 @@ upgrade(13,'얼어붙은 약관','왼쪽 위 온수로 별탕을 채운 뒤 오�
   choices(g,box,board,i=>{board[i]=spin(board[i]);sfx.play('click');draw()});
   press(g,$('testPipe'),()=>g.noteMiss('별 관과 밸브, 오른쪽 아래 출구를 확인해요.'));
   draw();
+ if(game.guided)game.aim=()=>{
+ const {wet,done}=flow(board,n);
+ if(!valve&&(warm||wet.has(tap)))return cue('#valve13',warm?'얼음 쪽으로 바꿔요.':'별탕에 물을 채워요.');
+ const i=path.find(v=>board[v]!==solution[v]);
+ return done&&warm&&valve||i==null?cue('#ice','얼음이 녹아요.'):cue(box.children[i],'여기 표시가 옮겨갈 때까지 돌려요.')
+};
 });
 upgrade(20,'버튼 조립','핀을 왼쪽 위로 맞춰 체크 그림을 복원하세요.',
 '원과 체크 선이 어디로 이어지는지 보세요.','아래 조각을 탭하면 회전하고 끌면 이동해요. 위쪽 틀의 핀도 확인하세요.','금색 핀을 왼쪽 위로 맞추고 그림 순서대로 놓으세요.',(c,g,l)=>{
@@ -3895,6 +4094,10 @@ upgrade(20,'버튼 조립','핀을 왼쪽 위로 맞춰 체크 그림을 복원�
       if(placed===n){frame.classList.add('complete');g.later(()=>g.stageClear(),400)}
     });
   });help();
+ if(game.guided)game.aim=()=>{
+ const j=order.findIndex((_,i)=>!tray.children[i].disabled),p=ids.indexOf(order[j]);
+ return j<0?cue(frame,'체크 그림 완성!'):loose[j]!==turns[p]?cue(tray.children[j],'이 조각을 '+((turns[p]-loose[j]+4)%4)+'번 눌러 돌려요.'):cue(tray.children[j],'빈칸까지 끌어 놓아요.',slots[p])
+};
 });
 upgrade(29,'미로 약관','소문자로 문 열기 · 초록 발판 대기 · 보라 고리는 열쇠를 다 모으면 순간이동',
 '작은 글자와 큰 글자의 쌍을 찾아보세요.','소문자는 열쇠나 스위치, 대문자는 문입니다. 한 번 열린 문은 닫히지 않아요.','옆 칸을 탭하거나 파란 점을 끌어 이동하세요.',(c,g,l)=>{
@@ -3937,7 +4140,7 @@ upgrade(29,'미로 약관','소문자로 문 열기 · 초록 발판 대기 · �
     if(!edges[pos].includes(to)||locked){
       follow=false;
       $('mazeStatus').textContent=locked?'먼저 '+locked.letter.toLowerCase()+' 칸을 밟으세요.':'벽이에요. 그 자리에서 다시 이동하세요.';
-      g.noteMiss();return;
+      g.noteMiss($('mazeStatus').textContent);return;
     }
     cells[pos].classList.remove('here');cells[pos].classList.add('visited');pos=to;
     const idx=gates.findIndex(d=>d.key===pos);
@@ -3959,6 +4162,7 @@ upgrade(29,'미로 약관','소문자로 문 열기 · 초록 발판 대기 · �
     const step=Math.sign(dx)+n*Math.sign(dy);
     for(let i=0;i<count&&follow;i++)move(pos+step);
   },()=>follow=false);
+ if(game.guided)game.aim=()=>{const i=route(pos,mask)[0];return cue(cells[i],i===bridge&&!docked?'발판이 돌아올 때까지 기다려요.':'표시된 칸으로 한 칸 가요.')};
 });
 
 upgrade(34,'동글이와 공놀이','공을 굴려 깃발까지 보내면 동글이가 선물을 가져와요.',
@@ -4024,7 +4228,7 @@ upgrade(34,'동글이와 공놀이','공을 굴려 깃발까지 보내면 동글
     ball.animate(path.map(p=>({left:p.x+'%',top:p.y+'%',offset:p.offset})),{duration:490,easing:'linear'});
     g.later(()=>{
       if(!ok){
-        g.noteMiss();$('call34').textContent=hit?'바위에 걸렸어요. 방향과 시점을 바꿔요.':'깃발을 벗어났어요. 점선 끝을 보세요.';
+        g.noteMiss(hit?'장애물에 닿았어요.':'공이 깃발에서 멀어요.');$('call34').textContent=hit?'장애물에 걸렸어요. 방향과 시점을 바꿔요.':'깃발을 벗어났어요. 점선 끝을 보세요.';
         place(ball,50,85);busy=false;return;
       }
       $('call34').textContent='동글이가 공을 찾았어요!';
@@ -4036,6 +4240,9 @@ upgrade(34,'동글이와 공놀이','공을 굴려 깃발까지 보내면 동글
       },500);
     },510);
   });draw();
+ if(game.guided)game.aim=()=>{const t=plan.target,x=plan.bank?(t.x<50?10:190)-t.x:t.x;
+ return busy?cue('#flag','공이 굴러가는 중이에요.'):cue(point53(field,50,85),field.dataset.clear==='1'?'점선 끝까지 끌어 지금 놓아요!':'점선 끝까지 끌어 기다려요.',point53(field,50+(x-plan.wind-50)/plan.gain,85+(t.y-85)/plan.gain))
+};
 });
 upgrade(36,'동의 버튼 낚시','바다 우체통에 빠진 버튼을 건져주세요.',
 '줄 아래 물고기와 부표, 장력계의 초록 띠를 보세요.','빈틈이 보일 때 줄을 내리고, 걸리면 감았다 놓으며 힘을 조절하세요.','동의 위에서 물고기와 부표가 비키면 내리세요. 감기를 누르면 장력이 오르고 놓으면 내려갑니다.',(c,g,l)=>{
@@ -4053,7 +4260,7 @@ upgrade(36,'동의 버튼 낚시','바다 우체통에 빠진 버튼을 건져�
     if(!first)return;
     if(caught){hold=true;return}
     if(pos!==dest||!clear){
-      g.noteMiss();$('tension').textContent=pos!==dest?'동의 바로 위를 노려요.':'길이 막혔어요. 물고기와 부표를 기다려요.';return;
+      g.noteMiss(pos!==dest?'줄과 버튼의 위치가 달라요.':'물고기나 부표가 지나가고 있어요.');$('tension').textContent=pos!==dest?'동의 바로 위를 노려요.':'길이 막혔어요. 물고기와 부표를 기다려요.';return;
     }
     caught=true;progress=critical=0;tension=40;
     cast.textContent='감기';sea.classList.add('caught');sfx.play('click');
@@ -4082,9 +4289,10 @@ upgrade(36,'동의 버튼 낚시','바다 우체통에 빠진 버튼을 건져�
     }
     if(critical>1.3){
       caught=hold=false;sea.classList.remove('caught');mail.style.bottom='4%';cast.textContent='내리기';
-      $('tension').textContent=tension<5?'줄이 풀렸어요. 다시 내려요.':'너무 당겼어요. 다시 내려요.';g.noteMiss();
+      $('tension').textContent=tension<5?'줄이 풀렸어요. 다시 내려요.':'너무 당겼어요. 다시 내려요.';g.noteMiss($('tension').textContent);
     }
   });
+ if(game.guided)game.aim=()=>!caught?pos!==dest?cue(pos<dest?'#more':'#less','이쪽으로 줄을 옮겨요.'):clear?cue(cast,'지금 내리세요!'):cue(hook,'길이 빌 때까지 기다려요.'):cue(cast,tension<parseFloat(zone.style.left)+margin?'감기를 꾹 눌러요.':'손을 떼세요.',null,[zone]);
 });
 function logic(l){
   const n=[3,3,4,5][l];
@@ -4127,6 +4335,7 @@ upgrade(39,'사라진 동의 버튼','상자마다 증언이 달라요. 맞는 �
     if(chosen===answer)g.stageClear();else g.stageFail((chosen+1)+'번이라면 참인 증언이 '+counts[chosen]+'개예요.');
   });
   explain(g,()=>'1번부터 가정하면 참은 각각 '+counts.join(', ')+'개입니다. '+(answer+1)+'번을 확인하세요.');
+ if(game.guided)game.aim=()=>chosen===answer?cue('#judge','상자 확인을 눌러요.'):btn53('.boxes51',answer,'이 상자라면 참인 증언은 '+truth+'개예요.');
 });
 
 })();
@@ -4159,12 +4368,288 @@ stage52(19,'전지 배선 공방','전원에서 전지까지 감쇠 칩을 통�
  list('connect19',['배선 초기화','충전'],i=>{
    if(!i){line.length=1;draw();return}
    if(line.at(-1)!==goal)bad('전지까지 연결해요.');
-   else if(charge()>=10&&charge()<=(l<2?11:10))win();else bad('다른 칩을 거쳐 에너지를 맞춰요.');
+   else if(charge()>=10&&charge()<=(l<2?11:10))win();else bad(charge()<10?'에너지가 부족해요. 더 적게 깎이는 길을 찾아요.':'에너지가 많아요. 더 많이 깎이는 길을 찾아요.');
  });draw();help('초기화한 뒤 왼쪽 위부터 '+path.map(ord).join(' → ')+'번으로 연결하고 충전하세요.');
+ if(game.guided)game.aim=()=>{if(line.at(-1)===goal&&charge()>=10&&charge()<=(l<2?11:10))return btn53('#connect19',1,'충전을 누르세요.');
+ const j=line.findIndex((v,i)=>path[i]!==v);return j<0?cue(nodes[path[line.length]],'이 칸을 눌러 선을 이어요.'):cue(nodes[line[j-1]],'이 칸까지 되돌아와요.')};
 });
 
 for(let i=0;i<40;i++)if(revisions.has(i+1))STAGES[i]=revisions.get(i+1);
-const key='consent.game.v5.2';
+// A segment counts grid edges, including every turn around a stone.
+function meadowRoutes({n,rocks,src,goal,reach,positions}){
+ const blocked=new Set(rocks),size=n*n;
+ const ways=range(size).map(s=>{
+  const rows=Array(size).fill(null),q=[s]; rows[s]=[];
+  for(const u of q)for(const v of [u+n,u+1,u-1,u-n]){
+   if(v<0||v>=size||rows[v]||blocked.has(v)||Math.abs(u%n-v%n)>1)continue;
+   rows[v]=rows[u].concat(v);q.push(v);
+  }
+  return rows;
+ });
+ const length=(a,b)=>ways[a][b]?.length??Infinity;
+ const byGoal=range(size).filter(i=>!blocked.has(i)&&i!==src&&i!==goal).sort((a,b)=>length(a,goal)-length(b,goal));
+ function inspect(planted){
+  let u=src;
+  return [...planted,...(planted.length===positions.length?[goal]:[])].map((v,j)=>{
+   const a=u;u=v;const distance=length(a,v);
+   return {a,b:v,distance,path:ways[a][v],ok:distance<=reach,j}
+  })
+ }
+ // Preserve the user's own valid prefix, including alternative solutions.
+ function extend(prefix){
+  const last=prefix.at(-1)??src,left=positions.length-prefix.length;
+  if(length(last,goal)>reach*(left+1))return null;
+  if(!left)return [];
+  for(const v of byGoal){
+   if(prefix.includes(v)||length(last,v)>reach)continue;
+   const rest=extend(prefix.concat(v));
+   if(rest)return [v,...rest]
+  }
+  return null;
+ }
+ function plan(planted){
+  let kept=planted.slice();
+  while(kept.length){
+   if(inspect(kept).every(e=>e.ok)){
+    const next=extend(kept);
+    if(next)return {undo:planted.length-kept.length,next};
+   }
+   kept.pop()
+  }
+  return {undo:planted.length,next:positions.slice()};
+ }
+ return {ways,length,inspect,plan}
+}
+const beeArt='<svg viewBox="0 0 60 54" aria-hidden="true"><g fill="none" stroke="#50351a" stroke-width="2.6" stroke-linecap="round"><path d="M41 19q-2-9 2-12M46 21l8-7"/><g fill="#edfcff" stroke="#538596"><ellipse cx="21" cy="16" rx="12" ry="9" transform="rotate(42 21 16)"/><ellipse cx="34" cy="13" rx="9" ry="11" transform="rotate(32 34 13)"/></g><path d="M12 29L3 32l10 5" fill="#483119"/><rect x="9" y="17" width="45" height="31" rx="16" fill="#ffd34a"/><path d="M20 20q-7 12 0 25M30 19q-7 12 0 27" stroke-width="6"/><circle cx="41" cy="29" r="2.3" fill="#473521"/><path d="M42 36q4 5 8-1" stroke-width="2"/><path d="M35 35h4" stroke="#f68f6c" stroke-width="4"/></g></svg>';
+const bloomArt='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42Q4 45 5 29Q19 28 24 42Q28 28 44 29Q41 45 24 42" fill="#32a267" stroke="#226c4f" stroke-width="2"/><path d="M24 8C32 -4 45 8 38 16C52 21 43 37 32 31C34 44 14 44 16 31C4 38 -5 21 10 16C2 6 18 -4 24 8Z" fill="#ff8a94" stroke="#ad3559" stroke-width="2.3"/><circle cx="24" cy="20" r="8" fill="#ffe06e" stroke="#ae542b" stroke-width="2"/></svg>';
+const rockArt='<svg viewBox="0 0 54 48" aria-hidden="true"><ellipse cx="27" cy="40" rx="24" ry="6" fill="#477053" opacity=".25"/><path d="M4 32L11 14L29 6L44 16L51 35L39 42H13Z" fill="#8495a5" stroke="#57677a" stroke-width="2.3"/><path d="M11 14L29 7L42 16L32 23L16 22Z" fill="#c9d5dc"/><path d="M32 23L43 17L49 35L39 41L28 36Z" fill="#657889"/><path d="M13 16L25 11" stroke="#f0f4ec" stroke-width="3" stroke-linecap="round"/></svg>';
+const meadowSky='<svg class="meadowSky" viewBox="0 0 340 76" preserveAspectRatio="none" aria-hidden="true">'+
+ '<path fill="#d8eff9" d="M0 0H340V53Q250 84 172 61T0 73Z"/><circle cx="274" cy="31" r="21" fill="#ffe28b"/>'+
+ '<g fill="#fff" opacity=".92"><path d="M20 32q0-10 13-10q6-19 22-8q6 3 7 10q11-2 14 8zM225 40q0-9 9-9q8-15 19-3q18-2 19 12z"/></g>'+
+ '<path d="M0 54Q57 19 124 52Q157 68 209 46T340 33V64Q265 52 190 65T0 69Z" fill="#a6dcb2"/>'+
+ '<path d="M0 60Q70 36 179 57T340 42V66Q268 85 141 68T0 75Z" fill="#cdeabe"/>'+
+ '<g fill="#fff9dd" stroke="#417a6c" stroke-linejoin="round" stroke-width="1.8"><path d="M49 54V37l13-10 14 10V55Z"/><path fill="#f59673" d="M44 39l18-16 18 16Z"/><path fill="#6eabb0" d="M58 54V44h8v10"/></g>'+
+ '<path d="M96 44Q133 10 169 30C183 38 180 12 163 24Q155 36 212 17" stroke="#64939b" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/>'+
+ '<path fill="#fff" stroke="#58889e" stroke-width="1.6" d="M205 14l20-5-11 15-2-7zM212 17l13-8"/></svg>';
+const meadowBank='<svg class="meadowBank" viewBox="0 0 340 65" preserveAspectRatio="none" aria-hidden="true">'+
+ '<path fill="#bbdfaa" d="M0 25Q53 53 150 42T340 15V65H0Z"/><path fill="#98cd99" d="M0 8Q100 56 192 49T340 33V65H0Z"/>'+
+ [20,57,111,217,263,309].map((x,i)=>'<g transform="translate('+x+' '+[18,33,46,44,38,31][i]+')"><path d="M0 20V0M0 18q-9 2-11-6q11 0 11 6q4-10 11-9q0 9-11 9" stroke="#509963" stroke-width="1.6" fill="#6fbc77"/><path d="M-4-4a4 4 0 0 1 8 0a4 4 0 0 1 0 8a4 4 0 0 1-8 0a4 4 0 0 1 0-8" fill="'+(i%2?'#fffaf1':'#ffafb0')+'"/><circle r="3.2" fill="#f0a326"/></g>').join('')+'</svg>';
+function beeGarden(c,g){
+ rand(0,2); // Match the original variant draw for a like-for-like comparison.
+ const spec=garden52(g.tier,false),{n,src,goal,rocks,reach,positions}=spec;
+ const route=meadowRoutes(spec),total=positions.length,planted=[];
+ let busy=false;
+ c.className='v52 meadow';
+ c.innerHTML=meadowSky+meadowBank+'<div class="beeStats"><b>'+bloomArt+'남은 꽃 <strong id="stock"></strong></b><span><i>＋</i>이동 범위 · '+reach+'칸</span></div>'+
+ '<div id="hive" role="group" aria-label="꽃길 만들기" style="--n:'+n+'"><div id="beds"></div><svg id="trail" viewBox="0 0 '+n*100+' '+n*100+'" aria-hidden="true"></svg><div id="sprites"></div><div id="honeybee">'+beeArt+'</div></div>'+
+ '<output id="beeMsg" aria-live="polite"></output><div id="flight"><button id="undoBee">↶ 되돌리기</button><button id="clearBee">초기화</button><button id="flyBee">날아가기</button></div>';
+ const xy=i=>[i%n*100+50,Math.floor(i/n)*100+50];
+ const place=(el,i)=>{const [x,y]=xy(i);el.style.left=x/n+'%';el.style.top=y/n+'%'};
+ const bee=$('honeybee');place(bee,src);
+ const cells=pickers(g,'beds',range(n*n).map(()=>''),tapCell);
+ const tags=cells.map((b,i)=>{
+  const el=document.createElement('span');$('sprites').append(el);place(el,i);
+  b.dataset.cell=i;
+  if(rocks.includes(i)){b.innerHTML=rockArt;b.className='boulder';b.disabled=true;b.setAttribute('aria-label','돌')}
+  else if(i===src||i===goal){
+   b.className=i===src?'beestart':'nectar';b.disabled=true;b.setAttribute('aria-label',i===src?'꿀벌 출발':'목표 꽃밭');
+   if(i===goal)el.innerHTML='<span class="bouquet">'+bloomArt+bloomArt+bloomArt+'</span><em>꽃밭</em>';
+  }
+  return el
+ });
+ const title=(i)=>i===src?'출발':i===goal?'꽃밭':'꽃 '+(planted.indexOf(i)+1);
+ function why(edge){
+  const section=title(edge.a)+' → '+title(edge.b);
+  return section+' · '+(edge.path?edge.distance+'칸 필요, 최대 '+reach+'칸':'돌에 막혀 길이 없어요.');
+ }
+ function message(text,warn=false){
+   $('beeMsg').textContent=text;$('beeMsg').classList.toggle('beeWarn',warn);
+ }
+ function preview(){
+  const parts=route.inspect(planted),wrong=parts.find(e=>!e.ok),remaining=total-planted.length;
+  const last=planted.at(-1)??src;
+  $('stock').textContent=remaining+' / '+total;
+  $('hive').classList.toggle('completeBee',!wrong&&!remaining);
+  $('undoBee').disabled=$('clearBee').disabled=!planted.length||busy;
+  $('flyBee').classList.toggle('flyReady',!wrong&&!remaining);
+  $('flyBee').disabled=busy;
+  cells.forEach((b,i)=>{
+    if(b.disabled)return;
+    const p=planted.indexOf(i),open=p<0&&remaining>0,near=open&&route.length(last,i)<=reach;
+    b.className=p>=0?'seeded':open?(near?'soil near':'soil'):'restBed';
+    b.textContent=open?'＋':'';
+    b.setAttribute('aria-label',p>=0?'꽃 '+(p+1)+' 빼기':near?'이동 범위 안 · 심기':open?'이동 범위 밖 · 심기':'남은 꽃 없음');
+    tags[i].innerHTML=p>=0?bloomArt+'<b>'+(p+1)+'</b>':'';
+    if(p<0&&open)b.setAttribute('aria-label',b.getAttribute('aria-label')+' · '+(Math.floor(i/n)+1)+'행 '+(i%n+1)+'열');
+  });
+  for(const b of cells)b.classList.remove('badBed','hereBee','isolated53');
+  cells[last].classList.add('hereBee');
+  // Draw broken sections last so a return path cannot cover the warning.
+  $('trail').innerHTML=parts.slice().sort((a,b)=>Number(b.ok)-Number(a.ok)).map(e=>{
+   if(!e.ok)cells[e.b].classList.add('badBed');
+   if(!e.path)cells[e.b].classList.add('isolated53');
+   if(!e.path)return '<g class="noPass">'+[e.a,e.b].map(v=>{const [x,y]=xy(v);return '<path d="M'+(x-14)+' '+(y-14)+'l28 28m-28 0l28 -28"/>'}).join('')+'</g>';
+   const pts=[e.a,...e.path].map(i=>xy(i).join(',')).join(' ');
+   return '<polyline class="backTrail" points="'+pts+'"/><polyline class="'+(e.ok?'okTrail':'badTrail')+'" points="'+pts+'"/>';
+  }).join('');
+  const plan=route.plan(planted);
+  cells[goal].classList.toggle('lastHop',!remaining&&parts.at(-1).ok);
+  if(wrong)message(why(wrong),true);
+  else if(plan.undo)message('남은 꽃으로는 닿지 않아요. 되돌려요.',true);
+  else if(!remaining)message('길이 이어졌어요! 날아가기를 눌러요.');
+  else message(planted.length?'다음 꽃은 마지막 꽃의 연두색 ＋에 심어요.':'벌 옆 연두색 ＋를 눌러 첫 꽃을 심어요.');
+  g.aim=()=>busy?{target:bee,text:'꽃밭으로 날아가는 중이에요.'}:plan.undo?
+   {target:$('undoBee'),text:'표시된 되돌리기로 마지막 꽃을 빼세요.'}:
+   plan.next.length?{target:cells[plan.next[0]],text:'보라색 실선 칸에 심어요.',extras:plan.next.slice(1).map(i=>cells[i])}:
+   {target:$('flyBee'),text:'꽃길 완성! 날아가기를 누르세요.'};
+  explain(g,()=>g.aim().text);
+ }
+ function tapCell(i){
+  if(busy)return;
+  const p=planted.indexOf(i);
+  if(p>=0)planted.splice(p,1);
+  else if(planted.length===total)return message('남은 꽃이 없어요. 심은 꽃을 누르면 뺄 수 있어요.',true);
+  else planted.push(i);
+  sfx.play('click');preview();
+  if(p<0)tags[i].animate([{scale:0.5,opacity:.2},{scale:1.1},{scale:1}],{duration:280});
+ }
+ press(g,$('undoBee'),()=>{if(!busy){planted.pop();preview()}});
+ press(g,$('clearBee'),()=>{if(!busy){planted.length=0;preview()}});
+ press(g,$('flyBee'),()=>{
+   if(busy)return;
+   const parts=route.inspect(planted),wrong=parts.find(e=>!e.ok);
+   if(wrong){message(why(wrong),true);return g.noteMiss(why(wrong))}
+   if(planted.length!==total){const reason='남은 꽃 '+(total-planted.length)+'송이를 더 심어야 해요.';message(reason,true);return g.noteMiss(reason)}
+   busy=true;preview();message('꽃밭으로 출발!');$('beds').inert=true;
+   const trip=parts.flatMap(e=>e.path);
+   trip.forEach((v,j)=>g.later(()=>{
+     place(bee,v);
+     if(planted.includes(v)){tags[v].classList.add('visitedBee');sfx.play('dodge')}
+   },j*260));
+   g.later(()=>g.stageClear(),trip.length*260+240);
+ });
+ preview();
+}
+
+const manual=[null,
+['tap','§를 펼쳐 단서를 모으고 비밀방을 누르세요.','층은 위에서 아래로, 칸은 왼쪽부터 세요. 폐기된 기록은 빼고 이동도 반영해요. 대각선 지시는 두 축을 모두 바꿔요.'],
+['order','길막이와 향기를 골라 길에 놓고 출발하세요.','단추는 표지 순서대로 첫 번째 열린 길로 가요. 향기가 나는 둥지로 보내세요. 벽을 다시 누르면 치워져요.'],
+['time','화살표로 수레를 옮겨 열린 별에 발사하세요.','수레가 있는 줄로 별빛이 올라가요. 별이 열리고 종이가 지나간 틈을 노려요. 수레를 직접 끌어도 돼요.'],
+['tap','칸을 눌러 모두 파란 체크로 바꾼 뒤 확인해요.','자신과 기호 방향의 이웃이 함께 뒤집혀요. ＋는 상하좌우, ×는 대각선이에요. 같은 칸을 또 누르면 되돌아와요.'],
+['tap','조건을 모두 만족하는 젤리를 골라 포장해요.','모양과 색 이름, 줄무늬를 살펴보세요. ‘제외’는 그 특징이 없어야 해요. 선택한 젤리를 다시 누르면 빠져요.'],
+['drag','먼지를 문지르고 드러난 유물을 순서대로 톡 눌러요.','유물 가운데를 닦고 손을 뗀 뒤 눌러요. 위 기호에 체크가 나타나면 수집한 거예요.'],
+['turn','모양과 잉크를 고르고 방향을 돌려 도장을 찍어요.','쪽지의 예외도 주문의 일부예요. 고르는 줄의 끝 다음은 맨 처음이에요. 틀리면 수정 테이프로 지워요.'],
+['time','시작 후 기호가 선에 닿을 때 같은 키를 눌러요.','기호가 내려오는 줄 아래의 버튼을 눌러요. 선이 초록일 때 맞히면 잉크가 차고 정확할수록 더 많이 차요.'],
+['drag','두 창을 중앙 십자로 끌어 겹친 뒤 답을 골라요.','창의 가운데를 잡고 점선 가운데에 놓으면 고정돼요. 위 지시에 따라 숫자를 읽거나 계산해요.'],
+['tap','봉투와 앞서 고른 답을 보고 예·아니요를 눌러요.','첫 질문은 편지 개수에 관한 거예요. 다음 질문의 번호는 그때 고른 답을 가리켜요.'],
+['drag','화살표를 잡아 당기고 초록 띠에서 손을 떼요.','화살표 방향으로 곧게 당기세요. 멀리 당길수록 장력이 커져요. 띠를 지나치면 놓기 전에 조금 돌아오세요.'],
+['order','목록 순서에 맞춰 공구를 고른 뒤 부품을 눌러요.','숫자는 부품 번호예요. 공구와 부품에 새겨진 기호가 같아야 해요. 이미 고른 공구는 그대로 쓸 수 있어요.'],
+['turn','관을 돌려 온수를 별과 얼음에 차례로 보내요.','왼쪽 위부터 연결된 관에 물이 차요. 별에 물이 오면 위 밸브로 별탕을 채우고, 다시 눌러 오른쪽 아래로 보내요.'],
+['drag','차단봉이 열릴 때 »를 오른쪽 끝까지 끌어요.','‘통과’ 표시가 있을 때만 지나갈 수 있어요. 봉 사이에 놓고 기다렸다가 손잡이를 다시 잡아도 돼요.'],
+['drag','렌즈를 점 위로 옮겨 표지의 기호를 차례로 채집해요.','도시 위를 손으로 훑어 보세요. 렌즈에 원하는 기호가 뜨면 손을 떼고 채집을 눌러요.'],
+['turn','방향을 눌러 종이를 접고 목표 숫자에 맞춰요.','가로와 세로로 한 번씩 접어요. 포개진 별은 더해져요. 오른쪽 네 칸에 적힌 숫자가 각각의 목표예요.'],
+['hold','누르면 상승, 놓으면 하강해요. 틈을 지나 착륙해요.','아래 버튼을 처음 누르면 출발해요. 짧게 눌렀다 놓아 높이를 조절하세요. 마지막 잔디 사이가 착륙장이에요.'],
+['drag','매듭을 살피고 손잡이를 화살표 쪽 끝까지 끌어요.','다른 번호가 걸려 있으면 그 번호부터 풀어야 해요. 열린 지퍼의 번호는 더 이상 걸림돌이 아니에요.'],
+['order','전원부터 옆 칸을 눌러 전지까지 잇고 충전해요.','상하좌우로 연결해요. 지나는 칩의 숫자만큼 전력이 줄어요. 이미 이은 칸을 누르면 거기까지 되돌아가요.'],
+['turn','조각을 눌러 돌리고 빈칸에 끌어 체크 그림을 맞춰요.','짧게 누르면 회전해요. 핀이 왼쪽 위에 오도록 돌리고, 그림의 선이 이어지게 빈칸에 놓아요.'],
+['time','목표를 확인하고 섞기가 멈추면 그 카드를 눌러요.','섞기 전 지시에 맞는 카드를 눈으로 정해요. 카드가 뒤집혀도 처음 골랐던 한 장만 따라가세요.'],
+['order','화살표로 중력을 바꿔 편지를 별에 멈춰요.','벽이나 가장자리에 닿아야 멈춰요. 별을 지나치면 다른 방향에서 접근하거나 처음 위치로 돌아가요.'],
+['order','도형을 숫자로 바꿔 지시 순서로 입력하고 개봉해요.','윗줄에서 도형마다 대응하는 숫자를 읽어요. 더하기 표시가 있으면 각 숫자에 따로 적용해요. 지우면 전부 비워져요.'],
+['tap','매번 바뀌는 표지를 보고 맞는 카드 한 장을 눌러요.','지금 요구하는 특징만 비교해요. 색 이름은 그림 아래에 있어요. 줄무늬도 조건이 될 수 있어요.'],
+['tap','표지 순서대로 번호표를 눌러 모두 회수해요.','작은 수부터는 오름차순, 큰 수부터는 내림차순이에요. 움직여서 어렵다면 잠깐 멈춤을 눌러요.'],
+['order','그림이 사라지면 아래 그림을 고르고 원래 칸을 눌러요.','그림과 위치를 한 쌍으로 기억하세요. 복원 순서를 확인하고, 잊었다면 다시 보기로 처음부터 살펴봐요.'],
+['turn','빛과 새를 옮기고 새를 돌려 그림자를 윤곽에 맞춰요.','빛과 새는 따로 움직여요. 그림자가 움직이는 방향을 확인하고 부리 방향까지 맞춘 뒤 무대 확인을 눌러요.'],
+['order','위 표지 순서에 맞춰 문장 조각을 누르고 인쇄해요.','‘언제’는 시간, ‘누가’는 주인공을 뜻해요. 잘못 넣은 조각은 한 칸 취소로 뺄 수 있어요.'],
+['drag','옆 칸을 누르거나 길을 따라 끌어 별까지 가요.','소문자 열쇠로 같은 대문자 문을 열어요. 발판은 돌아올 때 건너고 보라색 통로는 열쇠를 다 모으면 열려요.'],
+['tap','증상에 맞는 부품을 고르고 시험 운전해요.','각 부품 이름 옆은 담당 업무예요. 편지가 어느 과정에서 잘못됐을지 생각해 보세요.'],
+['turn','기어를 눌러 기상 시각을 맞춘 뒤 알람을 울려요.','시와 분 모두 여섯 칸을 돌면 처음이에요. 큰 기어가 분침도 움직이는지 눈금을 확인하세요.'],
+['order','뺄 재료를 건너뛰고 순서대로 담아 조리를 마쳐요.','누른 재료가 냄비에 차례로 들어가요. 주문에 없거나 빼 달라는 재료를 넣었다면 비우기로 다시 준비해요.'],
+['order','간식과 울타리를 골라 배치하고 고양이를 집으로 보내요.','간식까지는 표지에 적힌 칸 수와 정확히 같아야 해요. 돌은 돌아가고 물웅덩이는 울타리로 덮어야 해요.'],
+['drag','공을 끌어 점선을 깃발에 맞추고 놓아요.','멀리 끌수록 멀리 굴러가요. 움직이는 장애물이 비킬 때 놓아요. 파란 벽이 있으면 반사를 이용할 수 있어요.'],
+['tap','연두색 ＋에 꽃을 심어요. 상하좌우로만 가며 돌은 돌아가요.','꽃마다 이동 거리가 다시 차요. 마지막 꽃부터 꽃밭까지도 범위 안이어야 해요.'],
+['hold','좌우로 맞춰 줄을 내린 뒤 눌렀다 놓으며 감아요.','물고기와 튜브가 비켜나면 내리세요. 걸린 다음 누르면 장력이 올라가고 놓으면 내려가요. 초록 띠에 유지해요.'],
+['tap','우선 차량의 신호만 진행으로 바꾸고 통과시켜요.','신호 버튼을 누르면 진행과 정지가 바뀌어요. 한 대가 지나갈 때마다 표의 맨 앞 방향과 양쪽 신호를 다시 봐요.'],
+['tap','민원인의 요청과 조건이 모두 맞는 창구를 눌러요.','같은 업무를 여러 창구에서 맡아요. 민원 뒤에 적힌 시간이나 서류 등 추가 조건도 맞아야 해요.'],
+['tap','참과 거짓 조건을 만족하는 상자를 골라 확인해요.','한 상자에 버튼이 있다고 가정하고 모든 증언을 하나씩 판정해요. 위 조건과 일치하는 경우를 찾으세요.'],
+['turn','고리를 눌러 금빛 눈을 위로 맞춘 뒤 봉인을 풀어요.','한 고리를 돌리면 바로 안쪽도 따라 돌아요. 해제 후에는 위 지시를 읽고 마지막 빛이 민트색일 때 승인해요.']
+];
+function motionIcon(k){
+ const path={tap:'M12 4v4m8 3-4 1M4 11l4 1M6 5l3 3m9-3-3 3M10 19v-6a2 2 0 0 1 4 0v3l5 1v5H9l-3-5z',order:'M4 6h10l-3-3m3 3-3 3M20 18H10l3-3m-3 3 3 3',hold:'M10 9v6m4-6v6M12 2a10 10 0 1 1-1 0',turn:'M19 9a8 8 0 1 0 0 7m0-13v6h-6',drag:'M3 12h18m-6-6 6 6-6 6',time:'M12 5v7l5 3M12 2a10 10 0 1 1-1 0'}[k];
+ return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'
+}
+const beeIntro='consent.bee.guide53';
+let knowsBee=false;
+try{knowsBee=localStorage.getItem(beeIntro)==='1'}catch{}
+function demo53(kind,id){
+ if(id===35)return '<div class="tinyBeds"><span></span><span>'+rockArt+'</span><span>'+bloomArt+'</span><span></span><span class="popFlower">'+bloomArt+'</span><span></span><svg viewBox="0 0 180 120"><path d="M30 30V90H150V30" fill="none" stroke="#19734a" stroke-linecap="round" stroke-width="3.5" stroke-dasharray="2 7"/></svg><i>'+beeArt+'</i></div><small>예시 · 연두색 ＋에 심고 돌을 돌아가요</small>';
+ const demos={
+ tap:['<circle cx="110" cy="44" r="26"/><path d="M96 43l10 11 19-21" stroke="#1c8a64" stroke-width="6" fill="none"/>','톡 누르기'],
+ order:[['가','나','다'].map((v,i)=>'<g class="stepDemo" style="animation-delay:'+i*.65+'s"><rect x="'+(23+62*i)+'" y="20" width="50" height="50" rx="14"/><text x="'+(48+i*62)+'" y="52">'+v+'</text></g>').join(''),'차례대로 하나씩 누르기'],
+ hold:['<path d="M50 66V20m-6 6 6-6 6 6M170 20v46m-6-6 6 6 6-6" fill="none"/><rect x="82" y="12" width="56" height="63" rx="21"/><circle class="holdDemo" cx="110" cy="58" r="12" fill="#2cb68a"/>','꾹 누르기　·　손 떼기'],
+ time:['<path d="M30 58H190" stroke="#138868" stroke-width="6"/><circle class="beatDemo" cx="110" cy="18" r="14"/>','표시가 선에 닿을 때 톡'],
+ turn:['<g class="turnDemo"><rect x="81" y="15" width="58" height="58" rx="14"/><path d="M110 24l12 19H98Z" fill="#265bc1"/></g>','한 번씩 눌러 방향 바꾸기'],
+ drag:['<path d="M45 44H175" stroke-dasharray="3 7"/><circle cx="175" cy="44" r="23" stroke-dasharray="6 4"/><circle class="dragDemo" cx="45" cy="44" r="18" fill="#b4f9d2"/>','잡기　→　끌기　→　놓기']
+ };
+ const [scene,caption]=demos[kind];
+ return '<svg viewBox="0 0 220 88" fill="white" stroke="#2759ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+scene+'</svg><small>'+caption+'</small>';
+}
+function attachGuide(g,stage){
+ const dlg=$('manual53'),id=stage.id,[kind,title,more]=manual[id];
+ function show(){
+   if(g.phase!=='playing'||g.paused)return;
+   g.pause(true);
+   $('lessonTitle').textContent=stage.title;
+   $('demo53').innerHTML=demo53(kind,id);
+   $('rule53').textContent=title;
+   $('more53').textContent=more+([2,6,12,15,26].includes(id)?' 정순은 왼쪽부터, 역순은 오른쪽부터, 양끝은 왼쪽과 오른쪽을 번갈아 읽어요.':'');
+   if(id===35)$('more53').textContent+=' 빨간 점선은 너무 먼 구간이에요. 심은 꽃을 누르면 뺄 수 있어요. 모두 이으면 날아가기를 눌러요.';
+   dlg.showModal();dlg.scrollTop=0;
+ }
+ function dismiss(){
+   if(!dlg.open)return;
+   if(id===35){knowsBee=true;try{localStorage.setItem(beeIntro,'1')}catch{}}
+   dlg.close();$('demo53').replaceChildren();if(!document.hidden)g.pause(false);
+ }
+ g.on($('how53'),'click',show);g.on($('got53'),'click',dismiss);
+ g.on(dlg,'cancel',e=>{e.preventDefault();dismiss()});
+ const layer=$('guideLayer');
+ g.signal.addEventListener('abort',()=>{layer.replaceChildren();delete layer.dataset.mark;g.aim=null});
+ let last=0;
+ loop(g,t=>{if(g.hintIndex===3&&t-last>=.032){last=t;renderGuide(g)}});
+ if(id===35&&!knowsBee)show();
+}
+function cue(target,text,end,extras){return {target,text,end,extras}}
+function btn53(parent,i,text){return cue(document.querySelectorAll(parent+' button')[i],text||'표시된 버튼을 눌러요.')}
+function point53(box,x,y){return {box,x,y}}
+function renderGuide(g){
+ const layer=$('guideLayer');
+ if(g.hintIndex!==3||!g.aim||g.phase!=='playing'){layer.replaceChildren();delete layer.dataset.mark;return}
+ const info=g.aim();
+ const locate=t=>{
+   if(!t)return;
+   const el=typeof t==='string'?document.querySelector(t):t.box||t;
+   if(!el?.isConnected)return;
+   const {x,y,width:w,height:h}=el.getBoundingClientRect();
+   if(!w||!h)return;
+   return {x:Math.round(x+w*(t.box?t.x:50)/100),y:Math.round(y+h*(t.box?t.y:50)/100),w:t.box?27:Math.round(w),h:t.box?27:Math.round(h)}
+ };
+ const a=locate(info?.target),b=locate(info?.end);
+ if(!a){layer.replaceChildren();delete layer.dataset.mark;return}
+ if(info.text&&g.elHintText.textContent!==info.text)g.elHintText.textContent=info.text;
+ const rest=(info.extras||[]).map(locate).filter(Boolean);
+ const mark=JSON.stringify([a,b,...rest]);if(layer.dataset.mark===mark)return;
+ layer.dataset.mark=mark;
+ function ring(q,secondary){
+  const w=Math.max(23,q.w),h=Math.max(23,q.h),r=' x="'+(q.x-w/2)+'" y="'+(q.y-h/2)+'" width="'+w+'" height="'+h+'" rx="'+Math.min(13,h/2)+'"';
+  return '<g class="'+(secondary?'future53':'next53')+'"><rect '+r+' stroke="white" stroke-width="6"/><rect '+r+' stroke="#6526d4" stroke-width="3.5" '+(secondary?'stroke-dasharray="5 6"':'')+'/></g>'
+ }
+ const arrow=b&&Math.hypot(b.x-a.x,b.y-a.y)>16?'<g transform="translate('+a.x+' '+a.y+') rotate('+(Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI)+')"><path d="M0 0H'+Math.hypot(b.x-a.x,b.y-a.y)+'l-10 -7m10 7-10 7" stroke="white" stroke-width="8"/><path class="trace53" d="M0 0H'+Math.hypot(b.x-a.x,b.y-a.y)+'l-10 -7m10 7-10 7" stroke="#6721c4" stroke-width="4"/></g>':'';
+ layer.innerHTML=rest.map(v=>ring(v,true)).join('')+(b?ring(b,true):'')+ring(a,false)+arrow;
+}
+
+const prev52=STAGES.slice();
+STAGES[34]={id:35,title:'꿀벌 징검다리',desc:'연두색 칸에 꽃을 심어 벌을 꽃밭으로 보내세요.',tips:['벌이나 마지막 꽃 주변의 연두색 ＋를 찾아요.','꽃마다 이동 거리가 다시 차요. 빨간 구간의 꽃을 옮겨요.'],hint:'보라색 실선 칸에 심어요.',init:beeGarden};
+const key='consent.game.v5.3';
 
 const awards=['첫 서명','순한맛 완주자','매운맛 완주자','약관 수집가','무결점 서명','마흔 개의 서명','불꽃 결재자','느긋한 산책가','한 바퀴 완주자','백 번의 동의'];
 function restore(){
@@ -4174,10 +4659,10 @@ function restore(){
       if(obj?.version===version)return obj;
     }catch{}
   }
-  const raw=read(key,52)||read('consent.game.v5.1',51)||read('consent.game.v4',4)||read('consent.game.v3',3)||read('consent.game.v2',2)||{};
+  const raw=read(key,53)||read('consent.game.v5.2',52)||read('consent.game.v5.1',51)||read('consent.game.v4',4)||read('consent.game.v3',3)||read('consent.game.v2',2)||{};
   const legacy=raw.version===2;
   const count=n=>Number.isSafeInteger(n)&&n>=0?n:0;
-  const data={version:52,v51Best:{},v51Stages:{},v51Longest:count(raw.version===51?raw.longest:raw.v51Longest),stageBest:{},legacyBest:{},v3Best:{},v4Best:{},v4Longest:count(raw.version===4?raw.longest:raw.v4Longest),longest:raw.version===52?count(raw.longest):0,healing:count(raw.healing),healErrors:count(raw.healErrors),colorAid:!legacy&&raw.colorAid===true,
+  const data={version:53,v52Best:{},v52Stages:{},v52Longest:count(raw.version===52?raw.longest:raw.v52Longest),v51Best:{},v51Stages:{},v51Longest:count(raw.version===51?raw.longest:raw.v51Longest),stageBest:{},legacyBest:{},v3Best:{},v4Best:{},v4Longest:count(raw.version===4?raw.longest:raw.v4Longest),longest:raw.version===53?count(raw.longest):0,healing:count(raw.healing),healErrors:count(raw.healErrors),colorAid:!legacy&&raw.colorAid===true,
     endings:ENDINGS.map((_,i)=>i).filter(i=>!legacy&&Array.isArray(raw.endings)&&raw.endings.includes(i)),
     plays:count(raw.plays),mistakes:count(raw.mistakes),muted:raw.muted===true,
     mode:typeof raw.mode==='string'&&Object.hasOwn(modes,raw.mode)?raw.mode:'mild',seen:[],wins:{},best:{},titles:awards.filter(x=>Array.isArray(raw.titles)&&raw.titles.includes(x))};
@@ -4185,7 +4670,9 @@ function restore(){
     if(raw.version>=51){
       for(const mode of Object.keys(modes)){
         const tag=mode+'.'+id,t=raw.stageBest?.[tag];
-        if(raw.version===52&&Number.isFinite(t)&&t>0)data.stageBest[tag]=t;
+        if(raw.version===53&&Number.isFinite(t)&&t>0)data.stageBest[tag]=t;
+        const v52=raw.version===52?t:raw.v52Stages?.[tag];
+        if(Number.isFinite(v52)&&v52>0)data.v52Stages[tag]=v52;
         const past=raw.version===51?t:raw.v51Stages?.[tag];
         if(Number.isFinite(past)&&past>0)data.v51Stages[tag]=past;
       }
@@ -4203,7 +4690,9 @@ function restore(){
     if(Number.isFinite(v4)&&v4>0)data.v4Best[mode]=v4;
     const past=(raw.version===51?raw.best:raw.v51Best)?.[mode];
     if(Number.isFinite(past)&&past>0)data.v51Best[mode]=past;
-    const t=raw.version===52&&raw.best?.[mode];
+    const prior=(raw.version===52?raw.best:raw.v52Best)?.[mode];
+    if(Number.isFinite(prior)&&prior>0)data.v52Best[mode]=prior;
+    const t=raw.version===53&&raw.best?.[mode];
     if(Number.isFinite(t)&&t>0)data.best[mode]=t;
   }
   return data;
@@ -4302,7 +4791,7 @@ class GameManager {
     installPause(this);this.testMode='mild';this.testId=3;
     $('retry51').onclick=()=>this.testRun(false);
     $('reroll').onclick=()=>this.testRun(true);
-    $('compare').onclick=()=>this.testRun(false,(this.lab.ver+1)%3);
+    $('compare').onclick=()=>this.testRun(false,(this.lab.ver+1)%4);
     $('nextHint').onclick=()=>{if(this.phase==='playing')this.reveal(true)};
     $('request-hint').onclick=()=>{if(this.phase==='playing')this.reveal(true)};
     $('sound-toggle').onclick=()=>this.sound();
@@ -4321,7 +4810,7 @@ class GameManager {
   get hot(){return this.fire||this.rule==='hot'||(this.endless&&this.streak>=10)}
   get tier(){return this.fire?3:this.hot?2:this.healing?0:1}
   get hintDelay(){return this.rule==='endless'?(this.fire?0:this.hot?15:8):this.mode.hint}
-  stat(ver=this.lab?.ver??2){
+  stat(ver=this.lab?.ver??3){
     const key=[this.testMode,this.testId,ver].join('.');
     if(!this.stats.has(key))this.stats.set(key,{wins:0,miss:0,sum:0,last:0,tips:0});
     return this.stats.get(key);
@@ -4339,8 +4828,8 @@ class GameManager {
     $('which').value=this.testId;$('level').value=this.testMode;
     $('which').onchange=()=>{this.testId=+$('which').value;this.lobby()};
     $('level').onchange=()=>{this.testMode=$('level').value;this.lobby()};
-    for(const i of [2,1,0])this.action(editions[i]+' 시작',()=>this.testRun(true,i),i===2,'v'+i);
-    this.review(2);this.back();
+    for(const i of [3,2,1,0])this.action(editions[i]+' 시작',()=>this.testRun(true,i),i===3,'v'+i);
+    this.review(3);this.back();
   }
   review(ver){
     const box=document.createElement('details');box.className='survey';this.panel.append(box);
@@ -4359,10 +4848,10 @@ class GameManager {
       try{localStorage.setItem(notesKey,JSON.stringify(this.feedback));$('saved').textContent='저장했어요.'}catch{$('saved').textContent='저장소 차단 · 이 탭에서만 유지돼요.'}
     };
     $('export').onclick=()=>{
-      const a=document.createElement('a');a.download='consent-reviews-v5.2.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({version:52,reviews:Object.values(this.feedback)},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);
+      const a=document.createElement('a');a.download='consent-reviews-v5.3.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({version:53,reviews:Object.values(this.feedback)},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);
     };
   }
-  testRun(fresh,ver=this.lab?.ver??2){
+  testRun(fresh,ver=this.lab?.ver??3){
     const seed=fresh?Math.floor(Math.random()*2147483646)+1:this.lab.seed;
     this.lab={mode:this.testMode,ver,seed};
     this.startGame(this.testId);
@@ -4372,7 +4861,7 @@ class GameManager {
     this.panel.insertAdjacentHTML('beforeend',this.comparison());this.review(this.lab.ver);
     this.action('같은 문제 재시작',()=>this.testRun(false),true,'again');
     this.action('새 문제 생성',()=>this.testRun(true));
-    this.action(editions[(this.lab.ver+1)%3]+' 비교',()=>this.testRun(false,(this.lab.ver+1)%3),false,'swap');
+    this.action(editions[(this.lab.ver+1)%4]+' 비교',()=>this.testRun(false,(this.lab.ver+1)%4),false,'swap');
     this.action('개발 테스트 메뉴',()=>this.lobby(),false,'returnLab');
     this.back();
   }
@@ -4428,7 +4917,7 @@ class GameManager {
 <path d="M63 34Q89 11 119 24T163 16" stroke-dasharray="3 5" fill="none"/>
 <path fill="white" d="M143 11L181 3L161 27L157 17ZM157 17L181 3"/></g>
 <path d="M0 103Q59 92 128 102T274 99L360 98V111H0Z" fill="#6cbba7"/></svg>
-${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition">종이 마을　·　V5.2</div>`);
+${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition">종이 마을　·　V5.3</div>`);
     this.action('게임 시작 <span>→</span>',()=>this.startGame(),true,'start-btn');
     this.action('난이도 선택 <span>'+this.mode.name+'　›</span>',()=>this.choose(),false,'difficulty');
     this.action('약관 도감 <span>'+data.seen.length+' / 40　›</span>',()=>this.book(),false,'book');
@@ -4471,9 +4960,10 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
     this.back();
   }
   records(){
-    this.panelView('최고 기록',`<b>V5.2</b><br>순한맛　${seconds(data.best.mild)}<br>매운맛　${seconds(data.best.hot)}<br>불닭맛　${seconds(data.best.fire)}<br>무한 약관　최다 ${data.longest}개<br>힐링　${seconds(data.best.heal)} · ${data.healing}판<br><br><b>V5.1 보관 기록</b><br>${['heal','mild','hot','fire'].map(k=>modes[k].name+'　'+seconds(data.v51Best[k])).join('<br>')}<br>무한 약관　${data.v51Longest}개<br><br><b>V4.0 보관 기록</b><br>${['heal','mild','hot','fire'].map(k=>modes[k].name+'　'+seconds(data.v4Best[k])).join('<br>')}<br>무한 약관　${data.v4Longest}개<br><br><b>V3.0 보관 기록</b><br>순한맛　${seconds(data.v3Best.mild)}<br>매운맛　${seconds(data.v3Best.hot)}<br><br><b>V2.0 보관 기록</b><br>순한맛　${seconds(data.legacyBest.mild)}<br>매운맛　${seconds(data.legacyBest.hot)}<br><br>일반 플레이 ${data.plays}회 · 실수 ${data.mistakes}회<br><br><b>획득한 칭호</b><br>${data.titles.join(' · ')||'첫 동의를 완료해 보세요.'}`);
-    this.panel.insertAdjacentHTML('beforeend','<details id="perStage"><summary>V5.2 리메이크별 최단 시간</summary>'+
+    this.panelView('최고 기록',`<b>V5.3</b><br>순한맛　${seconds(data.best.mild)}<br>매운맛　${seconds(data.best.hot)}<br>불닭맛　${seconds(data.best.fire)}<br>무한 약관　최다 ${data.longest}개<br>힐링　${seconds(data.best.heal)} · ${data.healing}판<br><br><b>V5.2 보관 기록</b><br>${['heal','mild','hot','fire'].map(k=>modes[k].name+'　'+seconds(data.v52Best[k])).join('<br>')}<br>무한 약관　${data.v52Longest}개<br><br><b>V5.1 보관 기록</b><br>${['heal','mild','hot','fire'].map(k=>modes[k].name+'　'+seconds(data.v51Best[k])).join('<br>')}<br>무한 약관　${data.v51Longest}개<br><br><b>V4.0 보관 기록</b><br>${['heal','mild','hot','fire'].map(k=>modes[k].name+'　'+seconds(data.v4Best[k])).join('<br>')}<br>무한 약관　${data.v4Longest}개<br><br><b>V3.0 보관 기록</b><br>순한맛　${seconds(data.v3Best.mild)}<br>매운맛　${seconds(data.v3Best.hot)}<br><br><b>V2.0 보관 기록</b><br>순한맛　${seconds(data.legacyBest.mild)}<br>매운맛　${seconds(data.legacyBest.hot)}<br><br>일반 플레이 ${data.plays}회 · 실수 ${data.mistakes}회<br><br><b>획득한 칭호</b><br>${data.titles.join(' · ')||'첫 동의를 완료해 보세요.'}`);
+    this.panel.insertAdjacentHTML('beforeend','<details id="perStage"><summary>V5.3 종목별 최단 시간</summary>'+
       STAGES.map(s=>'<b>'+s.id+'. '+s.title+'</b><br>'+Object.entries(modes).filter(([k])=>data.stageBest[k+'.'+s.id]).map(([k,m])=>m.name+' '+seconds(data.stageBest[k+'.'+s.id])).join(' · ').replace(/^$/,'기록 없음')).join('<br>')+'</details>');
+    this.panel.insertAdjacentHTML('beforeend','<details><summary>V5.2 종목별 기록</summary>'+Object.entries(data.v52Stages).map(([tag,t])=>{const [k,i]=tag.split('.');return modes[k].name+' #'+i+' '+seconds(t)}).join('<br>')+'</details>');
     this.panel.insertAdjacentHTML('beforeend','<details><summary>V5.1 종목별 기록</summary>'+Object.entries(data.v51Stages).map(([tag,t])=>{const [k,i]=tag.split('.');return modes[k].name+' #'+i+' '+seconds(t)}).join('<br>')+'</details>');
     this.back();
   }
@@ -4527,17 +5017,19 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
     const stage=this.activeStages[this.currentIdx];
     const pair=stage.tips||smallHints[stage.id];
     const detail=this.detail?.()||stage.hint;
-    this.elHintText.textContent=this.hintIndex===3?detail:pair[this.hintIndex-1];
+    if(this.hintIndex!==3||!this.guided||!this.aim)this.elHintText.textContent=this.hintIndex===3?detail:pair[this.hintIndex-1];
+    if(this.guided&&this.hintIndex!==3)renderGuide(this);
     $('request-hint').hidden=true;
     $('hint-kind').innerHTML=pet('bot','normal')+this.hintIndex+'/3';
     this.elHintBar.style.visibility='visible';
     this.elHintText.scrollTop=0;
     $('nextHint').hidden=false;$('nextHint').textContent=this.hintIndex===3?'처음':'다음';
+    if(this.guided&&this.hintIndex===3)renderGuide(this);
   }
   startGame(practiceId=null){
     this.practice=practiceId;
     this.streak=0;
-    this.activeStages=practiceId?[[prev4,prev51,STAGES][this.lab?.ver??2].find(s=>s.id===practiceId)]:this.shuffleStages();
+    this.activeStages=practiceId?[[prev4,prev51,prev52,STAGES][this.lab?.ver??3].find(s=>s.id===practiceId)]:this.shuffleStages();
     this.elapsedSec=0;
     this.runErrors=0;
     this.requested=this.automatic=this.restarts=0;
@@ -4574,6 +5066,7 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
   }
   cancel(j){if(j){clearTimeout(j.id);this.jobs.delete(j)}}
   pause(hidden){
+    if(!hidden&&$('manual53').open)return;
     if(hidden===!!this.paused)return;
     if(hidden){
       for(const [id,el] of [...this.pointers])el.dispatchEvent(new PointerEvent('pointercancel',{pointerId:id,bubbles:true,isPrimary:true}));
@@ -4589,6 +5082,7 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
     }
   }
   cleanup(){
+    if($('manual53').open){$('manual53').close();this.pause(false)}
     this.stopClock();
     this.controller.abort();dice=Math.random;
     for(const j of this.jobs)this.cancel(j);this.pointers.clear();
@@ -4616,7 +5110,7 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
       save();
     }
     $('tools51').hidden=!this.lab;
-    if(this.lab)$('compare').textContent=editions[(this.lab.ver+1)%3]+'로';
+    if(this.lab)$('compare').textContent=editions[(this.lab.ver+1)%4]+'로';
     this.elTitle.textContent=(this.lab?'#'+stage.id:this.practice?'연습':`제${this.number}조`)+'. '+stage.title;
     this.elDesc.textContent=stage.desc;
     this.detail=null;this.hintIndex=0;
@@ -4634,7 +5128,15 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
     this.elArea.scrollTop=0;
     this.elArea.dataset.id=stage.id;
     this.elArea.dataset.category=['조작','관찰','두뇌'][GROUPS.findIndex(ids=>ids.includes(stage.id))];
-    this.is52=revisions.get(stage.id)===stage;
+    this.guided=!this.lab||this.lab.ver===3;
+    this.is52=this.guided||revisions.get(stage.id)===stage;
+    this.aim=null;
+    $('how53').hidden=!this.guided;
+    if(this.guided){
+      const [kind,desc]=manual[stage.id];
+      this.elDesc.textContent=desc;
+      $('how53').innerHTML=motionIcon(kind)+' 조작법';
+    }
     this.budget=[Infinity,4,3,3][this.tier];this.strikes=0;
     this.seed=this.lab?.seed??this.retrySeed??Math.floor(Math.random()*2147483646+1);
     this.retrySeed=null;dice=seeded(this.seed);this.missAt=-1000;
@@ -4643,6 +5145,7 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
     if(!this.is52&&stage.id===4)this.detail=()=>this.fullHint;
     this.updateHUD();if(this.hintDelay)this.hintTimer=this.later(()=>this.reveal(false),this.hintDelay*1000);
     this.startClock();
+    if(this.guided)attachGuide(this,stage);
   }
   showToast(msg){
     this.cancel(this.toastTimer);
@@ -4653,11 +5156,12 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
     }
     this.elToast.append(document.createTextNode(msg));
     this.elToast.classList.add('show');
-    this.toastTimer=this.later(()=>this.elToast.classList.remove('show'),this.is52?1150:1700);
+    this.toastTimer=this.later(()=>this.elToast.classList.remove('show'),this.guided?2100:this.is52?1150:1700);
   }
   lock(){
     if(this.paused||this.phase!=='playing')return false;
     this.phase='locked';
+    if(this.guided)renderGuide(this);
     this.elArea.inert=true;
     this.stopClock();
     return true;
@@ -4721,7 +5225,7 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
       this.elArea.inert=false;
       this.phase='playing';
       this.startClock();
-    },550);
+    },this.guided&&this.strikeLoss?1450:550);
   }
   summary(ok){
     const titles=data.titles.filter(t=>!this.initialTitles.has(t));
