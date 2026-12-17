@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>동의 좀 하게 해주세요! · V5.7</title>
+<title>동의 좀 하게 해주세요! · V6.0</title>
 <style>
   :root {
     --bg: #f2f4f7;
@@ -1533,6 +1533,36 @@ button.go55{width:100%;min-height:52px;margin:6px 0 11px;font-size:16px}
 #panel #preview56 span,#panel #daily57 span{font-size:12px;letter-spacing:0}
 #trial56 #cat577:not([aria-pressed=true]){background:#ffedc2;color:#844d0d}
 
+</style>
+<style>#panel #chaos60,#trial56 .rush60{color:white;background:radial-gradient(circle at 93% 50%,#ffffff23 0 18%,transparent 18.5%),linear-gradient(115deg,#ae315d,#e14a44);box-shadow:0 4px #8e2941}
+#chaos60 span{color:#fff3be}
+#panel #resume60{background:#fff1cd;color:#854312;border-color:#eaba5f}
+#panel #mix60{color:#264f9b;background:#e2f0ff}
+.switch60,.list60 button{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.switch60{padding:0 4px;color:#234c83}
+.switch60 button{flex:1;max-width:48%}
+.map60{position:relative;isolation:isolate;aspect-ratio:360/555;box-shadow:0 5px #30497731;overflow:hidden;border-radius:24px}
+.land60{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#trial56 .map60 button{position:absolute;transform:translate(-50%,-50%);width:41%;padding:5px 2px;font-size:clamp(11px,3vw,14px);line-height:1.5;background:#fffdf1;box-shadow:0 3px 0 #48698e;color:#674329}
+.map60 b{display:block;color:#202e55;white-space:nowrap;letter-spacing:-.6px}
+#trial56 .map60 button:disabled{background:#dfedff;color:#4e6587;opacity:.89}
+#trial56 button.now60{background:#ffdf75;color:#6e321b;box-shadow:0 3px #9e5a25,0 0 0 3px white}
+.map60 aside{position:absolute;width:19%;pointer-events:none}
+.map60 aside .pet{width:100%;height:auto}
+.list60{display:grid;gap:9px}
+#trial56 .list60 button{text-align:left;font-size:13px;padding:10px 12px}
+#trial56 .list60 .pet{width:38px;height:38px}
+#trial56 .list60 button[aria-pressed=true]{color:#076357;background:#dbfff2}
+#trial56 .list60 button:disabled{background:#e7edf8;color:#60718c}
+#trial56 .cheer60{background:radial-gradient(#ffc35355 2px,transparent 3px) 0 0/28px 28px,#fff5d4}
+#trial56 .cheer60 .pet{animation:bounce60 .55s ease-out 2}
+@keyframes bounce60{50%{translate:0 -9px;rotate:-8deg}}
+#trial56 .course56.active60{display:block;font-size:clamp(10px,3vw,12px);line-height:1.1}
+#to60{min-height:44px;align-self:flex-start}
+@media(prefers-reduced-motion:reduce){#trial56 .cheer60 .pet{animation:none}}
+.ticket60{width:100%;max-height:128px} @media (orientation:landscape) and (max-height:545px) and (min-width:560px){#trial56.cabinet56:has(.active60){grid-template-rows:auto auto auto 1fr auto} #trial56:has(.active60) #uplay{grid-row:1/6}}
+.play54 #tower{contain:layout paint}.play54 #tower .orbit54{will-change:transform}.play54 #admin button{touch-action:manipulation}.play54 #sea :is(#fish,#float){will-change:transform}
+.play54 #stage-indicator.chaosBadge{white-space:pre;text-align:center;padding:4px 7px;font-size:12px;line-height:1.24} @media(max-width:380px),(orientation:landscape) and (max-height:545px){.play54 #stage-indicator.chaosBadge{font-size:10.5px;padding:3px 5px}.play54 .hud-left:has(.chaosBadge) #timer-display{display:none}}
 </style>
 </head>
 <body>
@@ -3397,7 +3427,7 @@ remake(3,'비동의 버튼의 반격','비동의 블록에서 반짝이는 틈�
     spot.style.left=x(target);
     open=last!==k&&p>.19&&p<.93;
     spot.classList.toggle('open',open);
-    spot.textContent=last===k?'✓':open?'★':'▣';
+    const face=last===k?'✓':open?'★':'▣';if(spot.textContent!==face)spot.textContent=face;
     const hazard=(k+offset+1)%lanes;
     paper.style.left=x(hazard);paper.style.top=(28+p*67)+'%';
     blocked=pos===hazard&&p>.62&&p<.91;
@@ -3557,6 +3587,12 @@ remake(36,'동의 버튼 낚시','바다 우체통에 빠진 버튼을 건져주
   const sea=$('sea'),hook=$('hook'),mail=$('mail'),dial=c.querySelector('.gauge'),zone=dial.firstChild,needle=dial.lastChild,cast=$('cast');
   let pos=2,caught=false,hold=false,tension=44,progress=0,now=0,clear=false,critical=0;
   const x=v=>10+20*v;
+  const fish60=$('fish'),float60=$('float');let width60=0;
+  if(g.latest&&window.ResizeObserver){
+    const measure=new ResizeObserver(entries=>{width60=entries[0].contentRect.width});
+    measure.observe(sea);g.signal.addEventListener('abort',()=>measure.disconnect());
+    fish60.style.left=float60.style.left='0px'
+  }
   function left(el,v){el.style.left=v+'%'}
   left(mail,x(dest));left(hook,x(pos));
   function shift(d){if(!caught){pos=Math.min(4,Math.max(0,pos+d));left(hook,x(pos))}}
@@ -3573,7 +3609,11 @@ remake(36,'동의 버튼 낚시','바다 우체통에 빠진 버튼을 건져주
   loop(g,(t,dt)=>{
     now=t;
     const fish=50+43*Math.sin(speed*t*2),floater=50+41*Math.sin(speed*t*2+.85);
-    left($('fish'),fish);left($('float'),floater);
+    if(width60){
+     fish60.style.transform='translate3d(calc('+width60*fish/100+'px - 50%),0,0)';
+     float60.style.transform='translate3d(calc('+width60*floater/100+'px - 50%),0,0)';
+     if(fish60.style.left!=='0px')fish60.style.left=float60.style.left='0px';
+    }else{left(fish60,fish);left(float60,floater)}
     clear=Math.abs(fish-x(dest))>13&&Math.abs(floater-x(dest))>13;
     hook.classList.toggle('safe',clear&&pos===dest);
     const center=50+(l>1?Math.sin(t*1.25)*8:0);
@@ -3723,7 +3763,7 @@ function stage52(id,title,desc,watch,rule,run){
    c.style.setProperty('--accent',['#245baf','#167b73','#894c86','#ba552c'][id%4]);
    const l=g.tier;
    const api={
-    c,g,l,variant:rand(0,2),
+    c,g,l,variant:id===25&&g.freeMode57&&trial56.run57.deck[trial56.run57.at]?.event===4?1:rand(0,2),
     board(html,clue=''){c.innerHTML='<div class="caption" id="clue">'+clue+'</div>'+html},
     help(fn){explain(g,typeof fn==='function'?fn:()=>fn)},
     bad(why){g.noteMiss(why)},
@@ -3976,10 +4016,10 @@ stage52(17,'우편 풍선 비행','풍선을 띄워 바람길을 지나 착륙�
  const gap=[25,21,18,16][l],course=shuffle([34,62,47]).slice(0,l>1?3:2);if(l===3)course.push(38);course.push(75);
  let y=63,hold=false,fly=false,k=0,x=100,t=0;
  board('<div class="scene" id="sky"><b class="pin" id="air">✉</b><div id="post17"><i></i><i></i></div></div><button class="prime" id="up17">누르면 상승</button>','이륙 준비 · 누르기 시작하면 출발!');
- let lastGate=-1;function draw(){
+ const air60=$('air'),post60=$('post17'),sky60=$('sky');let lastGate=-1;function draw(){
   const h=course[k],last=k===course.length-1;
-  if(g.modern&&last&&!$('sky').classList.contains('final54')){$('sky').classList.add('final54');song54(17,'tap')}
-  $('air').style.top=y+'%';$('post17').style.left=x+'%';if(lastGate!==k){lastGate=k;$('post17').classList.toggle('land',last);
+  if(g.modern&&lastGate!==k&&last&&!sky60.classList.contains('final54')){$('sky').classList.add('final54');song54(17,'tap')}
+  air60.style.top=y+'%';post60.style.left=x+'%';if(lastGate!==k){lastGate=k;$('post17').classList.toggle('land',last);
   $('post17').firstChild.style.height=(h-gap)+'%';$('post17').lastChild.style.height=(100-h-gap)+'%'}
   const label=(last?'착륙':'통로 '+(k+1)+' / '+(course.length-1))+' · '+(l>1?(Math.sin(t*2+variant)>0?'바람 ↓':'바람 ↑'):'고요한 하늘');if($('clue').textContent!==label)$('clue').textContent=label;
  }
@@ -4107,7 +4147,7 @@ stage52(22,'중력 우편함','중력을 바꿔 미끄러지는 편지를 별에
   const to=slide(pos,i,blocks);
   if(to===pos){queued.length=0;return bad('이쪽은 막혀 있어요.')}
   set(to);busy=true;
-  if(g.latest){$('gravity').animate([{rotate:(i%2?-1:1)+'deg'},{rotate:'0deg'}],165);song54(22,'tap')}
+  if(g.latest){$('gravity').getAnimations().forEach(a=>a.cancel());$('gravity').animate([{rotate:(i%2?-1:1)+'deg'},{rotate:'0deg'}],165);song54(22,'tap')}
   g.later(()=>{busy=false;if(pos===goal)return win();if(queued.length)shift55(queued.shift())},g.latest?180:240);
  }
  const arrows=list('gravityKeys',dirs,shift55);
@@ -4361,8 +4401,11 @@ stage52(40,'관리자의 봉인탑','관리자의 회전 봉인을 풀고 중앙
   if(game.guided)game.aim=()=>{const k=turns.findIndex(Boolean);return btn53('#admin',k<0?n:k,k<0?'해제를 누르세요.':'금빛 눈이 위에 올 때까지 눌러요.')};
   title(reverse?'반전! 고리가 반대로 돌아요.':'금빛 눈을 모두 위로 맞춰요.');
   $('dials').innerHTML=turns.map((v,i)=>'<div class="ring" style="inset:'+i*17+'px"><b></b></div>').join('');
-  function draw(){
-    [...$('dials').children].forEach((b,i)=>{b.style.rotate=turns[i]*60+'deg';b.classList.toggle('aligned',!turns[i])});
+  const lastDraw=[],rings60=$('dials').children;function draw(){
+    for(let i=0;i<turns.length;i++){
+      if(lastDraw[i]===turns[i])continue;
+      lastDraw[i]=turns[i];const b=rings60[i];b.style.rotate=turns[i]*60+'deg';b.classList.toggle('aligned',!turns[i]);
+    }
     help(()=>{const t=turns.slice(),actions=[];for(let i=0;i<n;i++){const moves=(reverse?t[i]:6-t[i])%6;for(let j=0;j<moves;j++)actions.push(i+1);if(i<n-1)t[i+1]=(t[i+1]+(reverse?-1:1)*moves*link+60)%6}return '고리 '+actions.join(' → ')+'번 후 해제하세요.'})
   }
   list('admin',[...['외곽','중간','안쪽'].slice(0,n),'해제'],i=>{
@@ -4433,13 +4476,13 @@ upgrade(3,'비동의 버튼의 반격','비동의 블록에서 반짝이는 틈�
     spot.style.left=x(target);
     open=last!==k&&p>.19&&p<.93;
     spot.classList.toggle('open',open);
-    spot.textContent=last===k?'✓':open?'★':'▣';
+    const face=last===k?'✓':open?'★':'▣';if(spot.textContent!==face)spot.textContent=face;
     let hazard=(k+offset+1)%lanes;
     if(k%2===0&&hazard===target)hazard=(hazard+1)%lanes;
     paper.style.left=x(hazard);paper.style.top=(28+p*67)+'%';
     blocked=pos===hazard&&p>.62&&p<.91;
     cart.classList.toggle('jam',blocked);
-    arena.dataset.ready=open&&p<.65&&hazard!==target&&!projectile?'yes':'no';
+    const ready=open&&p<.65&&hazard!==target&&!projectile?'yes':'no';if(arena.dataset.ready!==ready)arena.dataset.ready=ready;
     if(projectile){
       const {lane,y}=projectile;
       projectile.y-=dt*192;$('spark').style.top=projectile.y+'%';
@@ -4800,6 +4843,12 @@ upgrade(36,'동의 버튼 낚시','바다 우체통에 빠진 버튼을 건져�
   const sea=$('sea'),hook=$('hook'),mail=$('mail'),dial=c.querySelector('.gauge'),zone=dial.firstChild,needle=dial.lastChild,cast=$('cast');
   let pos=2,caught=false,hold=false,tension=44,progress=0,now=0,clear=false,critical=0;
   const x=v=>10+20*v;
+  const fish60=$('fish'),float60=$('float');let width60=0;
+  if(g.latest&&window.ResizeObserver){
+    const measure=new ResizeObserver(entries=>{width60=entries[0].contentRect.width});
+    measure.observe(sea);g.signal.addEventListener('abort',()=>measure.disconnect());
+    fish60.style.left=float60.style.left='0px'
+  }
   function left(el,v){el.style.left=v+'%'}
   left(mail,x(dest));left(hook,x(pos));
   function shift(d){if(!caught){pos=Math.min(4,Math.max(0,pos+d));left(hook,x(pos))}}
@@ -4816,10 +4865,14 @@ upgrade(36,'동의 버튼 낚시','바다 우체통에 빠진 버튼을 건져�
   loop(g,(t,dt)=>{
     if(sea.classList.contains('lift'))return;now=t;
     const fish=50+43*Math.sin(speed*t*2),floater=50+41*Math.sin(speed*t*2+.85);
-    left($('fish'),fish);left($('float'),floater);
+    if(width60){
+     fish60.style.transform='translate3d(calc('+width60*fish/100+'px - 50%),0,0)';
+     float60.style.transform='translate3d(calc('+width60*floater/100+'px - 50%),0,0)';
+     if(fish60.style.left!=='0px')fish60.style.left=float60.style.left='0px';
+    }else{left(fish60,fish);left(float60,floater)}
     clear=Math.abs(fish-x(dest))>13&&Math.abs(floater-x(dest))>13;
     hook.classList.toggle('safe',clear&&pos===dest);
-    left(reel,x(pos));reel.style.height=(caught?79-progress*58:23)+'%';
+    if(!caught&&reel.dataset.lane==pos)return;reel.dataset.lane=caught?'':pos;left(reel,x(pos));reel.style.height=(caught?79-progress*58:23)+'%';
     hook.style.top=(caught?74-progress*58:0)+'%';
     const center=50+(l>1?Math.sin(t*1.25)*8:0);
     zone.style.left=(center-margin)+'%';zone.style.width=2*margin+'%';
@@ -5436,6 +5489,15 @@ const clothes55=[
  ['moon','달빛 나비넥타이','neck',85,0,'<path fill="#a497ff" d="M60 82L42 74v20l18-8 18 8V74Z"/><circle fill="#fff1a2" cx="60" cy="84" r="5"/>'],
  ['crown','관리자의 왕관','head',0,5,'<path fill="#ffce50" d="M37 25L31 3l18 10L60 0l12 13L89 3l-6 22Z"/><path fill="#fc7294" d="M60 10l5 6-5 5-5-5z"/>'],
  ['wings','별빛 날개','body',120,0,'<path fill="#fff4ad" d="M30 88Q18 58 1 71L8 79Q2 95 30 88M90 88Q102 58 119 71L112 79Q118 95 90 88Z"/><path d="M12 79l10 5M108 79l-10 5" stroke="#efab3c"/>']
+,['park','놀이공원 모자','head',999,0,'<path fill="#ff596b" d="M32 22L60 0L89 23Z"/><path fill="#fff1af" d="M53 21L60 1L68 21Z"/><rect x="28" y="20" width="64" height="7" rx="3" fill="#67e4db"/><circle cx="60" cy="2" r="5" fill="#ffce4b"/>','6지역 완료'],
+ ['snow','눈꽃 목도리','neck',999,0,'<path fill="#60cfff" d="M26 72Q60 82 94 72L93 82L71 86L83 103H66L53 86L26 82Z"/><path stroke="white" d="M70 74v13m-6-10 12 6m0-6-12 6"/>','7지역 완료'],
+ ['starglass','별빛 안경','face',999,0,'<path stroke="#6432a3" fill="#ffda57" fill-opacity=".5" d="M55 52H65M42 35l5 11 13 1-10 9 3 12-11-7-11 7 3-12-10-9 13-1ZM78 35l5 11 13 1-10 9 3 12-11-7-11 7 3-12-10-9 13-1Z"/>','별 135개'],
+ ['airpack','종이비행기 가방','body',999,0,'<path d="M35 72L80 90" stroke-width="5"/><rect x="62" y="77" width="36" height="27" rx="6" fill="#48c5aa"/><path fill="white" d="M62 88L95 80L79 100L78 91ZM78 91L95 80"/>','비행기 42번 통과'],
+ ['gold','황금 리본','neck',999,0,'<path fill="#ffb428" d="M60 82Q18 52 29 97L57 86L47 104L61 99L76 104L64 86L91 97Q102 52 60 82Z"/><circle fill="#fff485" cx="60" cy="83" r="7"/>','보너스 도장 2개'],
+ ['cloud','구름 날개','body',999,0,'<path fill="white" d="M31 91Q4 97 5 82Q-3 67 11 69Q18 59 31 83ZM89 91Q116 97 115 82Q123 67 109 69Q102 59 89 83Z"/><path d="M8 78l12 5m92-5-12 5" stroke="#83d3ff"/>','별 160개'],
+ ['scout','동글이 탐험 모자','head',999,0,'<path fill="#f2ba68" d="M33 20Q38-13 65 4Q83-3 87 21Z"/><path fill="#5bb899" d="M34 15H86V22H34Z"/><ellipse cx="60" cy="23" rx="37" ry="5" fill="#f6cb8c"/>','대혼란 완주'],
+ ['royal','관리자 왕관','head',999,0,'<path fill="#ac95ff" d="M27 5L44 15L60-3L76 15L93 5L85 25H35Z"/><path fill="#64fff1" d="M60 7l7 8-7 8-7-8Z"/><path stroke="#ffdc71" stroke-width="4" d="M36 25H84"/>','8지역 완료'],
+ ['rainbow','무지개 배지','body',999,0,'<circle cx="40" cy="88" r="15" fill="#ff767d"/><path stroke="#ffeb61" stroke-width="6" fill="none" d="M30 91a10 10 0 0 1 20 0"/><path fill="#73e7ff" d="M34 93a6 6 0 0 1 12 0Z"/>','대혼란 20콤보']
 ];
 function journey55(src){
  const j={records:{},items:[],wear:{},unlocked:1};
@@ -5594,6 +5656,85 @@ let volatile=false;
 function save(){
   try{localStorage.setItem(key,JSON.stringify(data));volatile=false}catch{volatile=true}
 }
+const V60='consent.v6.0';
+const store60=(()=>{
+ const s={version:60,slots:{},extra:{},off:[],best:{},titles:[],stamps:0,opened:0};
+ try{
+  const a=JSON.parse(localStorage.getItem(V60));if(a?.version!==60)return s;
+  for(const k of ['extra','best','slots'])if(a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))s[k]=a[k];
+  for(const k of ['off','titles'])if(Array.isArray(a[k]))s[k]=a[k].filter(x=>k==='off'?Number.isInteger(x)&&x>40&&x<=60:typeof x==='string');
+  const count=x=>Number.isSafeInteger(x)&&x>=0?x:0;s.stamps=count(a.stamps);s.opened=Math.min(20,count(a.opened));
+  const idOK=i=>Number.isInteger(i)&&i>=1&&i<=60;
+  const unit=q=>idOK(q?.id)&&Number.isInteger(q.seed)&&Number.isInteger(q.course)&&q.course>=0&&q.course<5;
+  for(const [k,r] of Object.entries(s.slots)){
+   const classic=r?.trip||k==='normal'||k==='endless';
+   if(!r||r.rule60!=='6.0'||r.kind!==k||!Array.isArray(r.deck)||!r.deck.length||!Number.isInteger(r.at)||r.at<0||(r.at>=r.deck.length&&!(r.at===r.deck.length&&r.extra&&k==='chaos'))||
+    (classic?(!modes[r.mode]||!r.deck.every(i=>idOK(i)&&i<=40)||r.seeds?.length!==r.deck.length||!Array.isArray(r.cleared)||!Array.isArray(r.initialTitles)):
+    (!Number.isInteger(r.level)||r.level<0||r.level>3||!r.deck.every(q=>unit(q)&&(!q.parts||Array.isArray(q.parts)&&q.parts.every(unit)))||k==='chaos'&&(!unit(r.bonus)||!Array.isArray(r.earned))||r.phase==='result'&&!Array.isArray(r.result?.lines))))delete s.slots[k]
+  }
+  for(const [k,r] of Object.entries(s.extra))if(!idOK(+k)||+k<41||![1,2,3].includes(r?.stars)||!Number.isFinite(r?.time))delete s.extra[k];
+  for(const [k,r] of Object.entries(s.best))if(!/^(mix|chaos):[0-3]:[0-9.]+$/.test(k)||!Number.isFinite(r?.time))delete s.best[k];
+  s.titles=s.titles.filter(t=>['혼란 정리반','번개 집배원','무지개 우체국장'].includes(t))
+ }catch{}
+ return s
+})();
+function flush60(){try{localStorage.setItem(V60,JSON.stringify(store60))}catch{volatile=true}}
+function slot60(k,x){if(x)store60.slots[k]=JSON.parse(JSON.stringify({...x,rule60:'6.0'}));else delete store60.slots[k];flush60()}
+const family60=g=>g.freeMode57||g.lab?null:g.trip?'tour':g.practice?null:g.endless?'endless':'normal';
+const time60=g=>g.elapsedSec+(g.clockTimer===null?0:(performance.now()-g.startTime)/1000);
+const seed60=()=>1+Math.floor(Math.random()*2147483645);
+function keep60(g,advance=false){
+ const kind=family60(g);if(!kind||!g.activeStages)return;
+ let at=g.currentIdx,deck=g.activeStages,seeds=g.seeds60;
+ if(advance){
+  at++;
+  if(at>=deck.length){
+   if(!g.endless)return slot60(kind);
+   deck=g.shuffleStages(deck.at(-1).id);seeds=deck.map(seed60);at=0;
+  }
+ }
+ const dead=!g.hearts;
+ if(dead&&!g.mode.interval)return slot60(kind);
+ slot60(kind,{kind,mode:g.rule,at:dead?g.checkpointIdx:at,deck:deck.map(s=>s.id),seeds,
+  hearts:dead?g.mode.hearts:g.hearts,streak:g.streak,trip:g.trip,elapsedSec:time60(g),initialSeen:g.initialSeen,
+  automatic:g.automatic,requested:g.requested,runErrors:g.runErrors,restarts:g.restarts+Number(dead),
+  cleared:[...g.cleared],initialTitles:[...g.initialTitles],strikes:advance||dead||g.strikeLoss?0:g.strikes})
+}
+function restore60(x){
+ const g=game;g.cleanup();
+ g.lab=null;g.trip=x.trip;g.freeMode57=null;g.practice=x.trip?x.deck[0]:null;
+ if(!x.trip){data.mode=x.mode;save()}
+ for(const k of ['elapsedSec','streak','initialSeen','runErrors','requested','automatic','restarts'])g[k]=x[k];
+ g.initialTitles=new Set(x.initialTitles);g.cleared=new Set(x.cleared);g.seeds60=x.seeds;g.activeStages=x.deck.map(stage55);
+ g.restore60=x;g.resume(x.at)
+}
+function auto60(){
+ if(document.hidden&&game.phase==='menu'&&!trial56.current)return;
+ if(game.phase==='playing'&&!game.freeMode57)keep60(game);
+ else if(trial56.capture60)trial56.capture60()
+}
+addEventListener('pagehide',auto60);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)auto60()});
+setInterval(()=>{if(!document.hidden&&!game.paused)auto60()},1500);
+
+const zones60=[...regions55,
+ ['종이 놀이공원','dog',[49,43,45,52,47,48,56,41],'표를 펼치면 놀이기구가 튀어나와! 막차 전에 배달을 마치자.','눈꽃 마을로 가는 표를 받았어!','MMMTMTTT'],
+ ['눈꽃 마을','cat',[57,50,51,54,59,60],'발자국을 따라가자냥. 눈길에서는 관성을 조심해!','눈사람 우체국에서 하늘로 가는 초대장이 왔다냥.','MTTTFT'],
+ ['하늘 관리자 성','bot',[42,44,55,53,58,46],'구름 성으로 날아온 마지막 서류를 함께 정리해요.','배달 완료! 이제 종이 마을 어디에서든 다시 만나요.','TTFTFF']];
+const extra60=zones60.slice(5).flatMap(a=>a[2]),stars60=()=>totals55(data.journey).stars+extra60.reduce((n,id)=>n+(store60.extra[id]?.stars||0),0);
+function reach60(){
+ const base=totals55(data.journey).done;if(base<40)return base;
+ let i=store60.opened;while(i<20&&(store60.extra[extra60[i]]||store60.off.includes(extra60[i])))i++;
+ if(i!==store60.opened){store60.opened=i;flush60()}
+ return 40+i
+}
+function gifts60(){
+ const done=reach60(),s=stars60(),j=data.journey,items=[];
+ const zoneWin=z=>zones60[z][2].every(id=>store60.extra[id]);const conditions=[zoneWin(5),zoneWin(6),s>=135,!!store60.extra[42],store60.stamps>=2,s>=160,store60.titles.includes('혼란 정리반'),zoneWin(7),store60.titles.includes('무지개 우체국장')];
+ clothes55.slice(11).forEach(([k,name],i)=>{if(conditions[i]&&!j.items.includes(k)){j.items.push(k);items.push(name)}});
+ if(items.length)save();return items
+}
+
 function award(i){if(!data.titles.includes(awards[i]))data.titles.push(awards[i])}
 const seconds=n=>n?n.toFixed(1)+'초':'기록 없음';
 const $=id=>document.getElementById(id);
@@ -5688,9 +5829,9 @@ class GameManager {
     $('request-hint').onclick=()=>{if(this.phase==='playing')this.reveal(true)};
     $('sound-toggle').onclick=()=>this.sound();
     $('leave').onclick=()=>{if(this.freeMode57){trial56.leave57();return}
-      if(this.trip){if(this.phase==='playing'&&confirm('이번 도전을 끝내고 지도로 돌아갈까요?'))this.map55(this.trip.step>>3);return}
+      if(this.trip){if(this.phase==='playing'&&confirm('저장하고 지도로 돌아갈까요?')){auto60();this.map55(this.trip.step>>3)}return}
       if(this.lab){const v=this.lab.ver;if(v===5){this.rate55(this.testId);return}this.lobby();$('edition').selectedIndex=v;$('edition').onchange();return}
-      if(this.phase==='playing' && confirm('현재 진행을 끝내고 메뉴로 돌아갈까요?'))this.home();
+      if(this.phase==='playing' && confirm('메뉴로 돌아갈까요? 일반·무한 도전은 이어할 수 있어요.')){auto60();this.home()}
     };
     save();
     this.home();
@@ -5733,15 +5874,15 @@ class GameManager {
       const k=z*8+i;
       return '<button aria-label="'+(i+1)+'번 '+stage55(tid).title+'" aria-pressed="'+(step===k)+'" id="step'+k+'" '+(k>done?'disabled':'')+'><b>'+(k>done?lock55():i+1)+'</b><span>'+stars55(j.records[tid]?.stars||0)+'</span></button>'
     }).join('');
-    this.screen55('종이 마을 대모험','★ '+stars+' / 120',
-      '<nav id="zones55">'+tabs+'</nav>'+banner55(z)+
+    this.screen55('종이 마을 대모험','★ '+stars60()+' / 180',
+      '<button id="to60">‹ 월드맵 · 8개 지역</button><nav id="zones55">'+tabs+'</nav>'+banner55(z)+
       '<div class="story55"><b>'+names55[a[1]]+'</b> '+a[3]+'</div>'+
       '<div class="strip55"><b>스테이지 선택</b><span>'+Math.min(8,done-z*8)+' / 8 완료</span></div>'+
       '<div id="route55">'+path+'</div><section class="detail55"><div class="strip55"><strong>'+(z+1)+'-'+(n+1)+'　'+stage55(id).title+'</strong><em>'+modes[tier55(step)].name+'</em></div>'+
       (q?'<div>최고 '+q.stars+'별 · '+q.wins+'회 통과 · 최단 '+seconds(q.time)+'</div>':'<div>하트 제한 없이 도전해요. 시간은 별에 영향을 주지 않아요.</div>')+
       '<div class="rules55"><b>★</b> 통과　<b>★★</b> 실수 1회 이하<br><b>★★★</b> 실수와 직접 힌트 요청 없이 통과</div></section>'+
       '<div class="duo55"><button id="dress55">꾸미기</button><button class="go55" id="begin55">'+(q?'다시 도전':'도전하기')+'　→</button></div><small>순서대로 8개를 통과하면 다음 지역이 열려요.<br>자동 힌트는 별에 영향을 주지 않아요.</small>',z);
-    this.panel.querySelectorAll('#zones55 button').forEach((b,i)=>b.onclick=()=>this.map55(i));
+    $('to60').onclick=()=>trial56.world60();this.panel.querySelectorAll('#zones55 button').forEach((b,i)=>b.onclick=()=>this.map55(i));
     this.panel.querySelectorAll('#route55 button').forEach((b,i)=>b.onclick=()=>this.map55(z,z*8+i));
     $('begin55').disabled=!ready;$('begin55').onclick=()=>this.begin55(step);
     $('dress55').onclick=()=>this.dress55(a[1],step)
@@ -5753,14 +5894,14 @@ class GameManager {
   result55(step,result){
     const z=step>>3,end=step%8===7,a=regions55[z],m=this.trip.miss,t=this.requested;
     const {stars,best,gifts}=result,j=data.journey;
-    this.screen55(end?'지역 완료':'배달 성공','★ '+totals55(j).stars+' / 120',
+    this.screen55(end?'지역 완료':'배달 성공','★ '+stars60()+' / 180',
       banner55(z,end)+
-      '<div class="won55">'+stars55(stars)+'</div><h2>'+(step===39?'종이 마을 대모험 완주!':stage55(route55[step]).title)+'</h2>'+
+      '<div class="won55">'+stars55(stars)+'</div><h2>'+(step===39?'봉인탑 배달 완료!':stage55(route55[step]).title)+'</h2>'+
       '<div class="story55"><b>'+names55[a[1]]+'</b> '+(end?a[4]:stars===3?'완벽한 배달이야! 별이 세 개나 빛나네.':stars===2?'별 두 개! 다음엔 힌트 없이 도전해 볼까?':'편지가 잘 도착했어! 언제든 다시 도전해 봐.')+'</div>'+
       '<section class="detail55">이번 '+stars+'별　·　최고 '+best+'별<br>실수 '+m+'회　·　직접 힌트 '+t+'회　·　'+seconds(this.elapsedSec)+'</section>'+
       (gifts.length?'<div class="prize55">새 꾸미기 아이템　'+gifts.join(' · ')+'</div>':'')+
       '<button id="next55" class="go55">'+(step===39?'전체 지도 보기':end?'다음 지역으로 →':'다음 스테이지 →')+'</button><div class="duo55"><button id="again55">다시 도전</button><button id="back55">지역 지도</button><button id="wear55">꾸미기</button></div>',z);
-    $('next55').onclick=()=>step===39?this.map55(4):this.map55((step+1)>>3,step+1);
+    $('next55').onclick=()=>step===39?trial56.world60():this.map55((step+1)>>3,step+1);
     $('again55').onclick=()=>this.begin55(step);$('back55').onclick=()=>this.map55(z,step);
     $('wear55').onclick=()=>this.dress55(a[1],step);
     if(end)celebrate55(z)
@@ -5771,7 +5912,7 @@ class GameManager {
     const items=clothes55.map(([k,label,slot,n,z,path])=>{
       const own=j.items.includes(k),on=wear[slot]===k;
       const view={head:'18 -7 84 45',face:'10 26 100 54',neck:'18 61 84 46',body:'0 52 120 64'}[slot];
-      return '<button data-item="'+k+'" aria-pressed="'+on+'" '+(!own?'disabled':'')+'>'+svg54('<g stroke="#263963" stroke-width="2">'+path+'</g>',view)+'<b>'+label+'</b><span>'+(on?'✓ 착용 중':own?'착용 가능':n?'별 '+n+'개':z+'지역 완료')+'</span></button>'
+      return '<button data-item="'+k+'" aria-pressed="'+on+'" '+(!own?'disabled':'')+'>'+svg54('<g stroke="#263963" stroke-width="2">'+path+'</g>',view)+'<b>'+label+'</b><span>'+(on?'✓ 착용 중':own?'착용 가능':clothes55.find(x=>x[0]===k)[6]|| (n?'별 '+n+'개':z+'지역 완료'))+'</span></button>'
     }).join('');
     this.screen55('캐릭터 꾸미기',j.items.length+' / '+clothes55.length,
       '<nav id="pets55">'+tabs+'</nav><div class="mirror55">'+pet(who,'happy')+'</div>'+
@@ -5900,6 +6041,9 @@ class GameManager {
     const t=performance.now();if(t-this.missAt<420)return;this.missAt=t;
     if(this.lab){this.stat().miss++;this.updateHUD()}
     if(this.trip)this.trip.miss++;this.strikes++;if(this.trip)this.updateHUD();
+    if(family60(this))keep60(this);
+    if(this.freeMode57&&trial56.strike60(reason))return;
+    if(this.freeMode57)trial56.capture60();
     if(this.strikes>=this.budget){this.strikeLoss=true;this.stageFail((reason||'다시 시도')+(this.trip?' · 다시 도전':' · ♥ −1'));return}
     if(this.modern)reaction54(this,false);
     this.showToast((reason||'다시 시도해요.')+(this.healing?'':' · 실수 '+this.strikes+'/'+this.budget));
@@ -5948,12 +6092,15 @@ class GameManager {
 <path d="M63 34Q89 11 119 24T163 16" stroke-dasharray="3 5" fill="none"/>
 <path fill="white" d="M143 11L181 3L161 27L157 17ZM157 17L181 3"/></g>
 <path d="M0 103Q59 92 128 102T274 99L360 98V111H0Z" fill="#6cbba7"/></svg>
-${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition">종이 마을　·　V5.7</div>`);
+${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition">종이 마을　·　V6.0</div>`);
+    if(Object.keys(store60.slots).length)this.action('이어하기 <span>저장된 도전　›</span>',()=>trial56.saves60(),false,'resume60');
+    this.action('약관 대혼란 <span>20문제 · 특별 배달　›</span>',()=>trial56.pool60('chaos'),false,'chaos60');
+    this.action('통합 도전 <span>출제 목록 설정　›</span>',()=>trial56.pool60('mix'),false,'mix60');
     this.action('자유 플레이 <span>60종 · 평가　›</span>',()=>trial56.free(),false,'free57');
     this.action('일일 도전 <span>10종　›</span>',()=>trial56.daily57(),false,'daily57');
     this.action('체험판 <span>8종　›</span>',()=>trial56.menu(),false,'preview56');
-    this.action('종이 마을 대모험 <span>★ '+totals55(data.journey).stars+' / 120</span>',()=>this.map55(),false,'journey');
-    this.action('게임 시작 <span>→</span>',()=>this.startGame(),true,'start-btn');
+    this.action('종이 마을 대모험 <span>★ '+stars60()+' / 180</span>',()=>trial56.world60(),false,'journey');
+    this.action('게임 시작 <span>기존 40종 →</span>',()=>this.startGame(),true,'start-btn');
     this.action('난이도 선택 <span>'+this.mode.name+'　›</span>',()=>this.choose(),false,'difficulty');
     this.action('약관 도감 <span>'+data.seen.length+' / 40　›</span>',()=>this.book(),false,'book');
     this.action('엔딩 도감 <span>'+data.endings.length+' / 10　›</span>',()=>this.endings(),false,'endings');
@@ -6044,11 +6191,11 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
     this.cancel(this.hintTimer);
     if(this.hintIndex===3){
       this.hintIndex=0;
-    }else if(manual){this.requested++;if(this.lab)this.stat().tips++}
+    }else if(manual){this.requested++;if(this.freeMode57&&trial56.playing60())trial56.run57.tips++;if(this.lab)this.stat().tips++}
     else this.automatic++;
     this.hintIndex++;
     this.revealed=true;
-    this.paintHint();
+    this.paintHint();if(this.phase==="playing")auto60();
   }
   paintHint(){
     if(!this.hintIndex)return;
@@ -6069,7 +6216,7 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
     this.practice=practiceId;
     this.streak=0;
     this.activeStages=practiceId?[[prev4,prev51,prev52,STAGES,STAGES,STAGES][this.lab?.ver??5].find(s=>s.id===practiceId)]:this.shuffleStages();
-    this.elapsedSec=0;
+    this.seeds60=this.activeStages.map(seed60);this.elapsedSec=0;
     this.runErrors=0;
     this.requested=this.automatic=this.restarts=0;
     this.initialSeen=data.seen.length;
@@ -6079,7 +6226,7 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
     this.resume(0);
   }
   resume(index){
-    this.hearts=this.trip?Infinity:this.mode.hearts;
+    this.hearts=this.restore60?.hearts??(this.trip?Infinity:this.mode.hearts);
     this.currentIdx=index;
     this.elOverlay.classList.add('hidden');
     $('app').querySelectorAll('main,header,#hint-slot').forEach(el=>el.inert=false);
@@ -6127,13 +6274,14 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
     this.controller.abort();dice=Math.random;
     for(const j of this.jobs)this.cancel(j);this.pointers.clear();
     this.elCard.getAnimations({subtree:true}).forEach(a=>a.cancel());
-    this.elArea.querySelectorAll('*').forEach(node=>node.onclick=null);
+    this.elArea.querySelectorAll('*').forEach(node=>{if(node.onclick)node.onclick=null});
     this.elToast.classList.remove('show');
     this.elToast.replaceChildren();
     this.elToast.getAnimations().forEach(a=>a.cancel());
     this.elCard.classList.remove('shake','passed');
   }
   updateHUD(){
+    this.elStageInd.classList.toggle('chaosBadge',this.freeMode57&&trial56.run57?.kind==='chaos'||false);
     this.elStageInd.textContent=this.freeMode57?trial56.caption57():this.lab?editions[this.lab.ver]:this.practice?'연습':this.endless?'∞ '+this.number:`가상 ${this.currentIdx+1} / ${this.activeStages.length}`;
     this.elHearts.textContent=this.trip?'':this.lab?'✓'+this.stat().wins+' ×'+this.stat().miss:this.healing?'♥ ∞':'♥'.repeat(this.hearts)+'♡'.repeat(this.mode.hearts-this.hearts);
     if(this.trip){
@@ -6143,6 +6291,11 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
     }else if(this.modern&&!this.lab){
       this.elHearts.innerHTML=icon54('heart')+'<b>'+(this.healing?'∞':this.hearts)+'</b>';
       this.elHearts.setAttribute('aria-label','남은 하트 '+(this.healing?'무제한':this.hearts));
+      if(this.freeMode57&&trial56.playing60()){
+        const r=trial56.run57;
+        this.elHearts.innerHTML=icon54('heart')+'<b>'+(r.hearts<0?'∞':r.hearts)+'</b>';
+        this.elHearts.setAttribute('aria-label','하트 '+(r.hearts<0?'무제한':r.hearts)+(r.shield||r.dog?' 보호 중':''))
+      }
       if(!this.practice&&!this.endless)this.elStageInd.textContent=(this.currentIdx+1)+' / '+this.activeStages.length;
     }
   }
@@ -6193,7 +6346,7 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
       $('how53').innerHTML=motionIcon(kind)+' 조작법';
     }
     this.budget=[Infinity,4,3,3][this.tier];this.strikes=0;
-    this.seed=this.lab?.seed??this.retrySeed??Math.floor(Math.random()*2147483646+1);
+    this.seed=this.lab?.seed??this.retrySeed??this.seeds60?.[index]??Math.floor(Math.random()*2147483646+1);
     this.retrySeed=null;dice=seeded(this.seed);this.missAt=-1000;
     this.elArea.classList.toggle('v52',this.is52);
     stage.init(this.elArea,this);this.elArea.classList.toggle('v52',this.is52);
@@ -6202,6 +6355,13 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
     if(this.modern)mount54(this,stage);
     this.startClock();
     if(this.guided)attachGuide(this,stage);
+    if(this.freeMode57&&trial56.run57.restore){
+     const r=trial56.run57;
+     for(const k of ['strikes','requested','runErrors','hearts'])if(Number.isSafeInteger(r.restore[k])&&r.restore[k]>=0)this[k]=r.restore[k];
+     this.hearts=Math.min(this.hearts,this.mode.hearts);r.restore=null;this.updateHUD()
+    }
+    if(this.restore60){this.strikes=this.restore60.strikes;this.restore60=null}
+    if(family60(this))keep60(this);
   }
   showToast(msg){
     this.cancel(this.toastTimer);
@@ -6229,6 +6389,7 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
     const id=this.activeStages[this.currentIdx].id;
     if(this.modern)reaction54(this,true);
     if(this.freeMode57){
+      if(trial56.playing60()||trial56.run57.kind==='daily')return trial56.completed57(true,'약관을 해결했어요!',this.elapsedSec);
       this.elCard.classList.add('passed');this.showToast('✓ 통과');
       this.later(()=>trial56.completed57(true,'약관을 해결했어요!',this.elapsedSec),360);return
     }
@@ -6249,7 +6410,7 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
     if(STAGES.slice(0,30).every(s=>data.wins[s.id]))award(3);
     if(STAGES.every(s=>data.wins[s.id]))award(5);
     if(this.trip){
-      const step=this.trip.step,result=commit55(this);
+      const step=this.trip.step,result=commit55(this);slot60('tour');
       this.elCard.classList.add('passed');this.showToast('✓ 통과');
       this.later(()=>this.result55(step,result),410);return
     }
@@ -6262,12 +6423,19 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
     if(!this.modern)sfx.play('clear');
     this.elCard.classList.add('passed');
     const next=this.currentIdx+1;
+    if(!this.practice&&!this.endless&&next===this.activeStages.length){
+      const best=data.best[data.mode],record=!best||this.elapsedSec<best;
+      if(record)data.best[data.mode]=this.elapsedSec;
+      award(this.healing?7:this.fire?6:this.hot?2:1);if(!this.healing&&!this.runErrors)award(4);
+      this.final60={best,record,ending:collectEnding()};save()
+    }
+    keep60(this,true);
     this.showToast(this.mode.interval&&next<this.activeStages.length&&next%this.mode.interval===0?'✓ 체크포인트 도착!':'✓ 동의 완료!');
     this.later(()=>{
       this.currentIdx=next;
       if(next<this.activeStages.length)this.loadStage(next);
       else if(this.endless){
-        this.activeStages=this.shuffleStages(id);
+        this.activeStages=store60.slots.endless.deck.map(stage55);this.seeds60=store60.slots.endless.seeds;
         this.currentIdx=0;
         this.loadStage(0);
       }else this.endGame(true);
@@ -6275,11 +6443,18 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
   }
   stageFail(reason){
     if(!this.lock())return;
+    if(this.freeMode57&&trial56.playing60()){
+      sfx.play('fail');return trial56.settle60(false,reason.replace(' · ♥ −1',''),this.elapsedSec,false,!!this.strikeLoss)
+    }
     if(this.lab&&!this.strikeLoss)this.stat().miss++;
     this.hearts=Math.max(0,this.hearts-1);
     this.runErrors++;if(this.trip&&!this.strikeLoss)this.trip.miss++;
+    if(this.freeMode57&&trial56.run57.kind==='daily'){
+     if(!this.hearts)return trial56.completed57(false,reason,this.elapsedSec);
+     trial56.capture60()
+    }
     if(!this.practice){if(this.healing)data.healErrors++;else data.mistakes++}
-    if(!this.lab&&!this.freeMode57)save();
+    if(!this.lab&&!this.freeMode57){save();keep60(this)}
     sfx.play('fail');
     this.updateHUD();
     if(this.hintDelay)this.reveal(false);
@@ -6328,12 +6503,7 @@ ${pet('cat','sleep')}${pet('bot','happy')}${pet('dog')}</div><div class="edition
       this.summary(false);
       this.action('다시 도전',()=>this.startGame(),true);
     }else if(ok){
-      const best=data.best[data.mode];
-      const record=!best||this.elapsedSec<best;
-      if(record)data.best[data.mode]=this.elapsedSec;
-      award(this.healing?7:this.fire?6:this.hot?2:1);if(!this.healing&&!this.runErrors)award(4);save();
-      const ending=collectEnding();
-      save();
+      const {best,record,ending}=this.final60;
       show('모두 동의했습니다!',this.mode.name+' · '+(record?'새 최고 기록!':'최고 기록 '+seconds(best)));
       this.summary(true);
       this.panel.insertAdjacentHTML('beforeend',`<div class="finale"><small>가상 엔딩　${ending+1} / 10</small><br>${ENDINGS[ending]}</div>`);
@@ -7330,7 +7500,7 @@ define(56,'약관 벽돌깨기','#5e3eaf','공을 보낸 뒤 좌우로 받쳐 �
  ['라일락 성','보랏빛 벽돌을 깨고 숨은 단추를 찾아요.'],['튼튼한 성벽','금색 두 줄 벽돌은 두 번 맞혀요.'],['계단 지붕','계단 틈으로 공을 보내요.'],['고무 바닥','반사판에서 공이 조금씩 빨라져요.'],['꿀벌 성채','어긋난 층과 두꺼운 벽돌을 돌파해요.']
 ],['◀ 이동','공 보내기','이동 ▶'],(g,l,v)=>{
  const a=g.brick={x:180,w:111-l*16,b:{x:180,y:376,vx:0,vy:0,r:8},blocks:[],lives:5-min(2,l),moving:false,returns:0};
- const b=a.b,speed=256+l*37;let vx=0;
+ const b=a.b,speed=284+l*30;let vx=0;
  for(let j=0;j<3+(l>=2);j++)for(let i=0;i<6;i++){
   if(v===2&&j>=2&&i<j||v===4&&i===5&&j%2)continue;
   a.blocks.push({x:38+57*i+(v===4&&j%2?26:0),y:67+j*34+(v===2?8*i:0),hp:(v===1&&j===1||v===4&&i%2||l===3&&j===0)?2:1})
@@ -7350,7 +7520,8 @@ define(56,'약관 벽돌깨기','#5e3eaf','공을 보낸 뒤 좌우로 받쳐 �
   if(!q.hp)continue;
   if(circleContact(b,clamp(b.x,q.x-26,q.x+26),clamp(b.y,q.y-13,q.y+13),0,1)>0){
    q.hp--;g.spark(q.x,q.y,q.hp?milk:sun);g.sound(4);
-   if(!q.hp&&q===a.target){g.finish(true,'봉인을 풀고 동의 단추를 발견했어요!');return}
+   if(a.returns>=4+l&&q!==a.target&&b.y>q.y){b.vy=-abs(b.vy);b.vx=(a.target.x-b.x)*abs(b.vy)/max(85,b.y-a.target.y);b.vx=clamp(b.vx,-speed,speed)}
+   if(a.returns>=4+l&&q!==a.target)q.hp=0; if(!q.hp&&q===a.target){g.finish(true,'봉인을 풀고 동의 단추를 발견했어요!');return}
    break
   }
  }
@@ -7358,14 +7529,17 @@ define(56,'약관 벽돌깨기','#5e3eaf','공을 보낸 뒤 좌우로 받쳐 �
   const f=clamp((b.x-a.x)/(a.w/2),-1,1);
   let angle=clamp(f*1.07+.19*sin(++a.returns*2.39)+.16*b.vx/speed,-1.1,1.1);
   if(abs(angle)<.13)angle=angle<0?-.15:.15;
+  if(a.returns>=2+l&&(a.returns%2===l%2||a.returns>=4+l)){
+    angle=Math.atan2(a.target.x-b.x,b.y-a.target.y);g.say('별빛 반사! 봉인 쪽으로 보냈어요.')
+  }
   const u=speed*(v===3?min(1.46,1+.07*a.returns):1);
   b.vx=u*sin(angle);b.vy=-u*cos(angle);g.spark(b.x,b.y,mint,5);g.sound(2)
  }
  if(abs(b.vy)<85){b.vy=(b.vy>=0?1:-1)*120;b.vx*=.92}
  if(b.y>451){if(!--a.lives)return g.finish(false,'공이 아래로 빠졌어요. 공 아래로 반사판을 옮겨요.');a.moving=false;g.say('한 번 더! 공 보내기를 눌러요.')}
  };
- g.status=()=>'공 '+a.lives+'　남은 벽돌 '+a.blocks.filter(q=>q.hp).length+'　반사 '+a.returns;
- g.tip='화면을 좌우로 끌어 판을 직접 옮길 수 있어요. 흰 점은 공의 진행 방향, 고리는 단추가 든 벽돌이에요.';
+ g.status=()=>'공 '+a.lives+'　남은 벽돌 '+a.blocks.filter(q=>q.hp).length+'　반사 '+a.returns+((a.returns+1>=2+l&&((a.returns+1)%2===l%2||a.returns+1>=4+l))?' ★':'');
+ g.tip='화면을 좌우로 끌어 판을 직접 옮길 수 있어요. ★가 뜨면 다음 반사는 봉인을 향해요. 흰 점은 공의 진행 방향, 고리는 단추가 든 벽돌이에요.';
  g.guideDraw=()=>{hint57(g,a.target.x,a.target.y);dashed(b.x,b.y,b.x+b.vx*.16,b.y+b.vy*.16)};
  g.paint=()=>{
  back('#282153','#493173');for(let i=0;i<56;i++)star(9+i*79%340,30+i*127%380,2+i%3,'#f7d7ff43');
@@ -7688,13 +7862,14 @@ function result(ok,why){
 }
 function finish(){
  const {state,reason}=job,ok=state==='win';
+ if(playing60()){sfx.play(ok?'clear':'fail');settle60(ok,reason,job.t/job.speed);return}
  if(d.id<=48){const s=runs();s[ok?'wins':'fails']++;db.runs[d.id+'-'+l+'-'+v]=s;save()}
  song(ok);$t('controls').inert=true;
  const signal=scope.signal;setTimeout(()=>{if(!signal.aborted){if(run57)completed57(ok,reason,job.t/job.speed);else result(ok,reason)}},330)
 }
 function start(nextSeed){
  page('<div class="bar"><button id="uexit" aria-label="나가기">'+icon54('home')+'</button><b>'+d.title+'</b><button id="uagain" aria-label="즉시 재도전">↻</button><button id="uhelp">힌트</button><button id="upause" aria-label="일시정지">Ⅱ</button></div>'+
- '<div id="uinfo"></div><div class="course56">'+(run57?caption57()+'　':idx>=0?(idx+1)+'/8　':'')+levels[l]+'　·　'+d.courses[v][0]+'</div><div id="uplay"><canvas id="ufield" aria-label="'+d.blurb+'"></canvas></div><div id="udesc">'+d.blurb+'</div><div id="ucontrols">'+d.keys.map((k,i)=>'<button id="uk'+i+'">'+k+'</button>').join('')+'</div><div id="umodal" hidden></div>','cabinet56');
+ '<div id="uinfo"></div><div class="course56'+(playing60()?' active60':'')+'">'+(playing60()?caption60(run57)+' ♥'+(run57.hearts<0?'∞':run57.hearts)+' · ':run57?caption57()+'　':idx>=0?(idx+1)+'/8　':'')+levels[l]+'　·　'+d.courses[v][0]+'</div><div id="uplay"><canvas id="ufield" aria-label="'+d.blurb+'"></canvas></div><div id="udesc">'+d.blurb+'</div><div id="ucontrols">'+d.keys.map((k,i)=>'<button id="uk'+i+'">'+k+'</button>').join('')+'</div><div id="umodal" hidden></div>','cabinet56');
  seed=nextSeed??floor(Math.random()*1e8);job=create(d.id,l,v,seed);job.tone=note;job.state='play';
  const g=job,signal=scope.signal,can=$t('field'),ctx=can.getContext('2d'),area=$t('play'),modal=$t('modal');
  function resize(){const w=min(area.clientWidth,area.clientHeight*W/H);can.style.width=w+'px';can.style.height=w*H/W+'px';can.width=round(w*min(2.5,devicePixelRatio||1));can.height=round(can.width*H/W);draw(g,ctx)}
@@ -7739,13 +7914,13 @@ function start(nextSeed){
  }
  function pause(help){
    if(g.state!=='play'||paused)return;
-   paused=true;cancelAnimationFrame(frame);release();
+   if(help&&playing60())run57.tips++;capture60();paused=true;cancelAnimationFrame(frame);release();
    for(const b of root.querySelectorAll('.pressed'))b.classList.remove('pressed');
    modal.hidden=false;modal.innerHTML='<div><b>'+levels[l]+' · '+d.courses[v][0]+'</b><h2>'+(help?'조작 힌트':'잠시 쉬어 가요')+'</h2><p>'+d.courses[v][1]+'</p><p>'+(help?g.tip:d.blurb)+'</p><button id="uresume" class="major">'+(help?'도움 표시 켜고 계속':'계속하기')+'</button><button class="minor" id="urestart">즉시 재도전</button><button class="minor" id="uquit">체험판 목록</button></div>';
    on('resume',()=>{g.guide=!!help||g.guide;paused=false;modal.hidden=true;last=performance.now();render()});
-   on('restart',()=>start(seed));on('quit',run57?leave57:menu)
+   on('restart',replay60);on('quit',run57?leave57:menu)
  }
- on('exit',run57?leave57:menu);on('pause',()=>pause(false));on('help',()=>pause(true));on('again',()=>start(seed));
+ on('exit',run57?leave57:menu);on('pause',()=>pause(false));on('help',()=>pause(true));on('again',replay60);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(false)},{signal});
  window.addEventListener('blur',()=>pause(false),{signal});
  resize();last=performance.now();note(2);render()
@@ -7827,7 +8002,7 @@ function grade57(id,back){
  bind('save57',()=>{
   const q=read(),feedback=byId('feedback57');
   if(!valid55(q)&&Object.values(q).some(x=>x!==null)){feedback.textContent='다섯 점수를 모두 선택하거나 모두 비워 주세요.';return}
-  const r={id,version:'V5.7',mode:modes57[l],replay:!!old.replay,replace:byId('replace57').checked,comment:byId('comment57').value.trim(),...q,total:valid55(q)?sum55(q):null};
+  const r={id,version:'V6.0',mode:modes57[l],replay:!!old.replay,replace:byId('replace57').checked,comment:byId('comment57').value.trim(),...q,total:valid55(q)?sum55(q):null};
   fdb.stars[id]=byId('favorite57').checked;
   if(id>40)fdb.grades[id]=r;else scores55[id]=r;
   save57();if(id<=40)try{localStorage.setItem(scoresKey55,JSON.stringify(scores55))}catch{saved57=false}
@@ -7836,8 +8011,8 @@ function grade57(id,back){
 }
 function export57(){
  const list=all57.map(id=>({id,title:fGame(id).title,favorite:fav(id),excluded:skip(id),rating:rating(id)??null}));
- const url=URL.createObjectURL(new Blob([JSON.stringify({version:'5.7',weights:Object.fromEntries(metrics55.map(([k,,n])=>[k,n])),games:list},null,2)],{type:'application/json'}));
- const a=document.createElement('a');a.href=url;a.download='consent-scores-v5.7.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
+ const url=URL.createObjectURL(new Blob([JSON.stringify({version:'6.0',weights:Object.fromEntries(metrics55.map(([k,,n])=>[k,n])),games:list},null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='consent-scores-v6.0.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
 }
 function slot(id,course=0,seed=floor(Math.random()*2147483645)+1){return {id,course,seed}}
 function custom57(){
@@ -7858,9 +8033,11 @@ function custom57(){
 function begin57(kind,deck,meta={}){
  run57={kind,deck,at:0,level:l,time:0,fail:0,finished:false,...meta};launch57()
 }
-function caption57(){return !run57?'':(run57.kind==='daily'?'일일':run57.kind==='custom'?'지정':'자유')+' '+(run57.at+1)+'/'+run57.deck.length}
+function caption57(){if(playing60())return caption60(run57,true);return !run57?'':(run57.kind==='daily'?'일일':run57.kind==='custom'?'지정':'자유')+' '+(run57.at+1)+'/'+run57.deck.length}
 function launch57(){
- const q=run57.deck[run57.at];l=run57.level;v=q.course;d=fGame(q.id);idx=-1;
+ const r=run57;
+ if(playing60()&&r.phase!=='play'&&(current60(r).event!=null||current60(r).id===40))return intro60();
+ const q=unit60(r);r.phase='play';saveRun60(r);l=run57.level;v=q.course;d=fGame(q.id);idx=-1;
  if(q.id>40)return start(q.seed);
  clean();root.hidden=true;root.replaceChildren();$('overlay-screen').hidden=false;$('overlay-screen').inert=false;
  game.freeMode57=modes57[l];game.practice=q.id;game.lab=null;game.trip=null;game.retrySeed=q.seed;game.startGame(q.id)
@@ -7868,8 +8045,9 @@ function launch57(){
 function reset57(){
  if(game.freeMode57){game.cleanup();game.freeMode57=null;game.practice=null;game.retrySeed=null;game.phase='menu';game.home()}
 }
-function leave57(){reset57();const kind=run57?.kind;run57=null;if(kind==='daily')daily57();else free()}
+function leave57(){if(job&&job.state!=='play'&&playing60()){finish();return}capture60();reset57();const kind=run57?.kind,z=run57?.zone;run57=null;if(kind==='tour')return area60(z);if(kind==='chaos'||kind==='mix')return pool60(kind);if(kind==='daily')daily57();else free()}
 function completed57(pass,msg,time){
+ if(playing60()){sfx.play(pass?'clear':'fail');return settle60(pass,msg,time)}
  const r=run57;if(!r||r.finished)return;
  const id=r.deck[r.at].id;
  reset57();r.time+=time;if(!pass)r.fail++;
@@ -7880,6 +8058,10 @@ function completed57(pass,msg,time){
   if(final&&r.kind==='custom')fdb.custom[modes57[l]]={count:(Number(fdb.custom[modes57[l]]?.count)||0)+1,size:r.deck.length,time:r.time}
  }else if(final)commitDay57(r);
  r.finished=final;save57();
+ if(r.kind==='daily'){
+  r.phase='between';r.restore=null;
+  if(final)slot60('daily');else saveRun60({...r,at:r.at+Number(pass)})
+ }
  function summary(){
   const next=pass&&!final;
   page('<div class="hub outcome">'+section(caption57(),r.kind==='daily'?'일일':'목록')+
@@ -7927,7 +8109,234 @@ function daily57(){
  on('dayStart',()=>{if(kst57()!==date)return daily57();begin57('daily',today.deck,today)})
 }
 
-return {menu,free,daily57,makeDay57,leave57,completed57,caption57,get run57(){return run57},get current(){return job},get mode(){return l},get paused(){return paused}}
+function zone60(z){
+ const a=zones60[z],offset=zones60.slice(0,z).reduce((s,x)=>s+x[2].length,0),ids=a[2],rs=z<5?data.journey.records:store60.extra;
+ return {a,ids,offset,total:ids.reduce((n,id)=>n+(rs[id]?.stars||0),0),done:reach60()-offset}
+}
+function world60(list=false){
+ run57=null;d=null;gifts60();
+ const pos=[[78,504],[237,442],[104,379],[251,314],[92,246],[240,181],[103,116],[237,50]];
+ const symbols=[
+ '<path fill="#ffdf98" d="M-18 16V-5H18V16Z"/><path fill="#fb7861" d="M-23-4L0-22L23-4Z"/><path d="M-4 16V2H5V16" fill="#86b2ff"/>',
+ '<path fill="#92a9ff" d="M-19 14V-9H19V14Z"/><path d="M-12-6V-21H12V-6M-12 4H12V20H-12Z" fill="white"/><path d="M-7 10H7M-7 15H4"/>',
+ '<path fill="#57bc86" d="M0-23L-16 0H-10L-21 14H21L10 0H16Z"/><path d="M0 14v8"/>',
+ '<path fill="#fff" d="M-20 2q-3-12 10-10Q4-27 14-7Q30-4 19 8H-18Z"/><path fill="#ff9555" d="M-15 8H17L9 18H-10Z"/>',
+ '<path fill="#b3a0ff" d="M-16 19V-16H-9V-9H-3V-16H4V-9H10V-16H16V19Z"/><circle cy="4" r="7" fill="#ffdb5a"/>',
+ '<path fill="#ffe5b5" d="M-18-4V18H18V-4Z"/><path fill="#ff736e" d="M-23-3L0-20L23-3Z"/><path fill="#ffab81" d="M-8 18L0 0L8 18Z"/><path d="M0-19V-28L11-24L0-21" fill="#ffe875"/>',
+ '<path fill="#90c6ef" d="M-24 14L-6-18L2-3L10-14L24 14Z"/><path fill="white" d="M-15-2L-6-18L2-3L-6-6Z"/>',
+ '<path fill="#ffbd6b" d="M-19 15V-7H-8V-18H8V-7H19V15Z"/><path fill="#fd6c91" d="M-10-18L0-29L10-18ZM-24-7L-14-18L-5-7ZM5-7L14-18L24-7Z"/><path d="M-4 15V6Q0 0 4 6V15" fill="white"/>'];
+ const nodes=pos.map(([x,y],i)=>{
+  const {a,total,ids,done}=zone60(i),locked=done<0,now=done>=0&&done<ids.length;
+  const label=(i+1)+' '+a[0],state=locked?'잠김':(now?'여기! ':'')+'★ '+total+'/'+ids.length*3;
+  return '<button id="zone60-'+i+'" class="'+(now?'now60':'')+'" '+(locked?'disabled':'')+(list?'':' style="left:'+x/3.6+'%;top:'+y/5.55+'%"')+'>'+ (list?pet(a[1],locked?'sleep':'happy'):'')+'<b>'+label+'</b> '+state+'</button>'
+ }).join('');
+ const route=pos.map(([x,y],i)=>i?'Q'+(i%2?330:10)+' '+(y+52)+' '+x+' '+y:'M'+x+' '+y).join(' ');
+ const art='<svg class="land60" viewBox="0 0 360 555"><defs><linearGradient id="t60" x2="0" y2="1"><stop stop-color="#aaa5ff"/><stop offset=".33" stop-color="#a6e1ff"/><stop offset=".64" stop-color="#8cceed"/><stop offset="1" stop-color="#6dd1b1"/></linearGradient></defs><rect width="360" height="555" fill="url(#t60)"/><circle cx="53" cy="53" r="27" fill="#fff2ac"/><path fill="#fff9" d="M0 94Q20 61 44 76Q62 39 97 71Q139 58 158 94ZM360 284H258Q270 250 300 262Q340 221 360 256Z"/><path fill="#82cd86" d="M0 353Q90 314 170 413T360 389V555H0Z"/><path fill="#c8e795" d="M0 480Q85 374 206 477T360 460V555H0Z"/><path fill="none" d="'+route+'" stroke="#ffefbc" stroke-width="12"/><path fill="none" d="'+route+'" stroke="#b46f59" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="4 7"/>'+pos.map(([x,y],i)=>'<g transform="translate('+(x+(i%2?-111:111))+' '+y+')" stroke="#263962" stroke-width="2.4" stroke-linejoin="round"><ellipse cy="20" rx="32" ry="9" fill="#fff6d1"/>'+symbols[i]+'</g>').join('')+'</svg>';
+ page('<div class="hub">'+section('종이 마을 대모험','홈')+'<div class="switch60"><b>★ '+stars60()+' / 180</b><button id="list60">'+(list?'월드맵':'목록 보기')+'</button></div><div class="'+(list?'list60':'map60')+'">'+(list?'':art+['dog','cat','bot'].map((k,i)=>'<aside style="top:'+([84,48,2][i])+'%;left:'+([78,3,5][i])+'%">'+pet(k,'happy')+'</aside>').join(''))+nodes+'</div><small>지역을 누르면 배달할 편지를 고를 수 있어요.</small></div>');
+ nav(home);bind('list60',()=>world60(!list));
+ pos.forEach((_,i)=>bind('zone60-'+i,()=>{if(i<5){home();game.map55(i)}else area60(i)}))
+}
+function area60(z){
+ run57=null;d=null;const {a,ids,done,total}=zone60(z);
+ if(done<0)return world60();
+ page('<div class="hub">'+section(a[0],'지도')+'<div class="lead"><span>지역 '+(z+1)+'　★ '+total+' / '+ids.length*3+'</span><h2>'+a[3]+'</h2>'+pet(a[1],'happy')+'</div><small>★ 통과　★★ 실수 1회 이하<br>★★★ 실수와 직접 힌트 없이 통과<br>시험 스테이지는 건너뛸 수 있어요.</small><div class="list60">'+ids.map((id,i)=>{
+ const rec=store60.extra[id];return '<button id="go60-'+id+'" '+(i>done?'disabled':'')+' class="'+(i===done?'now60':'')+'"><b>'+(i+1)+'. '+fGame(id).title+'</b> '+(store60.off.includes(id)?'시험':levels['HMTF'.indexOf(a[5][i])])+' '+(rec?'★'+rec.stars+' · '+seconds(rec.time):'›')+'</button>'
+ }).join('')+'</div></div>');nav(()=>world60());
+ ids.forEach((id,i)=>bind('go60-'+id,()=>{l='HMTF'.indexOf(a[5][i]);begin57('tour',[slot(id,(z+i)%5,id*6073)],{...fields60(),zone:z,hearts:-1})}))
+}
+const kinds60={chaos:'약관 대혼란',mix:'통합 도전',tour:'대모험',daily:'일일 도전',normal:'일반 모드',endless:'무한 약관'};
+const events60=['스피드 약관','하트 회복','중간 보스','보너스 스테이지','규칙 변경','동글이의 도움'];
+const enabled60=()=>all57.filter(i=>!store60.off.includes(i));
+const names60=['세 통을 이어서 배달해요. 모두 통과하면 한 문제로 인정해요.','선택 도전! 성공하면 하트 하나를 채워요. 최대 3개예요.','인쇄소장의 이중 잠금! 두 관문을 연속으로 통과하세요.','선택 도전! 도장 두 개를 모으면 황금 리본을 받아요.','평소와 다른 배달 규칙을 확인하세요.','이 배달을 마치면 동글이가 다음 문제의 실수를 한 번 막아 줘요.'];
+const fields60=()=>({part:0,combo:0,maxCombo:0,errors:0,damage:0,protected:0,shield:0,dog:false,used:false,dirty:false,tips:0,earned:[],hearts:l?3:-1});
+function make60(kind,level,seed,pool=enabled60()){
+ const rand=seeded(seed),pick=a=>a[floor(rand()*a.length)],remaining=pool.filter(i=>i!==40);
+ function one(allowed,alt=false){
+  const choices=remaining.filter(i=>allowed?.includes(i)),id=pick(choices.length?choices:remaining);
+  remaining.splice(remaining.indexOf(id),1);
+  return slot(id,id>40?(alt?1+floor(rand()*4):floor(rand()*5)):0,1+floor(rand()*2147483645))
+ }
+ const chaos=kind==='chaos',n=chaos?20:[10,10,20,30][level],deck=new Array(n);
+ let bonus=null;
+ if(chaos){
+  const types=[0,1,2,3,4,5],quick=[1,4,5,6,10,15,21,23,24,28,30,31,38,39];
+  for(const i of [4,9,14]){
+   const e=types.splice(floor(rand()*types.length),1)[0],parts=e===0?[one(quick),one(quick),one(quick)]:e===2?[one([13,19,22]),one([7,20,29])]:e===4?[one(remaining.some(j=>j>40)?remaining.filter(j=>j>40):[25],true)]:[one(quick)];
+   deck[i]={...parts[0],event:e,parts}
+  }
+  bonus={...one(quick),event:3}
+ }
+ for(let i=0;i<n-1;i++)if(!deck[i])deck[i]=one();
+ deck[n-1]=slot(40,0,1+floor(rand()*2147483645));
+ return {kind,deck,bonus,level,seed,pool:pool.join('.'),...fields60(),hearts:level?(!chaos&&level===1?5:3):-1}
+}
+const current60=r=>r.extra?r.bonus:r.deck[r.at],unit60=r=>current60(r).parts?.[r.part]||current60(r);
+const playing60=()=>run57&&['tour','chaos','mix'].includes(run57.kind);
+const optional60=r=>[1,3].includes(current60(r).event);
+const stats60=r=>'♥ '+(r.hearts<0?'∞':r.hearts)+(r.kind==='chaos'?'　'+r.combo+'콤보'+(r.shield||r.dog?'　보호 '+(r.shield+Number(r.dog)):''):'');
+const record60=(kind,l,pool)=>kind+':'+l+':'+pool;
+function pool60(kind){
+ d=run57=null;const chaos=kind==='chaos',pool=enabled60(),key=record60(kind,l,pool.join('.')),best=store60.best[key];
+ page('<div class="hub">'+section(kinds60[kind],'홈')+
+ '<div class="lead rush60"><span>V6.0　·　'+pool.length+'종 출제</span><h2>'+(chaos?'오늘은 우편 폭주!':'종이 마을 통합편')+'</h2>'+pet(chaos?'dog':'cat','happy')+'</div>'+selector()+
+ '<div class="note57"><b>'+(chaos?20:[10,10,20,30][l])+'문제　·　♥ '+(!l?'무제한':!chaos&&l===1?5:3)+'　·　마지막 봉인탑</b><br>'+(chaos?'5 · 10 · 15번째는 특별 배달! 실수 없이 통과할 때마다 콤보가 올라가요.':'기존 40종에 선택한 게임을 섞어요. 체크포인트 없이 한 번에 완주해요.')+'</div>'+
+ '<button class="major" id="ugo">새로 시작하기　→</button>'+(store60.slots[kind]?'<button id="ucont">저장한 도전 계속하기</button>':'')+
+ '<small>같은 모드에서 새로 시작하면 진행 중인 저장을 바꿔요.<br>이 출제 목록의 최고 기록　'+seconds(best?.time)+'</small>'+
+ (chaos?'<div class="note57"><b>도장 '+store60.stamps+'개　·　'+(store60.titles.join(' · ')||'칭호 수집 중')+'</b><p>3 응원　5 실수 보호　10 보너스<br>15 칭호　20 무지개 배지</p>보호해도 실수는 기록되고 콤보는 끊겨요. 보상은 단계마다 한 번씩 지급해요. 선택 도전을 넘기면 콤보는 그대로예요.</div>':'')+
+ '<button id="uroster">출제 목록 설정　'+(pool.length-40)+' / 20　›</button><details class="note57"><summary>목록별 완주 기록</summary>'+Object.entries(store60.best).filter(([k])=>k.startsWith(kind+':')).map(([k,x])=>'<p>'+levels[k.split(':')[1]]+' · '+seconds(x.time)+' · '+x.wins+'회<br>추가 번호 '+(k.split(':')[2].split('.').slice(40).map(Number).join(' ')||'없음')+'</p>').join('')+'</details></div>');
+ nav(home);level57(()=>pool60(kind));on('roster',()=>roster60(kind));
+ if($t('cont'))on('cont',()=>continue60(kind));
+ on('go',()=>{const r=make60(kind,l,seed60());begin57(kind,r.deck,r)})
+}
+function roster60(kind){
+ const ids=all57.slice(40);
+ page('<div class="hub">'+section('출제 목록','돌아가기')+'<div class="note57">통합 도전과 대혼란에 적용해요. 끈 종목은 대모험에서 건너뛸 수 있는 시험 종목이 돼요. 기존 일반·일일·자유 플레이와 진행 중인 도전은 바뀌지 않아요.</div><div class="switch60"><button id="uall">모두 편입</button><button id="unone">모두 보류</button></div><div class="list60">'+ids.map(id=>'<button id="pool'+id+'"></button>').join('')+'</div></div>');
+ function update(){for(const id of ids){const el=byId('pool'+id),off=store60.off.includes(id);el.textContent=id+'　'+fGame(id).title+'　'+(off?'시험':'✓ 편입');el.setAttribute('aria-pressed',!off)}flush60()}
+ nav(()=>pool60(kind));on('all',()=>{store60.off=[];update()});on('none',()=>{store60.off=ids.slice();update()});
+ ids.forEach(id=>bind('pool'+id,()=>{store60.off=store60.off.includes(id)?store60.off.filter(i=>i!==id):store60.off.concat(id);update()}));update()
+}
+function saveRun60(r,dt=0){
+ if(!kinds60[r?.kind]||r.finished)return;
+ slot60(r.kind,{...r,time:r.time+dt})
+}
+function capture60(){
+ const r=run57;if(!r||r.finished||r.phase!=='play')return;
+ if(job&&job.state!=='play'&&playing60()){finish();return}
+ if(game.freeMode57){
+  if(playing60())r.restore={strikes:game.strikes};
+  if(r.kind==='daily')r.restore={hearts:game.hearts,strikes:game.strikeLoss?0:game.strikes,requested:game.requested,runErrors:game.runErrors};
+  saveRun60(r,time60(game))
+ }else if(job)saveRun60(r,job.t/job.speed)
+}
+function saves60(){
+ d=run57=null;
+ const keys=Object.keys(kinds60).filter(k=>store60.slots[k]?.rule60==='6.0');
+ page('<div class="hub">'+section('이어하기','홈')+'<div class="note57">진행하던 문제를 처음부터 다시 열어요. 지난 시간, 사용한 하트와 보상은 그대로예요.</div>'+keys.map(k=>{
+ const x=store60.slots[k];return '<button id="save-'+k+'">'+kinds60[k]+(k==='endless'?'':'　'+(levels[x.level]||modes[x.mode]?.name||''))+'<br>'+(k==='tour'?fGame(x.trip?x.deck[0]:x.deck[0].id)?.title:(k==='endless'?x.streak+1:x.extra?'보너스':x.at+1)+(x.extra?'':'번째'))+' · '+seconds(x.time||x.elapsedSec)+'　›</button>'}).join('')+'</div>');
+ nav(home);keys.forEach(k=>bind('save-'+k,()=>continue60(k)))
+}
+function continue60(k){
+ const x=JSON.parse(JSON.stringify(store60.slots[k]));
+ if(x.trip||k==='normal'||k==='endless'){home();restore60(x);return}
+ run57=x;l=x.level;
+ if(x.phase==='result')return outcome60();
+ launch57()
+}
+function ticket60(e){
+ const faces=[
+ '<path fill="#ffebbc" d="M-32-20H12V10H-32Z"/><path fill="#fff" d="M-22-10H22V20H-22Z"/><path d="M-21-8L0 6L21-8M-39 0H-28M-42 10H-28M-35 20H-27"/>',
+ '<path fill="#ff6781" d="M0 25C-64-15-17-41 0-16C17-41 64-15 0 25Z"/><path stroke="white" stroke-width="6" d="M0-10V10M-10 0H10"/>',
+ '<path fill="#9982fa" d="M-25 24V-15H-13V-6H-6V-22H6V-6H13V-15H25V24Z"/><circle r="6" cy="6" fill="#ffe178"/><path d="M0 10v7"/>',
+ '<path fill="#f68a4c" d="M-24 10H24V19H-24ZM-19 9Q-6 7-9-6A12 12 0 1 1 9-6Q6 7 19 9Z"/><path stroke="#e4544c" d="M-22 25H22"/>',
+ '<path stroke="#5282e3" stroke-width="7" d="M-30-14H-16L17 14H30M19 4L30 14L19 24"/><path stroke="#2eab7d" stroke-width="7" d="M-30 14H-16L17-14H30M19-24L30-14L19-4"/>',
+ '<path fill="#6ed7c4" d="M0-27L27-17Q29 13 0 28Q-29 13-27-17Z"/><path stroke="white" stroke-width="6" d="M-12 0L-3 10L14-9"/>',
+ '<path fill="#ffd460" d="M-24 15L-31-19L-12-4L0-23L12-4L31-19L24 15ZM-22 22H22"/>'];
+ return '<svg class="ticket60" viewBox="0 0 320 100" aria-hidden="true"><g stroke="#24395e" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"><path stroke="#91a8cf" stroke-dasharray="5 8" d="M4 50H318"/><g transform="translate(160 50) rotate(-6)"><rect x="-56" y="-39" width="112" height="78" rx="10" fill="#fffdf5" stroke-dasharray="4 4"/>'+faces[e??6]+'</g><g stroke="#cd8250"><path d="M47 32v15m-7-8h15M258 57v14m-7-7h14M85 64v10m-5-5h10M233 30v10m-5-5h10"/></g></g></svg>'
+}
+function intro60(){
+ const r=run57,q=current60(r),e=q.event,t=unit60(r),gameD=fGame(t.id);
+ r.phase='intro';saveRun60(r);
+ const variant=e===4?(t.id>40?gameD.courses[t.course].join(' · '):'번호표를 평소와 반대 방향으로 처리해요. 화면의 순서를 확인해요.'):'';
+ page('<div class="hub">'+section(r.extra?'콤보 선물':(r.at+1)+' / '+r.deck.length,'저장 후 나가기')+'<div class="lead rush60"><span>'+stats60(r)+'</span><h2>'+(events60[e]||'최종 결재')+'</h2>'+pet(e===5?'dog':e===3?'cat':'bot','happy')+'</div>'+ticket60(e)+'<div class="note57">'+(names60[e]||'관리자의 마지막 봉인을 모두 해제해요.')+'<p><b>'+(q.parts||[q]).map(a=>fGame(a.id).title).join(' → ')+'</b></p>'+variant+(optional60(r)?'<br>실패해도 하트를 잃지 않아요.':'')+'</div><button id="ugo" class="major">도전하기　→</button>'+(optional60(r)?'<button id="uskip">이번에는 건너뛰기</button>':'')+'<small>시드 '+r.seed+'</small></div>');
+ nav(leave57);on('go',()=>{r.phase='play';launch57()});if(optional60(r))on('skip',()=>settle60(false,'이번에는 쉬어 가요.',0,true))
+}
+function title60(name){if(!store60.titles.includes(name))store60.titles.push(name)}
+function fault60(r){
+ r.errors++;r.dirty=true;r.combo=0;
+ if(r.dog||r.shield){
+  if(r.dog)r.dog=false;else r.shield--;
+  r.protected++;r.used=true;return true
+ }
+ return false
+}
+function strike60(why){
+ if(!playing60())return false;
+ const r=run57;
+ if(optional60(r)){settle60(false,why||'선택 문제에서 실수했어요.',time60(game));return true}
+ const blocked=fault60(r);if(blocked){game.strikes--;game.showToast('동글이가 막았어요! 보호 1회 사용 · 콤보 초기화')}
+ game.updateHUD();capture60();return blocked
+}
+function settle60(pass,reason,time,skip=false,already=false){
+ const r=run57;if(!playing60()||r.finished||r.phase==='result')return;
+ const q=current60(r),event=q.event,part=unit60(r),optional=optional60(r),ex=r.extra;
+ const lines=[];r.time+=time;
+ let advance=pass||optional,again=false,over=false,complete=false;
+ if(!pass&&!skip){
+  r.fail++;
+  const blocked=!already&&fault60(r);
+  if(!optional&&!blocked&&r.hearts>0){r.hearts--;r.damage++;lines.push('하트 −1')}
+  if(blocked)lines.push('보호 1회 사용');
+  if(optional)lines.push('하트 차감 없이 계속해요.');
+  over=r.hearts===0;again=!advance&&!over;
+ }
+ if(pass&&q.parts&&r.part+1<q.parts.length){
+  r.part++;lines.push(events60[event]+' · '+r.part+' / '+q.parts.length+' 통과');
+  advance=false
+ }
+ if(advance){
+  const wasDirty=r.dirty;
+  if(r.used)lines.push('보호 사용 · 무실수 제외');
+  if(!ex){r.dog=false;r.at++;r.part=0}
+  else r.extra=false;
+  if(pass){
+   if(event===1){if(r.hearts>0&&r.hearts<3){r.hearts++;lines.push('하트 +1')}else lines.push('하트가 가득 찼어요.')}
+   if(event===3){store60.stamps++;lines.push('황금 도장 +1 · 총 '+store60.stamps+'개')}
+   if(event===5){r.dog=true;lines.push('다음 문제에 보호 1회')}
+   if(!ex&&!wasDirty&&r.kind==='chaos'){
+    r.combo++;r.maxCombo=max(r.maxCombo,r.combo);
+    const n=r.combo;
+    if(!r.earned.includes(n)&&[3,5,10,15,20].includes(n)){
+     r.earned.push(n);
+     if(n===3)lines.push('세 통을 한 번에! 멋진 배달이야!');
+     if(n===5){r.shield++;lines.push('실수 보호 +1')}
+     if(n===10){r.extra=true;lines.push('보너스 우편 도착!')}
+     if(n===15){title60('번개 집배원');lines.push('칭호 · 번개 집배원')}
+     if(n===20){title60('무지개 우체국장');lines.push('20콤보 달성!')}
+    }
+   }
+  }
+  r.dirty=r.used=false;
+  complete=r.at>=r.deck.length&&!r.extra;
+ }
+ if(complete){
+  if(r.kind==='tour'){
+   const id=part.id,old=store60.extra[id],stars=rank55(r.errors,r.tips);
+   store60.extra[id]={stars:max(stars,old?.stars||0),time:min(old?.time||Infinity,r.time),wins:(old?.wins||0)+1,miss:r.errors,tips:r.tips};
+   lines.push('★'.repeat(stars)+' · 최고 '+store60.extra[id].stars+'별');
+   if(zones60[r.zone][2].at(-1)===id)lines.push(zones60[r.zone][4])
+  }else{
+   const key=record60(r.kind,r.level,r.pool),old=store60.best[key];
+   if(r.kind==='chaos')title60('혼란 정리반');
+   store60.best[key]={time:min(r.time,old?.time||Infinity),wins:(old?.wins||0)+1,combo:max(r.maxCombo,old?.combo||0)};
+   lines.push('최고 기록 '+seconds(store60.best[key].time))
+  }
+ }
+ r.finished=complete||over;r.phase='result';
+ r.restore=null;r.result={pass,skip,reason,lines,again,complete,over,id:part.id,event};
+ if(r.finished)slot60(r.kind);else saveRun60(r);
+ const rewards=gifts60();if(rewards.length)lines.push('선물 · '+rewards.join(' / '));
+ if(game.freeMode57)reset57();outcome60()
+}
+function outcome60(){
+ const r=run57,{pass,skip,reason,lines,again,complete,over,id,event}=r.result,tour=r.kind==='tour';
+ const safe=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ const headline=over?'하트를 다 썼어요':complete?(tour?'배달 완료!':'모두 통과!'):skip?'다음 편지로':pass?'통과!':again?'한 번 더!':'다음 기회에!';
+ page('<div class="hub outcome">'+section(kinds60[r.kind],tour?'지역':'메뉴')+'<div class="card '+(pass?'won':'lost')+' '+(pass&&r.combo>=3?'cheer60':'')+'">'+pet(pass?'dog':'cat',pass?'happy':'oops')+'<h2>'+headline+'</h2><p>'+safe(reason)+'</p><b>'+lines.map(safe).join('<br>')+'</b></div>'+
+ '<div class="note57"><b>'+min(r.at,r.deck.length)+' / '+r.deck.length+'　'+stats60(r)+'</b><br>'+seconds(r.time)+' · 실수 '+r.errors+'회 · 힌트 '+r.tips+'회'+(r.kind==='chaos'?'<br>최고 '+r.maxCombo+'콤보 · 보호 사용 '+r.protected+'회':'')+'</div>'+
+ '<button class="major" id="unext">'+(again?'같은 조건으로 재도전':r.finished?(tour?'지역으로':'도전 메뉴로'):r.extra?'콤보 보너스 →':'다음 배달 →')+'</button>'+(tour&&complete?'<button id="uworld">월드맵</button>':'')+'</div>');
+ nav(leave57);on('next',()=>{if(r.finished)return leave57();r.phase=again||r.part?'play':'new';launch57()});
+ if($t('world'))on('world',()=>world60())
+}
+function replay60(){
+ if(playing60()){if(job.state!=='play')return;run57.time+=job.t/job.speed;saveRun60(run57)}
+ start(seed)
+}
+function caption60(r,hud=false){
+ const q=current60(r);
+ return (r.extra?'선물':r.at+1+'/'+r.deck.length)+(q.parts?.length>1?'·'+(r.part+1)+'/'+q.parts.length:'')+(r.kind==='chaos'?(hud?'\n':' ')+r.combo+'콤보'+(r.dog||r.shield?' 보호'+(r.shield+Number(r.dog)):''):'')
+}
+
+return {world60,pool60,saves60,make60,capture60,playing60,strike60,settle60,menu,free,daily57,makeDay57,leave57,completed57,caption57,get run57(){return run57},get current(){return job},get mode(){return l},get paused(){return paused}}
 })();
 
 
